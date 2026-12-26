@@ -580,11 +580,11 @@ function load(sc){beat=new Map();const {a,b}=sc.sleep,all=a!=null&&b!=null?max(a
     for(let i=1;i<=k;i++){seq.push(i<=head?p+i:n-k+i);pos.push(cur+=d)}
     p=n;need=(readTime(beat.get(n))+.3)*SPEED}
   for(const q of beat.values())q.spec=q.yang?sheepOf(q.yang):null;{const L=[...beat.values()].sort((x,y)=>x.n-y.n);let mv=-9,bl=-9;L.forEach((q,i)=>{const o=q.spec,said=[q,L[i+1]].flatMap(v=>v?.talk||[]).map(l=>l[1]).join(' ');
-   if(o){const told=o.move&&MOVE.find(m=>m[1]==o.move)[0].test(said);if(o.move&&!told&&i-mv<3)o.move='';if(o.move)mv=i;if(o.size>1)o.size=1.3;if(!o.like)o.col=soften(o.col)}
-   if(q.bleat){if(i-bl<3)q.bleat='';else bl=i}
-   });const D=L.filter(q=>q.dream),keep=D.length<3?D:[D[(D.length-1)>>1],D[D.length-1]];D.forEach(q=>{if(!keep.includes(q))q.dream=''})}now=sc;reset();room_()}
+   if(o){const told=o.move&&MOVE.find(m=>m[1]==o.move)[0].test(said);if(o.move&&!told&&i-mv<2)o.move='';if(o.move)mv=i;if(o.size>1)o.size=1.4;if(!o.like)o.col=soften(o.col)}
+   if(q.bleat){if(i-bl<2)q.bleat='';else bl=i}
+   });const D=L.filter(q=>q.dream),keep=D.length<4?D:[D[0],D[D.length>>1],D[D.length-1]];D.forEach(q=>{if(!keep.includes(q))q.dream=''})}now=sc;reset();room_()}
 // 쨍한 색은 붉은 양 사이에서 튀지 않게 살짝 눌러 준다
-const soften=c=>{if(!c)return c;const k=new T.Color(c),g=k.r*.3+k.g*.6+k.b*.1;return'#'+k.lerp(new T.Color(g,g,g),.22).getHexString()};
+const soften=c=>{if(!c)return c;const k=new T.Color(c),g=k.r*.3+k.g*.6+k.b*.1;return'#'+k.lerp(new T.Color(g,g,g),.1).getHexString()};
 let now=SAMPLE,pos=[];
 const readTime=q=>max(LEAD(q.real)+q.talk.reduce((n,l)=>n+l[1].length+6,0)/17+1.3+(q.talk.length?0:(q.real||'').length*.03),q.end||0);
 const at=k=>k<pos.length?pos[k]:(pos[pos.length-1]??3.6)+GAP*(k-pos.length+1);
@@ -612,11 +612,14 @@ const MOVE=[[/공중제비|덤블링|재주|텀블링/,'flip'],[/높이|로켓|�
 const WEAR=[[/왕관/,'crown'],[/수면\s*모자|잠옷/,'cap'],[/(^|[^면])\s*모자/,'hat'],[/리본/,'ribbon'],[/안경|선글라스/,'glasses'],[/목도리|머플러|스카프/,'scarf'],[/꽃/,'flower']];
 const TINT=[[/검붉|와인|버건디|자주|적갈/,'#8f3550'],[/검은|까만|검정|칠흑|흑발|흑색|흑양/,'#3a3644'],[/흰|하얀|하양|순백|백발|백색|백양|눈처럼/,'#fff8ec'],[/연분홍|벚꽃/,'#fbcbd6'],[/진분홍|자홍|마젠타/,'#e2678f'],[/분홍|핑크/,'#f6a7b8'],[/하늘색|하늘빛|하늘|소라색/,'#a9d8ea'],[/청록|터키/,'#4aa9a4'],[/남색|네이비|군청|밤하늘색/,'#46548f'],[/파란|푸른|파랑|청색/,'#6f9bd0'],[/연보라|라벤더|라일락/,'#cbb8ea'],[/보라/,'#a07fcb'],[/연두|라임/,'#bfe07f'],[/초록|녹색/,'#7fbf86'],[/민트/,'#9fdccb'],[/노란|노랑|금발|레몬|황색/,'#f7d76a'],[/크림|베이지|아이보리|모래/,'#f0dfbd'],[/산호|코랄/,'#f58b78'],[/살구|복숭아|피치/,'#f9c3a0'],[/주황|오렌지/,'#f2a25c'],[/초콜릿|초코|커피|고동/,'#6b4a3a'],[/갈색|밤색|갈발/,'#9a6a4a'],[/회색|잿빛|쥐색/,'#a5a3a8'],[/은색|은빛|은발/,'#d3d8e2'],[/빨간|붉은|빨강|적발|적색/,'#e0444a']];
 // 색을 적지 않은 양은 붉은 양, 가끔 크림색 양
+// 네다섯 마리에 한 번쯤, 글에 없는 양도 소소한 짓을 한다
+const WHIM=['아기 양','리본 단 양','목도리 두른 양','하품하며 졸면서 걷는 양','넘어지는 양','꽃을 단 양','쳐다보는 양','모자 쓴 양','높이 뛰는 양','안경 쓴 양'];let whim=0,whimAt=3;
+const nextWhim=()=>{if(--whimAt>0)return null;whimAt=4+(Math.random()*2|0);whim=(whim+1+(Math.random()*3|0))%WHIM.length;return sheepOf(WHIM[whim])};
 let coat=0;const nextCoat=()=>++coat%4==3?'#fff3e4':'';
 const inkOf=v=>{let b=null,i=1e9;for(const [r,c] of TINT){const m=r.exec(v);if(m&&m.index<i){i=m.index;b=c}}return b||''};
 function sheepOf(v){v=v.replace(/(?:[가-힣]+(?:색|빛|은|란|간|인|얀|만)|황금|금|분홍|핑크|보라|초록|민트|하늘|남색)\s*(?=(?:목도리|머플러|스카프|모자|수면모자|리본|왕관|안경|선글라스|꽃|신발|구두|날개|뿔|방울|레그워머|양말|옷|드레스))/g,' ');let eyeC='';v=v.replace(/(?:[가-힣]+(?:색|빛|은|란|간|인|얀)|분홍|핑크|보라|초록|민트|하늘|파랑|노랑|빨강|검정|금|은)\s*눈(?:동자|망울)?(?=[을에의이과은\s,]|$)/g,m=>{eyeC=/^금/.test(m)?'#e0a92a':inkOf(m);return' '});const pick=l=>l.find(([r])=>r.test(v))?.[1]||'',o={move:pick(MOVE),wear:WEAR.filter(([r])=>r.test(v)).map(x=>x[1]),size:/대왕|거대|커다|집채|초대형/.test(v)?1.55:/아기|새끼|꼬마|미니|(?:작은|조그[가-힣]*)\s*(?:[가-힣]+(?:색|은|한|얀|란|진|만)\s*)?양/.test(v)?.62:1,gold:/황금|금색|금빛/.test(v),many:/떼|양들|무리|우르르|줄줄이|여러/.test(v),wolf:/늑대/.test(v),like:'',col:hexOf(v)||inkOf(v),eyeC,rain:/무지개|알록달록|오색/.test(v),spot:/얼룩|점박이|젖소/.test(v)};
   if(/닮/.test(v)){const b=v.slice(0,v.indexOf('닮')),k=(w,n)=>max(b.lastIndexOf(w=='a'?'NPC':'PC')-(w=='b'&&/NPC(?!.*[^N]PC)/.test(b)?1e4:0),b.lastIndexOf(n),/^[가-힣]{3}$/.test(n)?b.lastIndexOf(n.slice(1)):-1),x=k('a',S.a.name),y=k('b',S.b.name);o.like=x<0&&y<0?'':x>=y?'a':'b'};return o}
-function dress(s){const q=beat.get(s.n);s.o={...(q?.spec||{})};if(s.n!=null&&!q?.spec)s.o.col=nextCoat();s.said=!!q?.spec?.col;s.say=q?.bleat||'';wearIt(s)}
+function dress(s){const q=beat.get(s.n);s.o={...(q?.spec||{})};if(s.n!=null&&!q?.spec)s.o={...(!q&&nextWhim()||{}),col:nextCoat()};s.said=!!q?.spec?.col;s.say=q?.bleat||'';wearIt(s)}
 function wearIt(s){const o=s.o,c=o.wolf?'#7d828e':o.like?o.col||now.tone?.[o.like]||S[o.like].hairC:o.rain?'#ffffff':o.col||(o.spot?'#fff8ec':''),own=c&&(s.own=s.own||woolOf(c));if(c){own.uniforms.c.value.set(c);own.uniforms.pat.value=o.rain?11:o.spot?12:0;own.uniforms.c2.value.set(o.spot?(c=='#3a3644'?'#fff8ec':'#5a4238'):c)}
   s.wool.forEach(m=>m.material=o.gold?gold:c?own:M.wool);
   for(const k in s.wear)s.wear[k].visible=k=='fly'?o.move=='fly':k=='wolf'?!!o.wolf:!!o.wear?.includes(k);
@@ -779,14 +782,14 @@ const prompt=()=>`[OOC: 롤플레잉을 잠시 중단하고, 본편과 무관한
 【결말】NPC: 잠든 숫자 또는 못 잠 / PC: 같은 방식 / 맺음: 마지막 한 문장
 【끝】
 
-【1】 줄을 사건 수만큼 반복하고, 괄호 안은 그때까지 센 양의 수로 바꾼다. 예: 【4】, 【17】. 대사 앞에는 NPC: 나 PC: 를 꼭 붙인다. 대사는 말한 순서대로 50자, 현실은 60자 이내. 꿈, 양, 양대사는 전체에서 각각 1~3번만, 둘의 추억과 이어질 때만 쓴다.
+【1】 줄을 사건 수만큼 반복하고, 괄호 안은 그때까지 센 양의 수로 바꾼다. 예: 【4】, 【17】. 대사 앞에는 NPC: 나 PC: 를 꼭 붙인다. 대사는 말한 순서대로 50자, 현실은 60자 이내. 양은 두 줄에 한 번쯤, 꿈과 양대사는 2~3번, 둘의 추억이나 방금 한 말에서 따와 쓴다.
 연출은 둘의 관계가 잘 드러나는 것을 골고루 골라 줄마다 하나쯤, 누가 하는지 붙여 현실에 쓴 순서대로 적는다.
 
 아래는 화면에 그려지는 재료다. 없는 일은 대사와 현실로 쓴다.
 자세: 마주, 천장, 등돌림
 연출: 휴대폰, 반려동물, 천둥, 비, 눈, 불끄기, 불켜기, 하품, 웃음, 부끄러움, 발끈, 눈물, 떨림, 눈번쩍, 몰래보기, 마주눕기, 등돌리기, 손잡기, 이불뺏기, 입맞춤, 포옹, 따옴표 속 짧은 소리. 예: PC 이불뺏기, NPC "헉"
 꿈: 초원, 노을, 밤하늘, 우주, 눈밭, 벚꽃, 단풍, 바다, 사막, 폐허 + 울타리, 책더미, 케이크, 선인장, 눈사람, 선물상자, 성벽, 꽃밭, 검, 하트
-양: 색, 황금, 대왕, 아기, 떼, 왕관, 모자, 리본, 안경, 목도리, 꽃, 늑대, NPC 닮은, PC 닮은 + 쳐다봄, 넘어짐, 공중제비, 부수고 돌진, 굴러감, 풍선 타고 날아감, 졸면서, 춤추며
+양: 색, 황금, 대왕, 아기, 떼, 왕관, 모자, 리본, 안경, 목도리, 꽃, 늑대, NPC 닮은, PC 닮은 + 쳐다봄, 넘어짐, 공중제비, 높이 뜀, 뒷걸음, 부수고 돌진, 굴러감, 풍선 타고 날아감, 졸면서, 춤추며
 양대사: 10자 이내]`;
 
 /* ═════════ OOC: 결과 읽기 ═════════ */

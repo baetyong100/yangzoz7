@@ -36,7 +36,7 @@ button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:inset -2px
   <p id="load">양들을 깨우는 중…</p>
   <div id="count" hidden><b id="num">0</b> <small>마리</small></div>
   <span id="em-a" class="em" hidden></span><span id="em-b" class="em" hidden></span><span id="bleat" hidden></span>
-  <div id="tools"><button id="pause" aria-label="멈추기"></button><button id="open">꾸미기</button></div>
+  <div id="tools"><button id="pause" aria-label="멈추기"></button></div>
 </main>
 
 <style>
@@ -44,7 +44,7 @@ button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:inset -2px
 #talk{display:grid;gap:10px;max-width:1100px;margin:auto}
 #book{display:flex;flex-direction:column}#real{flex:none}#say{flex:1;min-height:0;overflow-y:auto}#say p{margin:0;font-size:18px;line-height:1.5;word-break:keep-all}#say b{font-weight:400;color:#c22f37;margin-right:8px}#say .b b{color:#1f7480}
 #real{margin:0 0 8px;padding-bottom:8px;border-bottom:2px dashed var(--soft);font-size:15px;line-height:1.5;color:var(--dim);word-break:keep-all}
-#io{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}#io .main,#io textarea{height:52px;font-size:17px}#io textarea{resize:none;overflow:hidden;text-align:center;padding:11px 8px;border-style:dashed;white-space:nowrap}#io textarea::placeholder{color:var(--ink);opacity:1}#state{grid-column:1/-1}#state button{margin-top:6px}
+#io{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#io>button,#io textarea{height:52px;font-size:16px;padding-inline:4px;white-space:nowrap}#io textarea{resize:none;overflow:hidden;text-align:center;padding:11px 8px;border-style:dashed;white-space:nowrap}#io textarea::placeholder{color:var(--ink);opacity:1}#state{grid-column:1/-1}#state button{margin-top:6px}
 #tools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}#pause{width:44px;padding:0;display:grid;place-items:center}#pause svg{width:20px;height:20px;fill:currentColor}#pause.wide{width:auto;padding:0 14px}
 #edit{max-width:1100px;margin:auto;max-height:44vh;overflow-y:auto}
 #edit header{display:flex;flex-wrap:wrap;gap:6px;align-items:center;position:sticky;top:0;background:var(--panel);padding-bottom:10px;z-index:1}
@@ -61,19 +61,20 @@ input{font:inherit;color:inherit;background:#fffaf0;border:2px solid var(--ink);
 textarea{font:inherit;color:inherit;background:#fffaf0;border:2px solid var(--ink);border-radius:0;width:100%;padding:10px;resize:vertical;display:block}textarea:focus-visible,summary:focus-visible{outline:3px solid #2f9fb0;outline-offset:2px}
 summary{cursor:pointer;padding:10px 0}.pick{position:relative;width:44px;height:44px;border:2px dashed var(--ink);background:var(--c,#fffaf0);display:grid;place-items:center;cursor:pointer;font-size:20px}.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;padding:0}.pick.on{border-style:solid;box-shadow:inset 0 0 0 3px var(--panel);outline:3px solid var(--red)}.pick:focus-within{outline:3px solid #2f9fb0}
 [hidden]{display:none!important}
-@media(min-width:760px){#talk{grid-template-columns:minmax(0,1fr) 380px;align-items:end;gap:24px}}@media(max-width:600px){#say p{font-size:17px}}
+@media(min-width:760px){#talk{grid-template-columns:minmax(0,1fr) 420px;align-items:end;gap:24px}}@media(max-width:600px){#say p{font-size:17px}}@media(max-width:400px){#io>button,#io textarea{font-size:14px}#io textarea{padding-top:14px}}
 </style>
 <section id="deck">
   <div id="talk">
     <div id="book" aria-live="off"><p id="real"></p><div id="say"></div></div>
     <div id="io">
-      <button id="copy" class="main">OOC 복사</button>
-      <textarea id="paste" rows="1" placeholder="결과 붙여넣기" aria-label="채팅에서 나온 결과 붙여넣기"></textarea>
+      <button id="open">1 꾸미기</button>
+      <button id="copy" class="main">2 OOC 복사</button>
+      <textarea id="paste" rows="1" placeholder="3 붙여넣기" aria-label="채팅에서 나온 결과 붙여넣기"></textarea>
       <p id="state" role="status" hidden><span></span> <button id="more" hidden>이어받기 OOC 복사</button></p>
     </div>
   </div>
   <div id="edit" hidden>
-    <header><button data-tab="a"></button><button data-tab="b"></button><button data-tab="room">방</button><button data-tab="text">대본</button><button data-tab="acts" hidden>연출</button><button id="close">닫기</button></header>
+    <header><button data-tab="a">NPC</button><button data-tab="b">PC</button><button data-tab="room">방</button><button data-tab="text">대본</button><button data-tab="acts" hidden>연출</button><button id="close">완료</button></header>
     <div id="look" class="set"></div>
     <div id="acts" class="set" hidden></div>
     <div id="text" hidden><label for="raw">재생 중인 대본이에요. 고치고 다시 재생할 수 있어요.</label><textarea id="raw" rows="9" placeholder="아직 붙여넣은 결과가 없어요. 지금은 예시가 재생되고 있어요."></textarea><div class="row go"><button id="run" class="main">고친 대로 재생</button><button id="demo">예시로 되돌리기</button></div><details><summary>복사되는 OOC 보기</summary><textarea id="prompt" readonly rows="9" aria-label="OOC 내용"></textarea></details></div>
@@ -127,7 +128,7 @@ const S={a:{name:'하나',acc:'towel',front:'flat',hair:'bob',brow:'sad',hairC:'
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
  try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];
-  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});for(const k of PER)if(k in p&&ok(k,p[k]))S[w][k]=p[k];if('hair' in p&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,8)}}catch{}}
+  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});for(const k of PER)if(k in p&&ok(k,p[k]))S[w][k]=p[k];if('hair' in p&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,10);if(typeof p.own=='string')S[w].own=p.own.slice(0,10)}}catch{}}
 
 /* ── 셀셰이딩 재질. 알파 채널에 외곽선용 번호를 적는다 (200 이상은 외곽선 없음) ── */
 const LIT={lampOn:{value:1},lamp:{value:V(-2.1,2.2,3.2)},flash:{value:0},phone:{value:0},phoneP:{value:V(-1.05,1.0,2.15)}};
@@ -586,17 +587,19 @@ function draw(){
 /* ═════════ 조작 ═════════ */
 let tabNow='a';
 const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), own=k=>PER.includes(k)?S[tabNow]||{}:S;
-function mark(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);if(S[b.dataset.tab]?.name)b.textContent=S[b.dataset.tab].name})}
+function mark(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);})}
 function marks(){document.querySelectorAll('.pick').forEach(l=>{const k=l.dataset.c,v=own(k)[k],on=v&&!OPT[k][1].includes(v);l.classList.toggle('on',!!on);l.style.setProperty('--c',on?v:'#fffaf0');if(v)l.lastChild.value=v})}
 function apply(){DUO.forEach(p=>p.paint());for(const k of['quilt','wool'])M[k].uniforms.c.value.set(S[k]);
   try{localStorage.setItem('sheepnight',JSON.stringify(S))}catch{}
   mark();marks();if(!running)draw()}
 const field=k=>{const [l,o]=OPT[k];return `<fieldset><legend>${l}</legend><div class="row">${Array.isArray(o)?o.map((c,i)=>`<button class="sw" style="--c:${c}" data-k="${k}" data-v="${c}" aria-label="${l} ${i+1}"></button>`).join('')+`<label class="pick" data-c="${k}">+<input type="color" id="c-${k}" aria-label="${l} 직접 고르기"></label>`:Object.entries(o).map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>`};
+const look=k=>{if(k=='eyeC'||k=='brow'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
+const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나':'두리';
 function tab(w){tabNow=w;const act=w=='acts'||w=='text';$('look').hidden=act;$('acts').hidden=w!='acts';$('text').hidden=w!='text';if(w=='text')$('raw').value=store('play')||'';
-  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="8" autocomplete="off" value="${esc(S[w].name)}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('');
+  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('');
   mark();marks()}
-$('look').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;apply();if(k=='px')fit()};
-$('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;apply();return}if(e.target.id!='name')return;S[tabNow].name=e.target.value.trim()||(tabNow=='a'?'하나':'두리');apply();if(lines.length)talkers()};
+$('look').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;look(k);apply();if(k=='px')fit()};
+$('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};
 $('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불 끄기',light:'불 켜기',peek:'몰래 보기',yawn:'하품',toss:'마주 눕기',away:'등 돌리기',hold:'손잡기',steal:'이불 뺏기',kiss:'입맞춤',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',sleep:'잠들기'}],
  ['꿈','dream',Object.fromEntries('초원 노을 밤하늘 우주 눈밭 벚꽃 단풍 바다 사막 폐허 허들 울타리 책더미 케이크 선인장 눈사람 선물상자 베개더미 성벽 통나무 꽃밭 검 하트'.split(' ').map(x=>[x,x]))],
  ['양','sheep',Object.fromEntries('쳐다보는 양,대왕 양,아기 양 떼,넘어지는 양,황금 양,공중제비,높이 뛰는 양,밑으로 기어감,부수고 돌진,옆으로 돌아감,굴러감,풍선 타고 둥실,뒷걸음,졸면서,춤추는 양,왕관,모자,리본,안경,목도리,꽃,수면모자,늑대,NPC 닮은 양,PC 닮은 양'.split(',').map(x=>[x,x]))]].map(([l,k,o])=>`<fieldset><legend>${l}</legend><div class="row">${Object.entries(o).map(([v,n])=>`<button data-${k}="${v}">${n}</button>`).join('')}</div></fieldset>`).join('');
@@ -609,9 +612,8 @@ let last=0;
 function play(v){running=v;label();if(v){last=performance.now();requestAnimationFrame(loop)}}
 $('pause').onclick=()=>{if(ended){start(now);if(!running)play(true)}else play(!running)};
 function start(sc){load(sc);speak(sc.intro||[],sc.scene||'나란히 누워 양을 세기 시작한다.')}
-/* ═════════ OOC: 프롬프트. 꾸미기 항목을 늘리면 여기에도 저절로 들어간다 ═════════ */
+/* ═════════ OOC: 프롬프트. 모습은 사이트에서 꾸미고, 채팅에는 이야기만 맡긴다 ═════════ */
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('sheepnight-'+k);v===null?localStorage.removeItem('sheepnight-'+k):localStorage.setItem('sheepnight-'+k,v)}catch{return null}};
-const names=k=>Object.values(OPT[k][1]).join(', ');
 const prompt=()=>`[OOC: 롤플레잉을 잠시 중단한다. 본편과 무관한 막간으로, 잠 못 드는 밤 NPC와 PC가 한 침대에 누워 같이 양을 세는 장면을 출력한다.
 
 두 사람의 성격, 말투, 호칭, 현재 관계와 감정선, 지금까지의 서사와 대화, 세계관, 로어북, 페르소나, 유저노트를 모두 반영한다. 실제로 겪은 일, 했던 말, 둘만 아는 것이 대사와 사건에 묻어나야 하며, 다른 커플에게도 통할 뻔한 내용은 금지한다. 서먹하거나 다툰 사이면 그 공기까지 드러낸다. 이번만 PC의 대사와 행동도 페르소나에 맞게 서술한다.
@@ -624,16 +626,13 @@ const prompt=()=>`[OOC: 롤플레잉을 잠시 중단한다. 본편과 무관한
 
 답변 문구, 해설, 별표, 코드블록 없이 아래 형식만 출력한다.
 
-【NPC】이름: / 머리색: / 앞머리: / 뒷머리: / 눈색: / 눈썹:
-【PC】NPC와 같은 항목
-【밤】상황: 둘의 사이와 오늘 밤 분위기 한 문장 / 꿈: / 이불색: / NPC자세: / PC자세:
+【이름】NPC: / PC:
+【밤】상황: 둘의 사이와 오늘 밤 분위기 한 문장 / 꿈: / NPC자세: / PC자세:
 【숫자】NPC: 대사 / PC: 대사 / 현실: 방에서 일어난 일 / 연출: / 꿈: / 양: / 양대사:
 【결말】NPC: 잠든 숫자 또는 못 잠 / PC: 같은 방식 / 맺음: 마지막 한 문장
 【끝】
 
 【숫자】 줄을 사건 수만큼 반복하고, 그때까지 센 양의 수를 넣는다. 대사는 말한 순서대로 50자, 현실은 60자 이내. 연출부터 양대사까지는 필요할 때만 쓴다.
-색: 설정에 맞는 6자리 색상 코드, # 없이
-앞머리: ${names('front')} / 뒷머리: ${names('hair')} / 눈썹: ${names('brow')}
 자세: 마주, 천장, 등돌림
 
 아래는 그릴 수 있는 재료다. 다 쓰지 말고 둘에게 어울리는 것만 골라 섞는다. 없는 일은 대사와 현실로 쓴다.
@@ -659,15 +658,16 @@ function parse(raw){const out={sleep:{a:null,b:null},pose:{a:0,b:0},beats:[],loo
   let x=raw.replace(/\r/g,'').replace(/[\u200b-\u200d\ufeff]/g,'').replace(/：/g,':').replace(/／/g,'/').replace(/&nbsp;|\u00a0/g,' ')
     .replace(/\[\s*OOC\s*:[\s\S]*?\](?=\s|$)/gi,'')      // 보낸 OOC 까지 같이 복사한 경우
     .replace(/```\w*|[*`_\\]/g,'').replace(/^\s*(?:>|#{1,6}\s|-\s)\s*/gm,'');
-  x=x.replace(/[［〔\[]\s*(NPC|PC|A|B|밤|방|결말|끝|(?:양\s*)?\d{1,5}\s*(?:마리|번)?)\s*[\]〕］]/g,'【$1】');
+  x=x.replace(/[［〔\[]\s*(NPC|PC|A|B|이름|밤|방|결말|끝|(?:양\s*)?\d{1,5}\s*(?:마리|번)?)\s*[\]〕］]/g,'【$1】');
   if(!/【\s*(?:양\s*)?\d/.test(x))x=x.replace(/^\s*(?:양\s*)?(\d{1,5})\s*(?:마리|번)?\s*[.:)]?\s*(?=(?:NPC|PC|A|B|현실)\s*:)/gm,'【$1】');
-  const re=Math.max(x.lastIndexOf('【NPC'),x.lastIndexOf('【A')),fin=x.lastIndexOf('【끝',re);if(re>0&&fin>=0)x=x.slice(re); // 옛 결과 뒤에 새 결과를 붙인 경우
+  const re=Math.max(x.lastIndexOf('【이름'),x.lastIndexOf('【NPC'),x.lastIndexOf('【A')),fin=x.lastIndexOf('【끝',re);if(re>0&&fin>=0)x=x.slice(re); // 옛 결과 뒤에 새 결과를 붙인 경우
   const heads=[...x.matchAll(/【\s*([^】\n]{1,16}?)\s*】/g)],secs=heads.map((m,i)=>[m[1],x.slice(m.index+m[0].length,heads[i+1]?.index??x.length)]);
   const map=new Map();let gotEnd=false;
   for(const [h,body] of secs){const w=/^(NPC|A)\b/.test(h)?'a':/^(PC|B)\b/.test(h)?'b':null;
     if(w){out.head=true;for(const [k,v] of fields(body,['이름','머리색','머리카락색','앞머리','뒷머리','눈색','눈동자색','눈썹'])){const L=out.look[w];if(!v)continue;
         if(k=='이름')L.name=v.replace(/\s*[(（].*$/,'').slice(0,10);else if(k.startsWith('머리')){const c=colorOf(v);if(c)L.hairC=c}else if(k=='눈색'||k=='눈동자색'){const c=colorOf(v);if(c)L.eyeC=c}
         else{const id={앞머리:'front',뒷머리:'hair',눈썹:'brow'}[k],o=optOf(id,v);if(o)L[id]=o}}}
+    else if(/^이름/.test(h)){out.head=true;for(const [k,v] of fields(body,['NPC','PC','A','B']))if(v)out.look[k=='NPC'||k=='A'?'a':'b'].name=v.replace(/\s*[(（].*$/,'').slice(0,10)}
     else if(/^(밤|방)/.test(h))for(const [k,v] of fields(body,['상황','꿈','이불색','이불 색','NPC자세','NPC 자세','PC자세','PC 자세'])){
         if(k=='상황')out.scene=v;else if(k=='꿈')out.dream=v;else if(k.startsWith('이불')){const c=colorOf(v);if(c)out.look.quilt=c}else out.pose[k[0]=='N'?'a':'b']=/마주/.test(v)?1:/등/.test(v)?-1:0}
     else if(/^끝/.test(h))out.end=true}
@@ -701,13 +701,13 @@ $('copy').onclick=()=>copy($('copy'),prompt());
 function use(raw){let o=parse(raw);const old=store('play');
   if(o.beats.length&&!o.head&&old&&parse(old).cut){raw=old+'\n'+raw;o=parse(raw)} // 이어받은 뒷부분이면 앞부분과 잇는다
   if(!o.beats.length){note(o.error);return false}
-  for(const w of['a','b'])Object.assign(S[w],o.look[w]);if(o.look.quilt)S.quilt=o.look.quilt;
+  for(const w of['a','b'])S[w].name=S[w].own||o.look[w].name||(w=='a'?'NPC':'PC'); // 모습은 사이트에서 꾸민 그대로 둔다
   store('play',raw);apply();show('talk');start(o);if(!running)play(true);
   note(o.cut?'결과가 중간에 잘린 것 같아요. 받은 데까지 재생할게요.':'',o.cut);return true}
 $('paste').oninput=()=>{const x=$('paste').value;if(!x.trim()){if($('more').hidden)note('');return}if(use(x)){$('paste').value='';$('paste').blur()}};
 $('more').onclick=()=>copy($('more'),`[OOC: 방금 출력이 중간에 끊겼다. 같은 형식으로 【${now.beats[now.beats.length-1].n}】 줄부터 다시 이어서 【끝】까지만 출력한다. 앞부분은 반복하지 않는다.]`);
 $('run').onclick=()=>{if(!use($('raw').value)){show('talk')}};
-$('demo').onclick=()=>{store('play',null);note('');show('talk');start(SAMPLE);if(!running)play(true)};
+$('demo').onclick=()=>{store('play',null);S.a.name=S.a.own||'하나';S.b.name=S.b.own||'두리';apply();note('');show('talk');start(SAMPLE);if(!running)play(true)};
 $('prompt').value=prompt();
 if(location.hash=='#effects')document.querySelector('[data-tab=acts]').hidden=false; // 그래픽 확인용
 

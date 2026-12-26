@@ -127,22 +127,27 @@ const SAMPLE={sleep:{a:42,b:38},pose:{a:0,b:0},intro:[['b','잠이 안 와…'],
 
 const OPT={
  acc:['머리 장식',{towel:'양머리 수건',cap:'수면 모자',none:'없음'}],
- front:['앞머리',{flat:'일자',chop:'삐죽'}],
+ face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대'}],
+ front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',bun:'만두 머리',curl:'곱슬',mess:'까치집',short:'짧은 머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
  eye:['눈매',{round:'동글',flat:'일자',angry:'화난',sad:'슬픈'}],
  eyeC:['눈색',['#8a4a2c','#2f7f8c','#4f8f4a','#c23a3f','#7a5aa8']],
  brow:['눈썹',{sad:'처진',flat:'일자',up:'올라간'}],
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
- quilt:['이불',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const PER=['acc','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quilt'];
-const S={a:{name:'하나',acc:'towel',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
- b:{name:'두리',acc:'towel',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
- quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?2:3};
+ quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
+ quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분'};
+const PER=['acc','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
+const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
+ b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
+ quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?2:3};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
- try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];
+ try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];if(Array.isArray(o.items))S.items=o.items.filter(k=>k in ITEMS);
   for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});for(const k of PER)if(k in p&&ok(k,p[k]))S[w][k]=p[k];if('hair' in p&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,10);if(typeof p.own=='string')S[w].own=p.own.slice(0,10)}}catch{}}
+
+const FRINGE={"flat": [[-0.754, -0.281], [-0.538, -0.234], [-0.421, -0.039], [-0.262, 0.127], [-0.297, -0.088], [-0.278, -0.224], [-0.038, -0.299], [0.19, -0.35], [0.262, -0.183], [0.311, 0.037], [0.396, -0.176], [0.485, -0.326], [0.655, -0.358], [0.8, -0.366]], "spike": [[-0.706, -0.285], [-0.489, -0.006], [-0.498, -0.187], [-0.213, 0.19], [-0.241, -0.089], [-0.185, -0.337], [-0.141, -0.125], [-0.075, -0.439], [0.184, -0.137], [0.16, -0.367], [0.34, 0.092], [0.575, -0.354], [0.63, -0.107], [0.75, -0.372], [0.874, -0.354]], "side": [[-0.731, -0.306], [-0.649, 0.015], [-0.572, -0.232], [-0.526, 0.058], [-0.393, 0.115], [-0.296, 0.111], [-0.207, 0.085], [-0.148, 0.015], [-0.203, -0.297], [-0.016, -0.02], [0.034, -0.334], [0.209, -0.161], [0.231, -0.337], [0.502, -0.116], [0.519, -0.479], [0.675, -0.266], [0.723, -0.464], [0.828, -0.395]], "mid": [[-0.764, -0.192], [-0.592, 0.089], [-0.578, -0.185], [-0.376, 0.179], [-0.285, -0.184], [-0.214, 0.113], [-0.099, 0.149], [0.012, 0.123], [0.148, 0.068], [0.12, -0.262], [0.303, -0.002], [0.331, -0.29], [0.489, -0.114], [0.526, -0.376], [0.669, -0.144], [0.714, -0.385], [0.808, -0.34]], "chop": [[-0.79, 0.02], [-0.72, 0.1], [-0.64, -0.01], [-0.55, 0.17], [-0.44, -0.02], [-0.34, 0.19], [-0.24, 0.03], [-0.13, 0.22], [-0.02, 0.05], [0.1, 0.25], [0.17, 0.27], [0.27, 0.08], [0.36, 0.2], [0.45, -0.01], [0.56, 0.13], [0.64, -0.03], [0.72, 0.06], [0.79, -0.02]]};
 
 /* ── 셀셰이딩 재질. 알파 채널에 외곽선용 번호를 적는다 (200 이상은 외곽선 없음) ── */
 const LIT={lampOn:{value:1},lamp:{value:V(-2.1,2.2,3.2)},flash:{value:0},phone:{value:0},phoneP:{value:V(-1.05,1.0,2.15)}};
@@ -156,6 +161,13 @@ function mat(color,o={}){
      float m=mod(a+b,2.)*2.+b,q=mod(e+f,2.)*2.+f;return (m*4.+q+.5)/16.;}
    void main(){vec3 N=normalize(gl_FrontFacing?n:-n),k=c;
     if(pat==1.){vec2 g=fract(o.xz*1.55);k=mix(c,c2,step(.5,g.x)*.5+step(.5,g.y)*.5);}          // 체크 이불
+    if(pat==6.)k=mix(c,c2,step(.5,fract(o.z*1.9)));                                            // 줄무늬
+    if(pat>=7.&&pat<=10.){float fq=pat==7.?1.75:1.4,rw=floor(o.x*fq);vec2 d=vec2(fract(o.x*fq)-.5,fract(o.z*fq+mod(rw,2.)*.5)-.5),g=vec2(dot(d,vec2(.68,-.73)),dot(d,vec2(-.73,-.68))*.72)*2.;float h=0.;
+      if(pat==7.)h=step(length(g),.46);                                                         // 물방울
+      if(pat==8.){vec2 a=g*1.75;a.y=a.y*.95+.18;float e=a.x*a.x+a.y*a.y-1.;h=step(e*e*e-a.x*a.x*a.y*a.y*a.y*1.5,0.);} // 하트
+      if(pat==9.){float t=atan(g.x,g.y),l=length(g);h=step(l,.44+.17*cos(t*5.));}                // 별
+      if(pat==10.){h=step(length(g*vec2(.8,1.)-vec2(0.,.06)),.52);k=mix(c,c2,h);vec2 a=g-vec2(0.,-.2);if(length(a*vec2(1.2,1.))<.27||length((vec2(abs(a.x),a.y)-vec2(.3,.12))*vec2(1.,1.8))<.14)k=vec3(.36,.24,.25);h=0.;} // 양
+      if(pat<10.)k=mix(c,c2,h);}
     if(pat==2.){float r=floor(o.z*2.2);k=mix(c,c2,step(.5,fract(r*.5+.1))*.55);float s=fract(o.x*.42+r*.37);if(s<.018||fract(o.z*2.2)<.05)k=c*.72;} // 마루
     if(pat==3.){k=mix(c,c2,step(.5,fract((o.x+o.z)*.9)));}                                     // 벽지
     if(pat==4.){float r=length(o.xz);k=mix(c,c2,step(.5,fract(r*1.6)));}                       // 러그
@@ -273,16 +285,14 @@ const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.405,.02),o=group(g);
 const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,6,12,PI),line0,0,.02,.01);mL.rotation.z=PI;
 // 머리카락
 const cap=group(head);{const h=add(cap,new T.SphereGeometry(1,28,16,0,PI*2,0,PI*.56),M.hairC,0,.02,-.04,R*1.09,R*1.06,R*1.08);h.rotation.x=-.85}
-const bangs={flat:group(head),chop:group(head)};
-const fringe=(to,XY,end)=>{const LINE=XY
-  .map(([x,y])=>{const q=Math.asin((y-(x>0?.045:.015))/(R*.99));return[Math.asin(clamp((x<-.4?x*1.05:x-.02)/(R*1.03*cos(q)),-1,1)),q]});LINE.unshift([-1.6,end]);LINE.push([1.6,end-.12]);
- const edge=y=>{let k=0;while(k<LINE.length-2&&y>LINE[k+1][0])k++;const [a,b]=LINE[k],[c,d]=LINE[k+1];return mix(b,d,clamp((y-a)/(c-a)))};
- const nx=220,ny=12,P=[],I=[];
- for(let i=0;i<=nx;i++){const y=mix(-1.55,1.55,i/nx),e=edge(y);for(let j=0;j<=ny;j++){const v=j/ny,q=mix(e,1.25,v**1.3),k=R*(j?1.075+.05*sin(min(1,v*2.2)*PI/2):.97);P.push(sin(y)*cos(q)*k*1.0,sin(q)*k*.96,cos(y)*cos(q)*k*.99)}}
- for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=i*(ny+1)+j,b=a+ny+1;I.push(a,b,a+1,b,b+1,a+1)}
- const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();add(to,g,M.hairC)};
-fringe(bangs.flat,[[-.78,-.16],[-.76,-.12],[-.69,-.06],[-.58,-.04],[-.47,-.01],[-.38,0],[-.335,.07],[-.31,.15],[-.27,.24],[-.225,.24],[-.2,.15],[-.17,.06],[-.1,.03],[0,.035],[.08,.01],[.24,.01],[.275,.1],[.29,.19],[.32,.19],[.37,.06],[.42,-.01],[.47,-.07],[.54,-.1],[.62,-.12],[.69,-.16],[.73,-.23],[.76,-.32]],-.3);
-fringe(bangs.chop,[[-.79,.02],[-.72,.1],[-.64,-.01],[-.55,.17],[-.44,-.02],[-.34,.19],[-.24,.03],[-.13,.22],[-.02,.05],[.1,.25],[.17,.27],[.27,.08],[.36,.2],[.45,-.01],[.56,.13],[.64,-.03],[.72,.06],[.79,-.02]],-.1);
+// 앞머리: 끝선(정면에서 본 x, y)을 따라 머리 껍질을 오려낸다. 가닥이 겹치는 모양도 된다
+const bangs={};
+const fringe=XY=>{const G=group(head),A=XY[0],Z=XY[XY.length-1],poly=[[-1.4,A[1]-.12],...XY,[1.4,Z[1]-.1],[1.4,2],[-1.4,2]];
+ const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[d,e]=poly[j];if(b>y!=e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+ const nx=190,ny=120,P=[],Q=[],I=[];
+ for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const y=mix(-1.55,1.55,i/nx),q=mix(-.62,1.25,j/ny),k=R*1.1,X=sin(y)*cos(q)*k,Y=sin(q)*k*.96,Z=cos(y)*cos(q)*k*.99;P.push(X,Y,Z);Q.push(inside(X+.04*Z,Y+.135*Z))}
+ for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=i*(ny+1)+j,b=a+ny+1;if(Q[a]&&Q[b]&&Q[a+1])I.push(a,b,a+1);if(Q[b]&&Q[b+1]&&Q[a+1])I.push(b,b+1,a+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();add(G,g,M.hairC);return G};
 const HS={};const hs=k=>HS[k]=group(head);
 {const g=hs('bob');for(const s of[-1,1]){ball(g,M.hairC,s*.76,-.16,-.16,.16,.46,.3);ball(g,M.hairC,s*.66,-.5,-.12,.17,.3,.2)}}
 {const g=hs('long');for(const s of[-1,1]){ball(g,M.hairC,s*.72,-.2,-.05,.16,.5,.3);const a=ball(g,M.hairC,s*.86,-.72,.02,.16,.55,.2);a.rotation.z=s*.28;const b=ball(g,M.hairC,s*.7,-.9,.18,.12,.42,.14);b.rotation.z=-s*.08}}
@@ -301,17 +311,38 @@ const AC={};
  const cv=new T.CatmullRomCurve3(pts);for(let i=0;i<=22;i++){const t=i/22,p=cv.getPoint(t);ball(g,c,p.x,p.y,p.z,mix(.76,.13,t**.75))}
  const t=add(g,new T.TorusGeometry(R*.9,.15,12,40),towel,0,.42,-.05);t.rotation.x=PI/2-.25;ball(g,towel,1.05,.6,.22,.2)}
 AC.none=group(head);
+// 안경과 안대
+const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441',{id:NL}),lens=mat('#2b2733',{id:NL,glow:.5}),sleep=mat('#5b6fa8',{soft:.7}),ly=-.375;
+ const pair=(k,f)=>{const g=GL[k]=group(head);for(const s of[-1,1]){const q=on(s*.385-.025,ly,.075);g.add(q);f(q,s)}return g};
+ const bar=(g,m)=>{const b=add(g,new T.CapsuleGeometry(.02,.2,4,6),m,-.025,ly+.05,.73);b.rotation.z=PI/2};
+ bar(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,6,26),gold_)),gold_);
+ bar(pair('square',q=>{for(const y of[-.17,.17])add(q,rbox(.46,.045,.04,.015),rim,0,y,0);for(const x of[-.21,.21])add(q,rbox(.045,.36,.04,.015),rim,x,0,0)}),rim);
+ bar(pair('shades',(q,s)=>{ball(q,lens,0,-.01,0,.235,.2,.03);ball(q,white,-.09,.07,.03,.05,.025,.01)}),lens);
+ const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,6,14,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
 p.paint=()=>{for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  const chop=P.front=='chop';bangs.chop.visible=chop;bangs.flat.visible=!chop};
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front]);for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}
 let t=0;
 const DUO=[person('a',ZA,1),person('b',ZB,-1)];
+
+// ── 침실 소품: 방 탭에서 켜고 끈다
+const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=(p,m,a,b,h,x=0,y=0,z=0)=>add(p,new T.CylinderGeometry(a,b,h,18),m,x,y,z);
+ {const g=mk('teddy',bed,-.72,1.42,-2.2),f=c('#b9804f',{soft:.6}),l=c('#ecc99b',{soft:.6});g.rotation.set(0,.75,.35);ball(g,f,0,.02,0,.3,.32,.26);ball(g,f,0,.46,.02,.29,.27,.26);for(const s of[-1,1]){ball(g,f,s*.21,.68,0,.11);ball(g,l,s*.21,.68,.07,.06);ball(g,f,s*.28,.08,.12,.12,.15,.12);ball(g,dark,s*.1,.5,.25,.035,.045,.03)}ball(g,l,0,.39,.23,.12,.09,.08);ball(g,dark,0,.42,.3,.04,.03,.03);const b=c('#d8383f');for(const s of[-1,1])ball(g,b,s*.09,.24,.24,.09,.065,.05)}
+ {const g=mk('lamb',bed,1.55,1.42,-1.45),w=c('#fff6e6',{soft:.5}),f=c('#f3c9a8',{soft:.6});g.rotation.y=.8;add(g,blob(fib(16,(x,y,z)=>[x*.24,.05+y*.2,z*.2,.15])),w);ball(g,f,0,.3,.24,.17,.18,.15);add(g,blob([[0,.45,.2,.12],[-.1,.42,.2,.09],[.1,.42,.2,.09]]),w);for(const s of[-1,1]){ball(g,f,s*.2,.32,.2,.09,.05,.05);ball(g,dark,s*.07,.31,.38,.028,.035,.02)}}
+ {const g=mk('book',bed,.5,1.6,1.25),p=c('#fff8e8'),k=c('#2f8f95'),t=c('#8a7f7a',{id:NL});g.rotation.set(.1,.5,-.12);for(const s of[-1,1]){const b=group(g,0,0,s*.24);b.rotation.x=s*-.16;add(b,rbox(.62,.05,.48,.02),k,0,-.03,0);add(b,rbox(.56,.06,.44,.02),p,0,.02,0);for(let i=0;i<4;i++)add(b,rbox(.025,.02,.3,.005),t,-.18+i*.12,.055,0)}}
+ {const g=mk('bulbs',room),w=c('#4a3a33',{id:NL}),P=[];for(let i=0;i<=72;i++){const d=i*.125,s=i%12/12,y=3.3-.3*4*s*(1-s);P.push(d<2.9?V(-3.32,y,.2-d):V(-3.32+d-2.9,y,-2.7))}add(g,new T.TubeGeometry(new T.CatmullRomCurve3(P),150,.024,5),w);const col=['#ffd24a','#ff8a7a','#8fe0d0','#ffb6d0'];TH.bulbM=col.map(x=>mat(x,{glow:1,id:NL}));P.forEach((p,i)=>{if(i%3==1)ball(g,TH.bulbM[(i/3|0)%4],p.x+.05,p.y-.1,p.z+.05,.085,.11,.085)})}
+ {const g=mk('frame',room,-.28,2.55,-2.7),w=c('#c98a52'),p=c('#fff3dc'),r=c('#e0444a',{id:NL});add(g,rbox(1.02,.8,.1,.04),w);add(g,rbox(.82,.6,.12,.02),p);for(const [x,m] of[[-.17,'#4a2b2a'],[.17,'#20242e']]){const h=c(m,{id:NL});ball(g,c('#ffe0c8',{id:NL}),x,-.05,.07,.13,.13,.02);ball(g,h,x,.03,.075,.14,.09,.02);ball(g,x<0?r:c('#6fa8c9',{id:NL}),x,-.24,.07,.15,.1,.02)}for(const s of[-1,1])ball(g,r,s*.035,.2,.07,.045);ball(g,r,0,.16,.07,.04)}
+ {const g=mk('clock',room,.66,2.42,-2.7),f=c('#fff8e8'),r=c('#d8383f'),d=c('#33222a',{id:NL});const a=cy(g,r,.44,.44,.1),b=cy(g,f,.35,.35,.13);a.rotation.x=b.rotation.x=PI/2;for(let i=0;i<12;i+=3)ball(g,d,sin(i*PI/6)*.27,cos(i*PI/6)*.27,.07,.025);const hand=(l,w)=>{const h=group(g,0,0,.09);add(h,rbox(w,l,.02,.005),d,0,l/2-.02,0);return h};TH.hh=hand(.17,.055);TH.mm=hand(.26,.04)}
+ {const g=mk('curtain',win),m=c('#e9a0a0'),n=c('#d98888'),b=c('#c98a52');const r=cy(g,b,.045,.045,3.1,.2,1.24,0);r.rotation.x=PI/2;for(const s of[-1,1]){ball(g,b,.2,1.24,s*1.56,.09);for(let i=0;i<4;i++)add(g,rbox(.12,2.55-.1*i,.2,.06),i%2?n:m,.2,-.05+.05*i,s*(1.42-i*.15))}}
+ {const g=mk('balloon',room,-2.15,2.2,2.3);const r=c('#e0444a',{soft:.4});for(const [x,y,z,m] of[[0,1.25,0,r],[.15,1.55,-.42,c('#ffd24a',{soft:.4})]]){ball(g,m,x,y,z,.3,.37,.3);ball(g,c('#fff1ea',{id:NL,glow:1}),x+.14,y+.14,z+.2,.05,.08,.05);const q=add(g,new T.TubeGeometry(new T.CatmullRomCurve3([V(x,y-.35,z),V(x*.6,y*.45,z*.7+.06),V(-.25,-.05,0)]),12,.018,5),c('#fff1dc',{id:NL}))}TH.bal=g}
+ {const g=mk('mug',room,-2.05,.92,3.0),m=c('#8fd0cf');cy(g,m,.13,.12,.26,0,.13,0);cy(g,c('#6b4226',{id:NL}),.1,.1,.02,0,.26,0);const h=add(g,new T.TorusGeometry(.07,.025,6,12),m,.1,.13,.1);h.rotation.y=-PI/4}
+ TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k))}
 
 /* ── 방 소품 연출 ── */
 const phone=group(bed,-1.2,1.0,2.08);phone.rotation.set(0,.35,0);add(phone,rbox(.34,.06,.58,.03),mat('#2b2f3a'));
@@ -587,6 +618,7 @@ function step(dt){t+=dt;
   const th=since('thunder');dawn+=(dawnTo-dawn)*min(1,dt*.8);LIT.flash.value=th<.12||(th>.24&&th<.5)?1:th<.9?.35:dawn*.4;if(LIT.flash.value>.5)sky.uniforms.c.value.set('#d8f4f2');else sky.uniforms.c.value.set(weather=='rain'?'#22394a':weather=='snow'?'#38566b':'#1d4a63').lerp(DAWN,dawn);
   LIT.lampOn.value+=(lampTo-LIT.lampOn.value)*min(1,dt*6);M.shadeN.uniforms.glow.value=LIT.lampOn.value>.7?.75:.05;
   drops.forEach((m,i)=>{m.visible=!!weather;if(!weather)return;const rain=weather=='rain';m.position.y-=dt*(rain?3.4:.55);if(m.position.y<-.95)m.position.y+=1.9;m.scale.set(.02,rain?.13:.045,rain?.018:.045);if(!rain)m.position.z+=sin(t*1.5+i)*dt*.12});
+  {const d=new Date(),m=d.getMinutes();TH.mm.rotation.z=-m/30*PI;TH.hh.rotation.z=-(d.getHours()%12+m/60)/6*PI;TH.bulbM.forEach((b,i)=>b.uniforms.glow.value=sin(t*1.6+i*1.57)>-.35?1:.25);TH.bal.rotation.x=sin(t*.9)*.06}
   scenery(dt);
   const c=since('cat'),D1=14;cat.visible=c<D1;if(cat.visible){const a=clamp(c/.8),z=clamp((c-D1+.8)/.8),k=1-ease(a)+ease(z);cat.rotation.y=-.75;cat.position.set(1.3+k*.4,1.2+br*.02+sin(a*PI)*.8+sin(z*PI)*.7-k*1.4,.3+k*3.4);cat.t.rotation.y=sin(t*2)*.3;cat.scale.set(1.3,1.3*(1+sin(t*2.4)*.03-(a>=1&&c<1?.15:0)),1.3)}
   if(shown<total){shown=min(total,shown+dt*17);type();doneAt=t}}
@@ -611,18 +643,18 @@ function draw(){
 /* ═════════ 조작 ═════════ */
 let tabNow='a';
 const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), own=k=>PER.includes(k)?S[tabNow]||{}:S;
-function mark(){document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);})}
+function mark(){document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',S.items.includes(b.dataset.i)));document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);})}
 function marks(){document.querySelectorAll('.pick').forEach(l=>{const k=l.dataset.c,v=own(k)[k],on=v&&!OPT[k][1].includes(v);l.classList.toggle('on',!!on);l.style.setProperty('--c',on?v:'#fffaf0');if(v)l.lastChild.value=v})}
-function apply(){DUO.forEach(p=>p.paint());for(const k of['quilt','wool'])M[k].uniforms.c.value.set(S[k]);
+function apply(){DUO.forEach(p=>p.paint());for(const k of['quilt','wool'])M[k].uniforms.c.value.set(S[k]);M.quilt.uniforms.pat.value=+S.quiltP;TH.show();
   try{localStorage.setItem('sheepnight',JSON.stringify(S))}catch{}
   mark();marks();if(!running)draw()}
 const field=k=>{const [l,o]=OPT[k];return `<fieldset><legend>${l}</legend><div class="row">${Array.isArray(o)?o.map((c,i)=>`<button class="sw" style="--c:${c}" data-k="${k}" data-v="${c}" aria-label="${l} ${i+1}"></button>`).join('')+`<label class="pick" data-c="${k}">+<input type="color" id="c-${k}" aria-label="${l} 직접 고르기"></label>`:Object.entries(o).map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>`};
-const look=k=>{if(k=='eyeC'||k=='brow'||k=='eye'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
+const look=k=>{if(k=='eyeC'||k=='brow'||k=='eye'||k=='face'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
 const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나':'두리';
 function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidden=w!='acts';
-  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('');
+  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('')+`<fieldset><legend>침실 소품</legend><div class="row">${Object.entries(ITEMS).map(([k,n])=>`<button data-i="${k}">${n}</button>`).join('')}</div></fieldset>`;
   mark();marks()}
-$('look').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;look(k);apply()};
+$('look').onclick=e=>{const it=e.target.dataset.i;if(it){S.items=S.items.includes(it)?S.items.filter(k=>k!=it):[...S.items,it];apply();return}const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;look(k);apply()};
 $('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};
 $('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불 끄기',light:'불 켜기',peek:'몰래 보기',yawn:'하품',toss:'마주 눕기',away:'등 돌리기',hold:'손잡기',steal:'이불 뺏기',kiss:'입맞춤',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',sleep:'잠들기'}],
  ['꿈','dream',Object.fromEntries('초원 노을 밤하늘 우주 눈밭 벚꽃 단풍 바다 사막 폐허 허들 울타리 책더미 케이크 선인장 눈사람 선물상자 베개더미 성벽 통나무 꽃밭 검 하트'.split(' ').map(x=>[x,x]))],

@@ -130,14 +130,14 @@ const OPT={
  front:['앞머리',{flat:'일자',chop:'삐죽'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',bun:'만두 머리',curl:'곱슬',mess:'까치집',short:'짧은 머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
+ eye:['눈매',{round:'동글',flat:'일자',angry:'화난',sad:'슬픈'}],
  eyeC:['눈색',['#8a4a2c','#2f7f8c','#4f8f4a','#c23a3f','#7a5aa8']],
  brow:['눈썹',{sad:'처진',flat:'일자',up:'올라간'}],
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
- quilt:['이불',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']],
- wool:['양털',['#e0444a','#fff6e6','#f6a7b0','#5a4a52','#9fd6d8']]};
-const PER=['acc','front','hair','hairC','brow','eyeC','skin'], ALL=['quilt','wool'];
-const S={a:{name:'하나',acc:'towel',front:'flat',hair:'bob',brow:'sad',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
- b:{name:'두리',acc:'towel',front:'chop',hair:'short',brow:'sad',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
+ quilt:['이불',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
+const PER=['acc','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quilt'];
+const S={a:{name:'하나',acc:'towel',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
+ b:{name:'두리',acc:'towel',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
  quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?2:3};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
@@ -258,14 +258,18 @@ function on(x,y,out=0){const a=x/FX,b=y/(y<0?FY:.71),d=V(a,b,Math.sqrt(max(.02,1
 for(const s of[-1,1])ball(head,M.skin,s*R*.97,-.06,0,.1,.14,.1);
 const line0=mat('#1c0f16',{id:NL,glow:1});
 const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.405,.02),o=group(g);
-  ball(o,dark,0,0,0,.15,.168,.045);
-  const ir=M.eyeN=M.eyeN||mat(P.eyeC,{id:NL,glow:.45});ball(o,ir,0,-.045,.025,.108,.104,.035);
-  const hi=M.hi=M.hi||mat('#ffffff',{id:NL,glow:1});ball(o,hi,-.05,.065,.05,.05,.05,.02);ball(o,hi,.055,-.075,.055,.026,.026,.015);
-  const lid=add(g,new T.TorusGeometry(.152,.026,6,18,PI*.8),line0,0,.02,.02);lid.rotation.z=PI*.1;
-  const shut=add(g,new T.TorusGeometry(.15,.036,8,24,PI*.8),line0,0,.06,.055);shut.rotation.z=PI*1.08;shut.scale.y=1.1;shut.scale.x=1.08;
+  const ir=M.eyeN=M.eyeN||mat(P.eyeC,{id:NL,glow:.45}),hi=M.hi=M.hi||mat('#ffffff',{id:NL,glow:1}),lid=group(g,0,.02,.02),shut=group(g,0,.06,.055),kinds={};
+  // 눈매: 둥근 눈의 위쪽을 직선으로 자른다. c 는 자르는 높이, m 은 기울기
+  for(const [k,c,m] of[['round'],['flat',.07,0],['angry',.088,s*.4],['sad',.088,-s*.4]]){const a=group(o),l=group(lid),d=group(shut),line=x=>c==null?9:c+m*x;kinds[k]=[a,l,d];
+   const part=(mt,x,y,z,rx,ry,rz)=>{const q=SPH.clone(),p=q.attributes.position;for(let i=0;i<p.count;i++){const X=x+p.getX(i)*rx;p.setXYZ(i,X,min(y+p.getY(i)*ry,line(X)),z+p.getZ(i)*rz)}add(a,q,mt)};
+   part(dark,0,0,0,.15,.168,.045);part(ir,0,-.045,.025,.108,.104,.035);const hy=min(.065,line(-.05)-.05);ball(a,hi,-.05,hy,.05,.05,.05,.02);ball(a,hi,.055,-.075,.055,.026,.026,.015);
+   if(c==null){add(l,new T.TorusGeometry(.152,.026,6,18,PI*.8),line0).rotation.z=PI*.1;const q=add(d,new T.TorusGeometry(.15,.036,8,24,PI*.8),line0);q.rotation.z=PI*1.08;q.scale.set(1.08,1.1,1)}
+   else{const w=add(l,new T.CapsuleGeometry(.03,.25,4,8),line0,s*.012,c-.02+m*s*.012,.03);w.rotation.z=PI/2+Math.atan(m);
+    if(k=='sad'){const q=add(d,new T.TorusGeometry(.15,.036,8,24,PI*.7),line0,0,-.01,0);q.rotation.z=PI*1.15-s*.26;q.scale.set(1.08,1,1)}
+    else{const q=add(d,new T.CapsuleGeometry(.036,.25,4,8),line0,0,-.09,0);q.rotation.z=PI/2+(k=='angry'?s*.3:0)}}}
   const br=on(s*.36-.02,-.105,.02);const b=add(br,new T.CapsuleGeometry(.025,.15,4,8),line0,0,0,.01);b.rotation.z=PI/2-s*.42;
   const k=ball(head,skinN,s*.565-.005,-.585,.43,.155,.066,.02);k.rotation.z=.16;
-  return{o,lid,shut,b,k,bs:k.scale.clone()}});
+  return{o,lid,shut,b,k,kinds,bs:k.scale.clone()}});
 const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,6,12,PI),line0,0,.02,.01);mL.rotation.z=PI;
 // 머리카락
 const cap=group(head);{const h=add(cap,new T.SphereGeometry(1,28,16,0,PI*2,0,PI*.56),M.hairC,0,.02,-.04,R*1.09,R*1.06,R*1.08);h.rotation.x=-.85}
@@ -302,7 +306,7 @@ const p={key,dir,drop,hand:hands[dir>0?0:1],head,eyes,mO,mL,torso,ev:{},sleepy:0
 p.paint=()=>{for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
-  eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
+  eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
   const chop=P.front=='chop';bangs.chop.visible=chop;bangs.flat.visible=!chop};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}
@@ -613,7 +617,7 @@ function apply(){DUO.forEach(p=>p.paint());for(const k of['quilt','wool'])M[k].u
   try{localStorage.setItem('sheepnight',JSON.stringify(S))}catch{}
   mark();marks();if(!running)draw()}
 const field=k=>{const [l,o]=OPT[k];return `<fieldset><legend>${l}</legend><div class="row">${Array.isArray(o)?o.map((c,i)=>`<button class="sw" style="--c:${c}" data-k="${k}" data-v="${c}" aria-label="${l} ${i+1}"></button>`).join('')+`<label class="pick" data-c="${k}">+<input type="color" id="c-${k}" aria-label="${l} 직접 고르기"></label>`:Object.entries(o).map(([v,n])=>`<button data-k="${k}" data-v="${v}">${n}</button>`).join('')}</div></fieldset>`};
-const look=k=>{if(k=='eyeC'||k=='brow'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
+const look=k=>{if(k=='eyeC'||k=='brow'||k=='eye'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
 const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나':'두리';
 function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidden=w!='acts';
   if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('');

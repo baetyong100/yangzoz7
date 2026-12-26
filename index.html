@@ -149,7 +149,7 @@ const PER=['acc','wingC','face','front','hair','hairC','brow','eye','eyeC','skin
 const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개'};
 const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
- quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?1:2};
+ quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:min(screen.width,screen.height)<700?1:2};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
  try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];if(Array.isArray(o.items))S.items=o.items.filter(k=>k in ITEMS);
@@ -1044,9 +1044,7 @@ function filming(){if(!rec?.m)return;paintFrame(rec.c,rec.k,rec.size);const s=(t
 $('cut').onclick=stopRec;
 document.addEventListener('visibilitychange',()=>{if(!rec?.m)return;if(document.hidden){if(rec.m.state=='recording')rec.m.pause()}else if(rec.m.state=='paused')rec.m.resume()});
 
-let slow=0,seen=0;
 function loop(now){if(!running)return;
-  if(!rec&&seen<150&&now-last<400&&!document.hidden){if(++seen>30&&now-last>42)slow++;if(seen==150&&slow>70&&S.px<2){S.px=2;fit()}} // 느린 기기에서는 도트를 키워 가볍게
   const dt=min(.05,(now-last)/1000);last=now;step(dt);draw();filming();requestAnimationFrame(loop)}
 $('load').remove();apply();goHome();
 const ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe($('stage'));fit();step(.001);

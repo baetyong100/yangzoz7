@@ -138,7 +138,7 @@ const OPT={
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',bun:'만두 머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
- eye:['눈매',{round:'동글',flat:'일자',angry:'화난',sad:'슬픈'}],
+ eye:['눈매',{round:'동글',flat:'일자',angry:'화난',sad:'슬픈',bean:'콩눈',beanC:'콩눈+눈색'}],
  eyeC:['눈색',['#8a4a2c','#2f7f8c','#4f8f4a','#c23a3f','#7a5aa8']],
  brow:['눈썹',{sad:'처진',flat:'일자',up:'올라간'}],
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
@@ -312,7 +312,7 @@ function on(x,y,out=0){const a=x/FX,b=y/(y<0?FY:.71),d=V(a,b,Math.sqrt(max(.02,1
   g.position.set(x,y,faceAt(d).z+out);g.rotation.set(-Math.asin(d.y)*.6,Math.atan2(d.x,d.z)*.5,0,'YXZ');return g}
 for(const s of[-1,1])ball(head,M.skin,s*R*.97,-.06,0,.1,.14,.1);
 const line0=mat('#1c0f16',{id:NL,glow:1});
-const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.405,.02),o=group(g);
+const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.505,.095),o=group(g);
   const ir=M.eyeN=M.eyeN||mat(P.eyeC,{id:NL,glow:.45}),hi=M.hi=M.hi||mat('#ffffff',{id:NL,glow:1}),lid=group(g,0,.02,.02),shut=group(g,0,.06,.055),kinds={};
   // 눈매: 둥근 눈의 위쪽을 직선으로 자른다. c 는 자르는 높이, m 은 기울기
   for(const [k,c,m] of[['round'],['flat',.07,0],['angry',.088,s*.4],['sad',.088,-s*.4]]){const a=group(o),l=group(lid),d=group(shut),line=x=>c==null?9:c+m*x;kinds[k]=[a,l,d];
@@ -322,8 +322,11 @@ const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.405,.02),o=group(g);
    else{const w=add(l,new T.CapsuleGeometry(.03,.25,4,8),line0,s*.012,c-.02+m*s*.012,.03);w.rotation.z=PI/2+Math.atan(m);
     if(k=='sad'){const q=add(d,new T.TorusGeometry(.15,.036,10,32,PI*.7),line0,0,-.01,0);q.rotation.z=PI*1.15-s*.26;q.scale.set(1.08,1,1)}
     else{const q=add(d,new T.CapsuleGeometry(.036,.25,4,8),line0,0,-.09,0);q.rotation.z=PI/2+(k=='angry'?s*.3:0)}}}
-  const br=on(s*.36-.02,-.105,.02);const b=add(br,new T.CapsuleGeometry(.025,.15,4,8),line0,0,0,.01);b.rotation.z=PI/2-s*.42;
-  const k=ball(head,skinN,s*.565-.005,-.585,.43,.155,.066,.02);k.rotation.z=.16;
+  // 콩눈: 작아서 조금 덜 내린다
+  for(const k of['bean','beanC']){const a=group(o,0,.05,0),d=group(shut,0,.05,0);kinds[k]=[a,group(lid),d];ball(a,line0,0,-.02,0,.1,.125,.045);if(k=='beanC')ball(a,ir,0,-.075,.03,.07,.055,.035);ball(a,hi,-.03,.035,.05,.026,.03,.015);
+   const q=add(d,new T.TorusGeometry(.115,.034,10,32,PI*.8),line0);q.rotation.z=PI*1.08;q.scale.set(1.08,1.05,1)}
+  const br=on(s*.36-.02,-.16,.02);const b=add(br,new T.CapsuleGeometry(.025,.15,4,8),line0,0,0,.01);b.rotation.z=PI/2-s*.42;
+  const k=ball(head,skinN,s*.565-.005,-.63,.4,.155,.066,.02);k.rotation.z=.16;
   return{o,lid,shut,b,k,kinds,bs:k.scale.clone()}});
 const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,10,32,PI),line0,0,.02,.01);mL.rotation.z=PI;
 // 머리카락
@@ -355,9 +358,9 @@ const AC={};
  const t=add(g,new T.TorusGeometry(R*.9,.15,10,40),towel,0,.42,-.05);t.rotation.x=PI/2-.25;ball(g,towel,1.05,.6,.22,.2)}
 AC.none=group(head);
 // 안경과 안대
-const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441',{id:NL}),lens=mat('#2b2733',{id:NL,glow:.5}),sleep=mat('#5b6fa8',{soft:.7}),ly=-.375;
- const pair=(k,f)=>{const g=GL[k]=group(head);for(const s of[-1,1]){const q=on(s*.385-.025,ly,.075);g.add(q);f(q,s)}return g};
- const bar=(g,m)=>{const b=add(g,new T.CapsuleGeometry(.02,.2,4,6),m,-.025,ly+.05,.73);b.rotation.z=PI/2};
+const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441',{id:NL}),lens=mat('#2b2733',{id:NL,glow:.5}),sleep=mat('#5b6fa8',{soft:.7}),ly=-.47;
+ const pair=(k,f)=>{const g=GL[k]=group(head);for(const s of[-1,1]){const q=on(s*.385-.025,ly,.16);g.add(q);f(q,s)}return g};
+ const bar=(g,m)=>{const b=add(g,new T.CapsuleGeometry(.02,.2,4,6),m,-.025,ly+.05,.77);b.rotation.z=PI/2};
  bar(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,10,32),gold_)),gold_);
  bar(pair('square',q=>{for(const y of[-.17,.17])add(q,rbox(.46,.045,.04,.015),rim,0,y,0);for(const x of[-.21,.21])add(q,rbox(.045,.36,.04,.015),rim,x,0,0)}),rim);
  bar(pair('shades',(q,s)=>{ball(q,lens,0,-.01,0,.235,.2,.03);ball(q,white,-.09,.07,.03,.05,.025,.01)}),lens);
@@ -651,7 +654,7 @@ function step(dt){t+=dt;
    p.sleepy+=((asleep?1:clamp(count/42)*.62)-p.sleepy)*min(1,dt*2);p.turn+=(p.turnTo-p.turn)*min(1,dt*3);p.torso.scale.y=.3+b*.015;
    head.rotation.set(-.05+ya*.12+b*.012,-.56+dir*(p.turn*(p.turn<0?.5:.24)+pk*(dir>0?.42:.24))-ph*.2+(asleep?0:sin(T0*.5)*.05),-dir*(p.turn*.13+pk*.06)+roll*.12*dir);const la=bump(p.since('laugh'),1.8),shy=bump(p.since('shy'),5),an=bump(p.since('cross'),3.6);const ks=bump(since('kiss'),3),kw=p.since('kiss')<3?.42:.16,tr=p.since('tear'),sh=bump(p.since('shiver'),2.4)||(thief&&thief!=p?sv*.6:0);
    head.position.set(dir*(p.turn*.1+pk*.05+ks*kw)+sh*sin(t*46)*.014,-say*.012+la*sin(t*22)*.018,ya*.03);head.rotation.y+=dir*ks*.3;
-   p.drop.visible=tr<3.2;if(p.drop.visible){const k=ease(clamp(tr/2.6));p.drop.position.set(dir>0?-.36:.33,-.5-k*.22,.6-k*.16);p.drop.scale.set(.06,.085,.04).multiplyScalar(clamp(tr*3)*clamp((3.2-tr)*3))}
+   p.drop.visible=tr<3.2;if(p.drop.visible){const k=ease(clamp(tr/2.6));p.drop.position.set(dir>0?-.36:.33,-.58-k*.17,.6-k*.16);p.drop.scale.set(.06,.085,.04).multiplyScalar(clamp(tr*3)*clamp((3.2-tr)*3))}
    if(!p.h0)p.h0=p.hand.position.clone();p.hand.position.set(mix(p.h0.x,-.57,holdV),mix(p.h0.y,.37,holdV)+sin(holdV*PI)*.12,mix(p.h0.z,dir*.12,holdV));
    // 기본은 감은 눈. 깰 만한 일이 생기면 떴다가 스르르 다시 감는다
    let op=0;for(const [a,d] of WAKE){const k=p.since(a);if(k<d)op=max(op,clamp(k/.12)*ease(clamp((d-k)/.8)))}

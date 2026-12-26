@@ -146,7 +146,7 @@ const OPT={
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
 const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골'};
 const PER=['acc','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
-const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개'};
+const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기'};
 const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:1};
@@ -260,7 +260,7 @@ const quilt=group(bed,0,.9,0);
 function lock(pts,rad,n=22,k=10){const cv=new T.CatmullRomCurve3(pts.map(p=>V(...p))),g=new T.TubeGeometry(cv,n,1,k),p=g.attributes.position,m=g.attributes.normal;
  for(let i=0;i<=n;i++){const r=rad(i/n),c=cv.getPointAt(i/n);for(let j=0;j<=k;j++){const q=i*(k+1)+j;p.setXYZ(q,c.x+m.getX(q)*r,c.y+m.getY(q)*r,c.z+m.getZ(q)*r)}}g.curve=cv;return g}
 const swell=(a,b,end=.02)=>u=>mix(a,b,sin(min(1,u*1.6)*PI/2))*(u<.62?1:mix(end/b,1,Math.sqrt(max(0,1-((u-.62)/.38)**2))));
-const X_={rib:{ribW:mat('#fffaf2',{soft:.5}),ribK:mat('#37313d',{soft:.4}),ribB:mat('#5b9fd8',{soft:.5})},lace:mat('#fffaf4',{soft:.6}),lace2:mat('#e9d6d8',{soft:.4}),horn:mat('#fffaf0',{soft:.6}),
+const X_={rib:{ribW:mat('#fffaf2',{soft:.5}),ribK:mat('#37313d',{soft:.4}),ribB:mat('#5b9fd8',{soft:.5})},lace:mat('#fffaf4',{soft:.6}),volt:mat('#2f8cff',{id:NL,glow:1,two:1}),volt2:mat('#e6fbff',{id:NL,glow:1,two:1}),lace2:mat('#e9d6d8',{soft:.4}),horn:mat('#fffaf0',{soft:.6}),
  fe:mat('#fffefa',{soft:.7,glow:.4}),fe2:mat('#fffefa',{soft:.7,glow:.4}),scale:mat('#201d26',{soft:.6}),scale2:mat('#201d26',{soft:.6}),};
 // 뒷머리 다섯 가지. o 는 상대 반대쪽
 function moreHair(hs,hair,o,hair2){const tie=mat('#e0444a',{soft:.4});
@@ -289,8 +289,12 @@ function moreWear(p,head,neck,o,z0){const X={},P=S[p.key];
  // 자리: 어깨 위치(화면 가로, 세로, 깊이)와 기울기 [천사, 용], 크기
  const AT={a:{'-1':[-1.658,.631,1.75,1.2,0,1],1:[-.846,1.077,1.0,-.35,0,1]},b:{'-1':[-.091,1.534,.62,1.2,.1,.9],1:[.767,2.073,.95,0,.12,1]}}[p.key];
  for(const k of['angel','wing']){const g=X[k]=group(bed);g.quaternion.copy(SEE);g.W=[-1,1].map(s=>{const [x,y,z,ra,rb,sc]=AT[s],w=group(g,x,y,z);w.scale.setScalar(sc);w.r0=k=='angel'?ra:rb;add(w,flat(k=='angel'?feather(s):bat(s)),X_[(k=='angel'?'fe':'scale')+(p.key=='a'?'':2)]);return w})}
+ // 두 손에서 푸른 전기가 파직파직 튄다. 지그재그 가닥을 잠깐씩 새로 그린다
+ {const g=X.volt=group(bed);g.H=[0,1].map(()=>{const h=group(g);h.quaternion.copy(SEE);const N=4,S=3,mk=m=>{const G=new T.BufferGeometry(),I=[];for(let b=0;b<N;b++)for(let i=0;i<S;i++){const o=(b*(S+1)+i)*2;I.push(o,o+1,o+2,o+1,o+3,o+2)}G.setAttribute('position',new T.BufferAttribute(new Float32Array(N*(S+1)*6),3));const nm=new Float32Array(N*(S+1)*6);for(let i=2;i<nm.length;i+=3)nm[i]=1;G.setAttribute('normal',new T.BufferAttribute(nm,3));G.setIndex(I);const q=add(h,G,m);q.frustumCulled=false;return G.attributes.position};return{h,N,S,out:mk(X_.volt),core:mk(X_.volt2)}});
+  g.zap=(H,live)=>{for(let b=0;b<H.N;b++){const on=Math.random()<live,a0=(b+Math.random()*.8)/H.N*PI*2,bend=(Math.random()-.5)*.7,len=mix(.24,.42,Math.random())*(sin(a0+bend*.6)>.1?.55:1),sg=Math.random()<.5?1:-1,P=[];for(let i=0;i<=H.S;i++){const u=i/H.S,a=a0+bend*u,r=.12+len*(i==1?.5:i==2?.42:u),j=i&&i<H.S?sg*(i%2?1:-1)*mix(.05,.085,Math.random()):0;P.push([cos(a)*r-sin(a)*j,sin(a)*r+cos(a)*j])}
+    P.forEach(([x,y],i)=>{const q=P[min(i+1,H.S)],o=P[max(i-1,0)],dx=q[0]-o[0],dy=q[1]-o[1],l=hypot(dx,dy)||1,f=on?[.8,1,1,.12][i]:0,k=(b*(H.S+1)+i)*2;for(const [A,w,z] of[[H.out,.05,.2],[H.core,.021,.22]]){A.setXYZ(k,x-dy/l*w*f,y+dx/l*w*f,z);A.setXYZ(k+1,x+dy/l*w*f,y-dx/l*w*f,z)}})}H.out.needsUpdate=H.core.needsUpdate=true}}
  p.wear=()=>{const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.s0=sc*(both?q>0?.86:.74:1);w.scale.setScalar(w.s0)}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
- p.flap=()=>{const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})};return X}
+ p.flap=()=>{if(X.volt.visible&&p.hand){const n=p.asleep?5:11,k=(t+p.ph)*n|0;X.volt.H.forEach((H,i)=>{const h=i?p.hand2:p.hand;H.h.position.copy(h.position).add(quilt.position);if(H.k!==k){H.k=k;const burst=sin(k*.55+i*2.1+p.ph)>-.25;X.volt.zap(H,burst?p.asleep?.35:.7:.12)}})}const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})};return X}
 /* ── 캐릭터: 같은 틀로 두 명을 만든다. dir 은 상대가 있는 쪽 ── */
 function person(key,z0,dir){const P=S[key],M={};
 for(const k of['hairC','eyeC','skin','paja'])M[k]=mat(k=='paja'?'#f6e3b4':P[k],{two:k=='hairC',id:k=='skin'?190:undefined,soft:{skin:1,hairC:.55,paja:.5}[k]||0});

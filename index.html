@@ -73,7 +73,7 @@ summary{cursor:pointer;padding:10px 0}.pick{position:relative;width:44px;height:
 #recbar{position:fixed;left:10px;top:10px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--ink);padding:0 0 0 12px}#recbar i{width:12px;height:12px;background:var(--red);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.2}}#recbar button{border-width:0 0 0 2px}
 #done{position:fixed;inset:0;z-index:6;background:#12262fe0;display:grid;place-items:center;padding:16px}#done>div{background:var(--panel);border:3px solid var(--ink);padding:14px;max-width:min(100%,760px);display:grid;gap:12px;justify-items:center}#view img,#view video{display:block;max-width:100%;max-height:66vh;border:2px solid var(--ink)}#told{margin:0;font-size:15px;word-break:keep-all}#told:empty{display:none}
 [hidden]{display:none!important}
-@media(min-width:760px){#talk{grid-template-columns:minmax(0,1fr) 420px;align-items:end;gap:24px}}@media(max-width:600px){#say p{font-size:17px}}@media(max-width:400px){#io>button{font-size:14px}}
+#real,#say .fin,#intro p{text-wrap:pretty}@media(min-width:1080px){#talk{grid-template-columns:minmax(0,1fr) 400px;align-items:end;gap:28px}}@media(max-width:600px){#say p{font-size:17px}}@media(max-width:400px){#io>button{font-size:14px}}
 </style>
 <div id="recbar" hidden><i></i><span id="took">0:00</span><button id="cut">여기까지만 저장</button></div>
 <div id="done" role="dialog" aria-label="저장하기" hidden><div><div id="view"></div><p id="told"></p><div class="row"><button id="save" class="main">저장하기</button><button id="share">공유하기</button><button id="nope">닫기</button></div></div></div>
@@ -587,7 +587,7 @@ function room_(){const box=$('say'),re=$('real'),was=[box.innerHTML,re.textConte
 const talkers=()=>{$('say').replaceChildren(...lines.map(([w,x],i)=>{const p=document.createElement('p'),b=document.createElement('b');p.className=w;p.hidden=true;b.textContent=S[w].name;p.append(b,document.createTextNode(''));return p}));type()};
 function finish(){ended=true;for(const p of DUO)if(now.sleep[p.key]==null){p.awake=true;dawnTo=1}
   const p=document.createElement('p');p.textContent=DUO.map(p=>S[p.key].name+(now.sleep[p.key]==null?' 끝내 못 잠':` ${now.sleep[p.key]}마리에 잠듦`)).join(', ');
-  lines=[];total=0;$('say').replaceChildren(p);$('real').textContent=named(now.close||'');label()}
+  p.className='fin';lines=[];total=0;$('say').replaceChildren(p);$('real').textContent=named(now.close||'');label()}
 const busy=()=>cues.length||shown<total||t-doneAt<rest;
 // 양을 묘사한 말 → 모습과 행동. "분홍 리본 단 아기 양이 졸면서 굴러간다" 처럼 섞어 써도 읽는다
 const MOVE=[[/공중제비|덤블링|재주|텀블링/,'flip'],[/높이|로켓|솟구|치솟|깡충|깡총|껑충|폴짝/,'high'],[/밑으로|아래로|기어|엎드|포복|납작/,'under'],[/부수|부순|부숴|부쉈|들이받|돌진|박살|뚫/,'smash'],[/돌아서|돌아간|돌아가|돌아감|비켜|옆으로|우회|피해/,'around'],[/굴러|데굴|구르|구른/,'roll'],[/날아|풍선|둥실|떠서|떠간|떠다|날개|헤엄|비행/,'fly'],[/거꾸로|뒤로|뒷걸음/,'moon'],[/졸면|졸린|자면서|꾸벅|잠든/,'sleep'],[/춤|빙글|뱅글/,'dance'],[/넘어지|넘어진|넘어짐|걸려|미끄러|자빠/,'trip'],[/쳐다|노려|빤히|째려/,'stare']];

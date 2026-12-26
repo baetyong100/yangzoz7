@@ -134,9 +134,8 @@ const OPT={
  brow:['눈썹',{sad:'처진',flat:'일자',up:'올라간'}],
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quilt:['이불',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']],
- wool:['양털',['#e0444a','#fff6e6','#f6a7b0','#5a4a52','#9fd6d8']],
- px:['도트 크기',{2:'작게',3:'보통',4:'크게',6:'아주 크게'}]};
-const PER=['acc','front','hair','hairC','brow','eyeC','skin'], ALL=['quilt','wool','px'];
+ wool:['양털',['#e0444a','#fff6e6','#f6a7b0','#5a4a52','#9fd6d8']]};
+const PER=['acc','front','hair','hairC','brow','eyeC','skin'], ALL=['quilt','wool'];
 const S={a:{name:'하나',acc:'towel',front:'flat',hair:'bob',brow:'sad',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
  b:{name:'두리',acc:'towel',front:'chop',hair:'short',brow:'sad',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
  quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?2:3};
@@ -619,7 +618,7 @@ const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나'
 function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidden=w!='acts';
   if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join(''):ALL.map(field).join('');
   mark();marks()}
-$('look').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;look(k);apply();if(k=='px')fit()};
+$('look').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;look(k);apply()};
 $('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};
 $('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불 끄기',light:'불 켜기',peek:'몰래 보기',yawn:'하품',toss:'마주 눕기',away:'등 돌리기',hold:'손잡기',steal:'이불 뺏기',kiss:'입맞춤',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',sleep:'잠들기'}],
  ['꿈','dream',Object.fromEntries('초원 노을 밤하늘 우주 눈밭 벚꽃 단풍 바다 사막 폐허 허들 울타리 책더미 케이크 선인장 눈사람 선물상자 베개더미 성벽 통나무 꽃밭 검 하트'.split(' ').map(x=>[x,x]))],

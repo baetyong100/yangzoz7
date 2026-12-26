@@ -242,9 +242,10 @@ const quilt=group(bed,0,.9,0);
 {const nx=44,nz=84,P=[],I=[];const X0=-.64,X1=2.28,W=2.55;
  for(let i=0;i<=nx;i++)for(let j=0;j<=nz;j++){const u=i/nx,s=j/nz*2-1,x=mix(X0,X1,u);
    const e=clamp((abs(s)-.89)/.11),z=Math.sign(s)*(min(abs(s),.89)/.89*W*.96+e*.1);
-   // 깃 쪽은 두 사람 어깨를 따라가고, 그 아래는 하나로 둥글게 부푼다
-   let neck=0;for(const c of[ZA,ZB])neck+=.25*Math.exp(-((z-c)**2)/.42);
-   const k=ease(clamp(u/.42)),dz=clamp(1-(abs(z)/2.42)**2.4),dx=Math.sqrt(clamp(1-((u-.42)/.6)**2)),lump=mix(neck,.74*Math.sqrt(dz)*dx,k),y=.13+lump-e**1.6*.62-.1*clamp((u-.94)/.06)**2;
+   // 두 사람 몸을 따라 한 명씩 둥글게 부푼다. 깃 쪽은 어깨 높이에 맞춘다
+   let neck=0,body=0;const k=ease(clamp(u/.3)),dx=u<.3?1:Math.sqrt(clamp(1-((u-.3)/.7)**2.6));
+   for(const c of[ZA,ZB]){const d=z-c,w=.9;neck+=.25*Math.exp(-(d*d)/.42);body=max(body,.74*clamp(1-(d/w)**2)**.5)}
+   const y=.13+mix(neck,body*dx,k)-e**1.6*.62-.1*clamp((u-.94)/.06)**2;
    P.push(x+e*.05*sin(j+i*.6),y,z+e*.05*sin(x*8))}
  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){const a=i*(nz+1)+j,b=a+nz+1;I.push(a,a+1,b,b,a+1,b+1)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();

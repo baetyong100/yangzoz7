@@ -141,7 +141,7 @@ const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽
 const PER=['acc','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8'},
  b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8'},
- quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?2:3};
+ quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?1:2};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
  try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];if(Array.isArray(o.items))S.items=o.items.filter(k=>k in ITEMS);
@@ -182,14 +182,14 @@ function mat(color,o={}){
     gl_FragColor=vec4(mix(q,k,glow),id);}`});
 }
 const NL=230; // 외곽선 없음
-const SPH=new T.SphereGeometry(1,20,14);
+const SPH=new T.SphereGeometry(1,28,18);
 function add(p,g,m,x=0,y=0,z=0,sx=1,sy=sx,sz=sx){const h=new T.Mesh(g,m);h.position.set(x,y,z);h.scale.set(sx,sy,sz);p.add(h);return h}
 const ball=(p,m,...a)=>add(p,SPH,m,...a);
 const group=(p,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);p.add(g);return g};
 function rbox(w,h,d,r=.1){const g=new T.BoxGeometry(w,h,d,8,8,8),p=g.attributes.position,n=g.attributes.normal,a=V(w/2-r,h/2-r,d/2-r),v=V(),c=V();
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);c.set(clamp(v.x,-a.x,a.x),clamp(v.y,-a.y,a.y),clamp(v.z,-a.z,a.z));v.sub(c);
     if(v.lengthSq()<1e-9)continue;v.normalize();n.setXYZ(i,v.x,v.y,v.z);p.setXYZ(i,c.x+v.x*r,c.y+v.y*r,c.z+v.z*r)}return g}
-function blob(list,geo=new T.IcosahedronGeometry(1,2)){const P=[],N=[],p=geo.attributes.position,v=V();
+function blob(list,geo=new T.IcosahedronGeometry(1,4)){const P=[],N=[],p=geo.attributes.position,v=V();
   for(const [x,y,z,r] of list)for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).normalize();N.push(v.x,v.y,v.z);P.push(x+v.x*r,y+v.y*r,z+v.z*r)}
   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setAttribute('normal',new T.Float32BufferAttribute(N,3));return g}
 const fib=(n,f)=>Array.from({length:n},(_,i)=>{const y=1-2*(i+.5)/n,r=Math.sqrt(1-y*y),a=i*2.39996;return f(r*cos(a),y,r*sin(a),i)});
@@ -203,7 +203,7 @@ const wood=mat('#a8643c'),wood2=mat('#c98a52'),white=mat('#fff6e8'),sheet=mat('#
 add(room,rbox(40,.2,40,.02),mat('#b97a4b',{pat:2,c2:'#a96b40'}),16,-.1,17);
 add(room,rbox(.3,20,40,.02),wall,-3.6,9.9,17);add(room,rbox(40,20,.3,.02),wall,16,9.9,-2.9);
 add(room,rbox(.14,.34,40,.03),trim,-3.4,.17,17);add(room,rbox(40,.34,.14,.03),trim,16,.17,-2.7);
-const rug=add(room,new T.CylinderGeometry(2.1,2.1,.06,40),mat('#e9b9a0',{pat:4,c2:'#fff0d8'}),1.3,.03,3.9);
+const rug=add(room,new T.CylinderGeometry(2.1,2.1,.06,32),mat('#e9b9a0',{pat:4,c2:'#fff0d8'}),1.3,.03,3.9);
 // 창문
 const win=group(room,-3.42,3.6,1.5);
 const sky=mat('#1d4a63',{glow:1});add(win,rbox(.06,2,2.2,.02),sky);
@@ -214,12 +214,12 @@ const drops=[...Array(16)].map((_,i)=>ball(win,M.drop=M.drop||mat('#cfe9f2',{glo
 // 협탁과 램프
 const nt=group(room,-2.4,0,3.3);
 add(nt,rbox(1,.9,.95,.07),wood2,0,.47,0);add(nt,rbox(.06,.26,.65,.02),wood,.5,.6,0);ball(nt,trim,.55,.6,0,.06);
-add(nt,new T.CylinderGeometry(.2,.24,.1,20),trim,0,.98,0);add(nt,new T.CylinderGeometry(.05,.05,.5,10),trim,0,1.2,0);
-add(nt,new T.CylinderGeometry(.24,.44,.52,24),M.shadeN=mat('#ffd98a',{glow:.75}),0,1.62,0);
+add(nt,new T.CylinderGeometry(.2,.24,.1,32),trim,0,.98,0);add(nt,new T.CylinderGeometry(.05,.05,.5,32),trim,0,1.2,0);
+add(nt,new T.CylinderGeometry(.24,.44,.52,32),M.shadeN=mat('#ffd98a',{glow:.75}),0,1.62,0);
 // 슬리퍼
 [['#f0b0a8',.25],['#8fc3c4',1.55]].forEach(([c,x])=>{const m=mat(c);for(const i of[0,1]){const s=group(room,x+i*.45,.12,3.35+i*.1);s.rotation.y=.3-i*.45;ball(s,m,0,0,0,.17,.1,.3);ball(s,white,0,.09,.1,.16,.09,.16)}});
 // 화분
-const pot=group(room,3.1,0,-1.9);add(pot,new T.CylinderGeometry(.42,.32,.62,20),mat('#d8715a'),0,.31,0);
+const pot=group(room,3.1,0,-1.9);add(pot,new T.CylinderGeometry(.42,.32,.62,32),mat('#d8715a'),0,.31,0);
 const leaf=mat('#4f9a62');for(let i=0;i<9;i++){const a=i*2.4,l=ball(pot,leaf,cos(a)*.35,1+i*.08,sin(a)*.35,.13,.48,.08);l.rotation.set(sin(a)*.7,-a,-cos(a)*.7)}
 // 침대
 const bed=group(room);
@@ -257,12 +257,12 @@ neck.matrixAutoUpdate=true;
 neck.quaternion.setFromRotationMatrix(new T.Matrix4().makeBasis(V(0,0,-1),V(-.77,.638,0),V(.638,.77,0)));
 // 목과 둥근 잠옷 깃
 M.neckN=mat(P.skin,{soft:.75,id:191});ball(neck,M.neckN,0,-.72,-.1,.15,.2,.15);
-{const c=add(neck,new T.TorusGeometry(.25,.09,12,30),M.paja,0,-.9,-.16);c.rotation.x=PI/2+.1;ball(neck,M.paja,0,-1.0,-.34,.36,.2,.16)}
+{const c=add(neck,new T.TorusGeometry(.25,.09,10,32),M.paja,0,-.9,-.16);c.rotation.x=PI/2+.1;ball(neck,M.paja,0,-1.0,-.34,.36,.2,.16)}
 const head=group(neck);
 const R=.76;
 // 얼굴형: 볼과 턱이 한 번에 이어지는 둥근 타원
 const FX=.765,FY=.83,FZ=.7,faceAt=d=>{const c=ease(clamp(-d.y/.92));return V(d.x*FX*(1+.3*c)+.012,d.y*(d.y<0?FY:.71),d.z*FZ*(1+.12*c))}; // c: 입 옆으로 갈수록 차오르는 볼살
-{const g=new T.SphereGeometry(1,36,28),p=g.attributes.position,v=V();for(let i=0;i<p.count;i++){const f=faceAt(v.fromBufferAttribute(p,i));p.setXYZ(i,f.x,f.y,f.z)}add(head,g,M.skin)}
+{const g=new T.SphereGeometry(1,56,40),p=g.attributes.position,v=V();for(let i=0;i<p.count;i++){const f=faceAt(v.fromBufferAttribute(p,i));p.setXYZ(i,f.x,f.y,f.z)}add(head,g,M.skin)}
 const skinN=mat('#f08a80',{id:NL,soft:1});
 // 정면에서 본 (x,y) 자리에 붙인다
 function on(x,y,out=0){const a=x/FX,b=y/(y<0?FY:.71),d=V(a,b,Math.sqrt(max(.02,1-a*a-b*b))),g=group(head);
@@ -275,21 +275,21 @@ const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.405,.02),o=group(g);
   for(const [k,c,m] of[['round'],['flat',.07,0],['angry',.088,s*.4],['sad',.088,-s*.4]]){const a=group(o),l=group(lid),d=group(shut),line=x=>c==null?9:c+m*x;kinds[k]=[a,l,d];
    const part=(mt,x,y,z,rx,ry,rz)=>{const q=SPH.clone(),p=q.attributes.position;for(let i=0;i<p.count;i++){const X=x+p.getX(i)*rx;p.setXYZ(i,X,min(y+p.getY(i)*ry,line(X)),z+p.getZ(i)*rz)}add(a,q,mt)};
    part(dark,0,0,0,.15,.168,.045);part(ir,0,-.045,.025,.108,.104,.035);const hy=min(.065,line(-.05)-.05);ball(a,hi,-.05,hy,.05,.05,.05,.02);ball(a,hi,.055,-.075,.055,.026,.026,.015);
-   if(c==null){add(l,new T.TorusGeometry(.152,.026,6,18,PI*.8),line0).rotation.z=PI*.1;const q=add(d,new T.TorusGeometry(.15,.036,8,24,PI*.8),line0);q.rotation.z=PI*1.08;q.scale.set(1.08,1.1,1)}
+   if(c==null){add(l,new T.TorusGeometry(.152,.026,10,32,PI*.8),line0).rotation.z=PI*.1;const q=add(d,new T.TorusGeometry(.15,.036,10,32,PI*.8),line0);q.rotation.z=PI*1.08;q.scale.set(1.08,1.1,1)}
    else{const w=add(l,new T.CapsuleGeometry(.03,.25,4,8),line0,s*.012,c-.02+m*s*.012,.03);w.rotation.z=PI/2+Math.atan(m);
-    if(k=='sad'){const q=add(d,new T.TorusGeometry(.15,.036,8,24,PI*.7),line0,0,-.01,0);q.rotation.z=PI*1.15-s*.26;q.scale.set(1.08,1,1)}
+    if(k=='sad'){const q=add(d,new T.TorusGeometry(.15,.036,10,32,PI*.7),line0,0,-.01,0);q.rotation.z=PI*1.15-s*.26;q.scale.set(1.08,1,1)}
     else{const q=add(d,new T.CapsuleGeometry(.036,.25,4,8),line0,0,-.09,0);q.rotation.z=PI/2+(k=='angry'?s*.3:0)}}}
   const br=on(s*.36-.02,-.105,.02);const b=add(br,new T.CapsuleGeometry(.025,.15,4,8),line0,0,0,.01);b.rotation.z=PI/2-s*.42;
   const k=ball(head,skinN,s*.565-.005,-.585,.43,.155,.066,.02);k.rotation.z=.16;
   return{o,lid,shut,b,k,kinds,bs:k.scale.clone()}});
-const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,6,12,PI),line0,0,.02,.01);mL.rotation.z=PI;
+const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,10,32,PI),line0,0,.02,.01);mL.rotation.z=PI;
 // 머리카락
-const cap=group(head);{const h=add(cap,new T.SphereGeometry(1,28,16,0,PI*2,0,PI*.56),M.hairC,0,.02,-.04,R*1.09,R*1.06,R*1.08);h.rotation.x=-.85}
+const cap=group(head);{const h=add(cap,new T.SphereGeometry(1,48,28,0,PI*2,0,PI*.56),M.hairC,0,.02,-.04,R*1.09,R*1.06,R*1.08);h.rotation.x=-.85}
 // 앞머리: 끝선(정면에서 본 x, y)을 따라 머리 껍질을 오려낸다. 가닥이 겹치는 모양도 된다
 const bangs={};
 const fringe=XY=>{const G=group(head),A=XY[0],Z=XY[XY.length-1],poly=[[-1.4,A[1]-.12],...XY,[1.4,Z[1]-.1],[1.4,2],[-1.4,2]];
  const inside=(x,y)=>{let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const [a,b]=poly[i],[d,e]=poly[j];if(b>y!=e>y&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
- const nx=190,ny=120,P=[],Q=[],I=[];
+ const nx=320,ny=200,P=[],Q=[],I=[];
  for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const y=mix(-1.55,1.55,i/nx),q=mix(-.62,1.25,j/ny),k=R*1.1,X=sin(y)*cos(q)*k,Y=sin(q)*k*.96,Z=cos(y)*cos(q)*k*.99;P.push(X,Y,Z);Q.push(inside(X+.04*Z,Y+.135*Z))}
  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=i*(ny+1)+j,b=a+ny+1;if(Q[a]&&Q[b]&&Q[a+1])I.push(a,b,a+1);if(Q[b]&&Q[b+1]&&Q[a+1])I.push(b,b+1,a+1)}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();add(G,g,M.hairC);return G};
@@ -298,27 +298,27 @@ const HS={};const hs=k=>HS[k]=group(head);
 {const g=hs('long');for(const s of[-1,1]){ball(g,M.hairC,s*.72,-.2,-.05,.16,.5,.3);const a=ball(g,M.hairC,s*.86,-.72,.02,.16,.55,.2);a.rotation.z=s*.28;const b=ball(g,M.hairC,s*.7,-.9,.18,.12,.42,.14);b.rotation.z=-s*.08}}
 {const g=hs('bun');for(const s of[-1,1]){ball(g,M.hairC,s*.6,.68,-.05,.31);ball(g,mat('#e0444a'),s*.5,.53,-.04,.2,.17,.2);const a=ball(g,M.hairC,s*.74,-.24,.12,.09,.4,.12);a.rotation.z=s*.08}}
 {const g=hs('curl');const L=fib(46,(x,y,z)=>[x*R*1.02,y*R+.04,z*R-.07,.23]).filter(([x,y,z])=>!(z>.12&&y<.5&&abs(x)<.66)&&!(y<-.3&&z>-.3&&abs(x)<.5)&&!(y<-.55));add(g,blob(L),M.hairC)}
-{const g=hs('mess');for(const [x,y,z,r] of[[-.45,.72,0,.6],[-.1,.86,-.05,.15],[.25,.84,0,-.3],[.58,.62,0,-.75],[-.7,.4,0,1],[.78,.3,0,-1.2]]){const c=add(g,new T.ConeGeometry(.2,.52,10),M.hairC,x,y,z);c.rotation.z=r}for(const s of[-1,1])ball(g,M.hairC,s*.7,-.05,0,.12,.28,.24)}
-{const g=hs('short');for(const s of[-1,1]){ball(g,M.hairC,s*.77,.0,-.1,.11,.3,.3);ball(g,M.hairC,s*.7,-.22,-.3,.12,.24,.2)}for(const [x,r] of[[-.08,.35],[.12,-.35]]){const q=add(g,new T.ConeGeometry(.11,.34,8),M.hairC,x,.86,-.05);q.rotation.z=r}}
+{const g=hs('mess');for(const [x,y,z,r] of[[-.45,.72,0,.6],[-.1,.86,-.05,.15],[.25,.84,0,-.3],[.58,.62,0,-.75],[-.7,.4,0,1],[.78,.3,0,-1.2]]){const c=add(g,new T.ConeGeometry(.2,.52,20),M.hairC,x,y,z);c.rotation.z=r}for(const s of[-1,1])ball(g,M.hairC,s*.7,-.05,0,.12,.28,.24)}
+{const g=hs('short');for(const s of[-1,1]){ball(g,M.hairC,s*.77,.0,-.1,.11,.3,.3);ball(g,M.hairC,s*.7,-.22,-.3,.12,.24,.2)}for(const [x,r] of[[-.08,.35],[.12,-.35]]){const q=add(g,new T.ConeGeometry(.11,.34,20),M.hairC,x,.86,-.05);q.rotation.z=r}}
 // 장식
 const AC={};
-{const g=AC.towel=group(head);const t=add(g,new T.TorusGeometry(R*.86,.17,12,40),towel,0,.47,-.05);t.scale.set(1,1,1.5);t.rotation.x=PI/2-.22;
+{const g=AC.towel=group(head);const t=add(g,new T.TorusGeometry(R*.86,.17,10,40),towel,0,.47,-.05);t.scale.set(1,1,1.5);t.rotation.x=PI/2-.22;
  const line=mat('#e0a09a',{id:NL});
  for(const s of[-1,1]){const r=group(g,s*.82,.46,.12);r.rotation.y=s*.5;r.rotation.z=-s*.1;
-  const a=add(r,new T.TorusGeometry(.19,.13,12,26),towel);a.scale.z=1.35;ball(r,towel,0,0,.03,.12,.12,.17);
-  const l=add(r,new T.TorusGeometry(.17,.02,6,22,PI*1.5),line,0,0,.17);l.rotation.z=s>0?.4:2;}}
+  const a=add(r,new T.TorusGeometry(.19,.13,10,32),towel);a.scale.z=1.35;ball(r,towel,0,0,.03,.12,.12,.17);
+  const l=add(r,new T.TorusGeometry(.17,.02,10,32,PI*1.5),line,0,0,.17);l.rotation.z=s>0?.4:2;}}
 {const g=AC.cap=group(head),c=mat('#d8383f'),pts=[V(0,.35,-.1),V(.12,.85,-.12),V(.45,1.12,-.05),V(.85,.98,.1),V(1.02,.7,.2)];
  const cv=new T.CatmullRomCurve3(pts);for(let i=0;i<=22;i++){const t=i/22,p=cv.getPoint(t);ball(g,c,p.x,p.y,p.z,mix(.76,.13,t**.75))}
- const t=add(g,new T.TorusGeometry(R*.9,.15,12,40),towel,0,.42,-.05);t.rotation.x=PI/2-.25;ball(g,towel,1.05,.6,.22,.2)}
+ const t=add(g,new T.TorusGeometry(R*.9,.15,10,40),towel,0,.42,-.05);t.rotation.x=PI/2-.25;ball(g,towel,1.05,.6,.22,.2)}
 AC.none=group(head);
 // 안경과 안대
 const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441',{id:NL}),lens=mat('#2b2733',{id:NL,glow:.5}),sleep=mat('#5b6fa8',{soft:.7}),ly=-.375;
  const pair=(k,f)=>{const g=GL[k]=group(head);for(const s of[-1,1]){const q=on(s*.385-.025,ly,.075);g.add(q);f(q,s)}return g};
  const bar=(g,m)=>{const b=add(g,new T.CapsuleGeometry(.02,.2,4,6),m,-.025,ly+.05,.73);b.rotation.z=PI/2};
- bar(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,6,26),gold_)),gold_);
+ bar(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,10,32),gold_)),gold_);
  bar(pair('square',q=>{for(const y of[-.17,.17])add(q,rbox(.46,.045,.04,.015),rim,0,y,0);for(const x of[-.21,.21])add(q,rbox(.045,.36,.04,.015),rim,x,0,0)}),rim);
  bar(pair('shades',(q,s)=>{ball(q,lens,0,-.01,0,.235,.2,.03);ball(q,white,-.09,.07,.03,.05,.025,.01)}),lens);
- const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,6,14,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
+ const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,10,32,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
 p.paint=()=>{for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
@@ -332,7 +332,7 @@ let t=0;
 const DUO=[person('a',ZA,1),person('b',ZB,-1)];
 
 // ── 침실 소품: 방 탭에서 켜고 끈다
-const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=(p,m,a,b,h,x=0,y=0,z=0)=>add(p,new T.CylinderGeometry(a,b,h,18),m,x,y,z);
+const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=(p,m,a,b,h,x=0,y=0,z=0)=>add(p,new T.CylinderGeometry(a,b,h,32),m,x,y,z);
  {const g=mk('teddy',bed,-.72,1.42,-2.2),f=c('#b9804f',{soft:.6}),l=c('#ecc99b',{soft:.6});g.rotation.set(0,.75,.35);ball(g,f,0,.02,0,.3,.32,.26);ball(g,f,0,.46,.02,.29,.27,.26);for(const s of[-1,1]){ball(g,f,s*.21,.68,0,.11);ball(g,l,s*.21,.68,.07,.06);ball(g,f,s*.28,.08,.12,.12,.15,.12);ball(g,dark,s*.1,.5,.25,.035,.045,.03)}ball(g,l,0,.39,.23,.12,.09,.08);ball(g,dark,0,.42,.3,.04,.03,.03);const b=c('#d8383f');for(const s of[-1,1])ball(g,b,s*.09,.24,.24,.09,.065,.05)}
  {const g=mk('lamb',bed,1.55,1.42,-1.45),w=c('#fff6e6',{soft:.5}),f=c('#f3c9a8',{soft:.6});g.rotation.y=.8;add(g,blob(fib(16,(x,y,z)=>[x*.24,.05+y*.2,z*.2,.15])),w);ball(g,f,0,.3,.24,.17,.18,.15);add(g,blob([[0,.45,.2,.12],[-.1,.42,.2,.09],[.1,.42,.2,.09]]),w);for(const s of[-1,1]){ball(g,f,s*.2,.32,.2,.09,.05,.05);ball(g,dark,s*.07,.31,.38,.028,.035,.02)}}
  {const g=mk('book',bed,.5,1.6,1.25),p=c('#fff8e8'),k=c('#2f8f95'),t=c('#8a7f7a',{id:NL});g.rotation.set(.1,.5,-.12);for(const s of[-1,1]){const b=group(g,0,0,s*.24);b.rotation.x=s*-.16;add(b,rbox(.62,.05,.48,.02),k,0,-.03,0);add(b,rbox(.56,.06,.44,.02),p,0,.02,0);for(let i=0;i<4;i++)add(b,rbox(.025,.02,.3,.005),t,-.18+i*.12,.055,0)}}
@@ -341,7 +341,7 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
  {const g=mk('clock',room,.66,2.42,-2.7),f=c('#fff8e8'),r=c('#d8383f'),d=c('#33222a',{id:NL});const a=cy(g,r,.44,.44,.1),b=cy(g,f,.35,.35,.13);a.rotation.x=b.rotation.x=PI/2;for(let i=0;i<12;i+=3)ball(g,d,sin(i*PI/6)*.27,cos(i*PI/6)*.27,.07,.025);const hand=(l,w)=>{const h=group(g,0,0,.09);add(h,rbox(w,l,.02,.005),d,0,l/2-.02,0);return h};TH.hh=hand(.17,.055);TH.mm=hand(.26,.04)}
  {const g=mk('curtain',win),m=c('#e9a0a0'),n=c('#d98888'),b=c('#c98a52');const r=cy(g,b,.045,.045,3.1,.2,1.24,0);r.rotation.x=PI/2;for(const s of[-1,1]){ball(g,b,.2,1.24,s*1.56,.09);for(let i=0;i<4;i++)add(g,rbox(.12,2.55-.1*i,.2,.06),i%2?n:m,.2,-.05+.05*i,s*(1.42-i*.15))}}
  {const g=mk('balloon',room,-2.15,2.2,2.3);const r=c('#e0444a',{soft:.4});for(const [x,y,z,m] of[[0,1.25,0,r],[.15,1.55,-.42,c('#ffd24a',{soft:.4})]]){ball(g,m,x,y,z,.3,.37,.3);ball(g,c('#fff1ea',{id:NL,glow:1}),x+.14,y+.14,z+.2,.05,.08,.05);const q=add(g,new T.TubeGeometry(new T.CatmullRomCurve3([V(x,y-.35,z),V(x*.6,y*.45,z*.7+.06),V(-.25,-.05,0)]),12,.018,5),c('#fff1dc',{id:NL}))}TH.bal=g}
- {const g=mk('mug',room,-2.05,.92,3.0),m=c('#8fd0cf');cy(g,m,.13,.12,.26,0,.13,0);cy(g,c('#6b4226',{id:NL}),.1,.1,.02,0,.26,0);const h=add(g,new T.TorusGeometry(.07,.025,6,12),m,.1,.13,.1);h.rotation.y=-PI/4}
+ {const g=mk('mug',room,-2.05,.92,3.0),m=c('#8fd0cf');cy(g,m,.13,.12,.26,0,.13,0);cy(g,c('#6b4226',{id:NL}),.1,.1,.02,0,.26,0);const h=add(g,new T.TorusGeometry(.07,.025,10,32),m,.1,.13,.1);h.rotation.y=-PI/4}
  TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k))}
 
 /* ── 방 소품 연출 ── */
@@ -351,7 +351,7 @@ const cat=group(bed);{const f=mat('#f0a050',{soft:.7}),w=mat('#fff3e0',{soft:.7,
  ball(cat,f,0,.28,0,.48,.3,.33);ball(cat,w,.1,.16,.26,.2,.14,.14);
  for(const x of[-.18,.02,.2])ball(cat,st,x,.535,0,.035,.05,.16);
  const h=cat.h=group(cat,.36,.66,.05),f2=mat('#f6ac5e',{soft:.7});h.rotation.set(-.5,1.5,0,'YXZ');ball(h,f2,0,0,0,.3,.25,.26);ball(h,w,0,-.08,.18,.13,.09,.1);
- for(const s of[-1,1]){const e=add(h,new T.ConeGeometry(.12,.26,4),f2,s*.18,.25,0);e.rotation.z=-s*.2;const y=add(h,new T.TorusGeometry(.05,.017,5,8,PI),dark,s*.12,.0,.25);y.rotation.z=PI}
+ for(const s of[-1,1]){const e=add(h,new T.ConeGeometry(.12,.26,20),f2,s*.18,.25,0);e.rotation.z=-s*.2;const y=add(h,new T.TorusGeometry(.05,.017,10,32,PI),dark,s*.12,.0,.25);y.rotation.z=PI}
  ball(h,mat('#d8616a',{id:NL}),0,-.05,.28,.03,.022,.02);
  cat.t=group(cat,-.42,.2,.1);for(let i=0;i<8;i++)ball(cat.t,i>5?w:f,-.06*i,.04+.012*i*i,.05*i,.09);cat.visible=false}
 
@@ -366,12 +366,12 @@ const clouds=[[-4.2,7],[2.6,8],[9,6.6]].map(([x,y])=>{const g=group(dream,x,y,-2
 const petals=['#e0444a','#fff6e6','#f6b04a'].map(c=>D(c,{id:NL}));
 for(let i=0;i<34;i++){const x=(i*8.31%19)-9.5,z=i%3?-1.7-(i*i*1.37%4.4):1.6+(i*i*.73%1.4);ball(dream,petals[i%3],x,.12,z,.1)}
 // 허들 말고도 뛰어넘을 것들
-function blocks(){const mk=k=>B_[k]=group(block),wd2=D('#b98252'),wd3=D('#8f5f3c'),st=D('#a7a5a0'),st2=D('#8d8b8a'),pk=D('#f4a7b0'),cr=D('#fff3dc'),gr=D('#5fa86a'),ye=D('#ffd24a'),bl=D('#6fa8c9'),re=D('#d8474c'),wh2=D('#fdfdfd'),cy=(p,m,r1,r2,h,x,y,z)=>add(p,new T.CylinderGeometry(r1,r2,h,18),m,x,y,z);
+function blocks(){const mk=k=>B_[k]=group(block),wd2=D('#b98252'),wd3=D('#8f5f3c'),st=D('#a7a5a0'),st2=D('#8d8b8a'),pk=D('#f4a7b0'),cr=D('#fff3dc'),gr=D('#5fa86a'),ye=D('#ffd24a'),bl=D('#6fa8c9'),re=D('#d8474c'),wh2=D('#fdfdfd'),cy=(p,m,r1,r2,h,x,y,z)=>add(p,new T.CylinderGeometry(r1,r2,h,32),m,x,y,z);
  {const g=mk('fence');for(let i=0;i<5;i++)add(g,rbox(.12,1.1,.24,.05),wd2,0,.55,-.95+i*.475);for(const y of[.4,.8])add(g,rbox(.1,.14,2.3,.04),wd3,-.1,y,0)}
  {const g=mk('books');[re,bl,ye,gr,pk].forEach((m,i)=>{const b=group(g,0,.12+i*.22,0);b.rotation.y=sin(i*2.1)*.3;add(b,rbox(.8,.2,1.15,.04),m);add(b,rbox(.74,.12,1.12,.02),cr,.05,0,.03)})}
  {const g=mk('cake');cy(g,cr,.8,.8,.5,0,.25,0);cy(g,pk,.82,.82,.12,0,.5,0);cy(g,cr,.5,.5,.36,0,.74,0);cy(g,pk,.52,.52,.1,0,.92,0);for(const [x,z] of[[0,-.25],[-.2,.15],[.22,.12]]){cy(g,bl,.04,.04,.26,x,1.08,z);ball(g,ye,x,1.26,z,.05,.08,.05)}for(let i=0;i<8;i++)ball(g,re,cos(i*.785)*.78,.55,sin(i*.785)*.78,.09)}
  {const g=mk('cactus');ball(g,gr,0,.65,0,.3,.7,.3);for(const [z,y] of[[-.42,.62],[.42,.8]]){ball(g,gr,0,y-.12,z*.75,.13,.13,.26);ball(g,gr,0,y+.14,z,.14,.28,.14)}ball(g,pk,0,1.36,0,.13)}
- {const g=mk('snowman');ball(g,wh2,0,.42,0,.5);ball(g,wh2,0,.98,0,.34);for(const z of[-.02,.2])ball(g,wd3,-.29,1.05,z,.04);const n=add(g,new T.ConeGeometry(.06,.26,8),D('#f08a3c'),-.42,.97,.09);n.rotation.z=PI/2;const s=add(g,new T.TorusGeometry(.3,.08,8,18),re,0,.74,0);s.rotation.x=PI/2}
+ {const g=mk('snowman');ball(g,wh2,0,.42,0,.5);ball(g,wh2,0,.98,0,.34);for(const z of[-.02,.2])ball(g,wd3,-.29,1.05,z,.04);const n=add(g,new T.ConeGeometry(.06,.26,20),D('#f08a3c'),-.42,.97,.09);n.rotation.z=PI/2;const s=add(g,new T.TorusGeometry(.3,.08,10,32),re,0,.74,0);s.rotation.x=PI/2}
  {const g=mk('gift');add(g,rbox(.95,.85,1.1,.05),bl,0,.43,0);add(g,rbox(.99,.87,.2,.03),ye,0,.44,0);add(g,rbox(.2,.88,1.14,.03),ye,0,.44,0);for(const q of[-1,1]){const l=ball(g,ye,0,1,q*.2,.1,.13,.22);l.rotation.x=q*.5}}
  {const g=mk('pillows');[wh2,pk,bl].forEach((m,i)=>{const b=add(g,rbox(.9,.36,1.4-.15*i,.17),m,0,.2+i*.34,0);b.rotation.y=sin(i*2)*.25})}
  {const g=mk('wall');for(let y=0;y<4;y++)for(let i=0;i<4;i++)add(g,rbox(.36,.26,.54,.04),(i+y)%2?st:st2,0,.14+y*.28,-.84+i*.56+(y%2?.14:-.14));for(let i=0;i<3;i++)add(g,rbox(.36,.2,.36,.04),st,0,1.24,-.8+i*.8)}
@@ -411,18 +411,18 @@ function make(i){const g=group(dream),b=group(g,0,.95,0),s={g,b,wool:[],legs:[],
   s.wool.push(s.tuft=add(h,tuft,M.wool,0,.3,0));
   for(const q of[-1,1]){s.eye.push(ball(h,dk,q*.15,.03,.3,.052,.075,.03));ball(h,wh,q*.15-.02,.06,.33,.022);ball(h,blush,q*.23,-.09,.26,.06,.035,.03);
     const e=ball(h,face,q*.42,.04,-.04,.18,.085,.07);e.rotation.z=-q*.35;s.ears.push(e);
-    const o=add(h,new T.TorusGeometry(.13,.065,8,16,PI*1.5),horn,q*.31,.2,.02);o.rotation.set(0,q*1.1,q>0?-.4:PI*.9);s.horn.push(o)}
+    const o=add(h,new T.TorusGeometry(.13,.065,10,32,PI*1.5),horn,q*.31,.2,.02);o.rotation.set(0,q*1.1,q>0?-.4:PI*.9);s.horn.push(o)}
   ball(h,dk,0,-.1,.355,.04,.025,.02);ball(b,bell,-.86,-.2,.14,.1);
   // 차림새
   const w=s.wear={},mk=(k,p=h)=>{const q=w[k]=group(p);q.visible=false;return q},re=wearM.re,ink=wearM.ink,ye=gold;
-  {const q=mk('crown');add(q,new T.CylinderGeometry(.24,.21,.14,16),ye,0,.52,0);for(let k=0;k<6;k++)add(q,new T.ConeGeometry(.07,.2,6),ye,cos(k*1.047)*.19,.66,sin(k*1.047)*.19);ball(q,re,0,.53,.24,.05)}
-  {const q=mk('hat');add(q,new T.CylinderGeometry(.36,.36,.05,20),ink,0,.48,0);add(q,new T.CylinderGeometry(.23,.22,.36,18),ink,0,.67,0);add(q,new T.CylinderGeometry(.24,.24,.08,18),re,0,.54,0)}
-  {const q=mk('ribbon');for(const e of[-1,1]){const c=add(q,new T.ConeGeometry(.13,.24,10),re,.2+e*.13,.46,.14);c.rotation.z=e*PI/2}ball(q,re,.2,.46,.16,.075)}
+  {const q=mk('crown');add(q,new T.CylinderGeometry(.24,.21,.14,32),ye,0,.52,0);for(let k=0;k<6;k++)add(q,new T.ConeGeometry(.07,.2,20),ye,cos(k*1.047)*.19,.66,sin(k*1.047)*.19);ball(q,re,0,.53,.24,.05)}
+  {const q=mk('hat');add(q,new T.CylinderGeometry(.36,.36,.05,32),ink,0,.48,0);add(q,new T.CylinderGeometry(.23,.22,.36,32),ink,0,.67,0);add(q,new T.CylinderGeometry(.24,.24,.08,32),re,0,.54,0)}
+  {const q=mk('ribbon');for(const e of[-1,1]){const c=add(q,new T.ConeGeometry(.13,.24,20),re,.2+e*.13,.46,.14);c.rotation.z=e*PI/2}ball(q,re,.2,.46,.16,.075)}
   {const q=mk('glasses');for(const e of[-1,1]){ball(q,ink,e*.15,.03,.345,.115,.095,.03);ball(q,wh,e*.15-.04,.06,.375,.025)}add(q,rbox(.12,.03,.03,.01),ink,0,.05,.36)}
-  {const q=mk('scarf');const c=add(q,new T.TorusGeometry(.27,.1,10,20),re,0,-.3,-.06);c.rotation.x=PI/2-.25;const e=add(q,rbox(.15,.36,.08,.03),re,.16,-.46,.2);e.rotation.z=.2}
+  {const q=mk('scarf');const c=add(q,new T.TorusGeometry(.27,.1,10,32),re,0,-.3,-.06);c.rotation.x=PI/2-.25;const e=add(q,rbox(.15,.36,.08,.03),re,.16,-.46,.2);e.rotation.z=.2}
   {const q=mk('flower');for(let k=0;k<5;k++)ball(q,wearM.pk,-.2+cos(k*1.257)*.1,.44+sin(k*1.257)*.1,.17,.08,.08,.05);ball(q,ye,-.2,.44,.21,.06)}
-  {const q=mk('cap');const c=add(q,new T.ConeGeometry(.28,.6,16),re,.06,.66,-.04);c.rotation.z=-.3;ball(q,wh2_,.2,.95,-.04,.09);const e=add(q,new T.TorusGeometry(.27,.07,8,18),wh2_,0,.42,-.02);e.rotation.x=PI/2}
-  {const q=mk('wolf');for(const e of[-1,1]){const c=add(q,new T.ConeGeometry(.12,.32,8),wearM.gy,e*.19,.44,0);c.rotation.z=-e*.15}ball(q,wearM.gy,0,-.12,.27,.17,.12,.18);ball(q,ink,0,-.07,.45,.055,.045,.04)}
+  {const q=mk('cap');const c=add(q,new T.ConeGeometry(.28,.6,20),re,.06,.66,-.04);c.rotation.z=-.3;ball(q,wh2_,.2,.95,-.04,.09);const e=add(q,new T.TorusGeometry(.27,.07,10,32),wh2_,0,.42,-.02);e.rotation.x=PI/2}
+  {const q=mk('wolf');for(const e of[-1,1]){const c=add(q,new T.ConeGeometry(.12,.32,20),wearM.gy,e*.19,.44,0);c.rotation.z=-e*.15}ball(q,wearM.gy,0,-.12,.27,.17,.12,.18);ball(q,ink,0,-.07,.45,.055,.045,.04)}
   {const q=mk('fly',b);ball(q,re,.1,1.62,0,.36,.43,.36);add(q,rbox(.03,.8,.03,.01),ink,.05,.85,0);ball(q,wh2_,-.04,1.78,.27,.07,.1,.05)}
   s.shadow=add(dream,SPH,shade,0,.05,0,.8,.02,.42);
   s.stars=fib(7,(x,y,z)=>add(g,new T.OctahedronGeometry(.11),spark,x*1.2,1+y*.95,z*.8+.4));return s}
@@ -455,22 +455,22 @@ const post=new T.Scene();post.add(new T.Mesh(new T.PlaneGeometry(2,2),new T.Shad
  fragmentShader:`uniform sampler2D a,ad,b,bd;uniform vec2 res;uniform vec4 box;uniform vec3 cir[${NC}],tail[6],zed[6],skyA,skyB;
  float seg(vec2 p,vec2 a,vec2 b){p-=a;b-=a;return length(p-b*clamp(dot(p,b)/dot(b,b),0.,1.));}
  vec4 ink(sampler2D t,sampler2D d,vec2 p,vec2 s,float th){vec4 c=texture2D(t,p/s);float z=texture2D(d,p/s).r*59.,i=floor(c.a*255.+.5),e=0.,hl=0.;
-  if(i<200.)for(int k=0;k<4;k++){vec2 o=k==0?vec2(1,0):k==1?vec2(-1,0):k==2?vec2(0,1):vec2(0,-1);vec2 q=p+o;if(q.x<0.||q.y<0.||q.x>s.x||q.y>s.y)continue;
+  if(i<200.)for(int k=0;k<8;k++){float an=float(k)*.7854;vec2 o=vec2(cos(an),sin(an))*1.5;vec2 q=p+o;if(q.x<0.||q.y<0.||q.x>s.x||q.y>s.y)continue;
    float j=floor(texture2D(t,q/s).a*255.+.5),y=texture2D(d,q/s).r*59.;if(j>=200.&&j!=${NL}.)continue;
-   if(y-z>th||(j!=i&&j<200.&&y-z>.004))e=1.;}
+   if(y-z>th||(j!=i&&j<200.&&y-z>.01))e=1.;}
   if(e>.5)c.rgb*=i>189.?vec3(.5,.33,.3):vec3(.38,.27,.42);return c;}
  float bayer(vec2 p){p=mod(floor(p),4.);float m=mod(p.x+p.y,2.)*2.+mod(p.y,2.),e=floor(p.x/2.),f=floor(p.y/2.);return (m*4.+mod(e+f,2.)*2.+f+.5)/16.;}
  void main(){vec2 p=floor(gl_FragCoord.xy)+.5;vec3 c=ink(a,ad,p,res,.45).rgb;
   float d=1e4,t=1e4;for(int i=0;i<${NC};i++)d=min(d,length(p-cir[i].xy)-cir[i].z);for(int i=0;i<6;i++)t=min(t,length(p-tail[i].xy)-tail[i].z);
   vec2 e=(p-box.xy-.5*box.zw)/(.5*box.zw);d=min(d,(length(e/vec2(.88,.84))-1.)*box.w*.4);
   float B=max(3.,floor(res.y*.012));vec3 L=vec3(.227,.114,.141);
-  if(t<0.)c=t>-1.2?L:(t>-3.&&p.y<res.y*0.)?vec3(.95,.86,.82):vec3(1.,.985,.95);
+  if(t<0.)c=t>-1.8?L:(t>-3.&&p.y<res.y*0.)?vec3(.95,.86,.82):vec3(1.,.985,.95);
   if(d<0.){vec2 q=p-box.xy;vec4 s=ink(b,bd,q,box.zw,.5);float h=q.y/box.w;
    vec3 k=s.a<.002?vec3(0.):s.rgb;if(s.a<.002){float g=clamp((h-.35)*1.7,0.,.999)*5.+bayer(p)-.5;g=clamp(floor(g+.5),0.,5.)/5.;k=mix(skyA,skyB,g);}
-   c=k; if(d>-B-1.-1.)c=mix(vec3(.93,.8,.74),k,.0); if(d>-B-1.)c=vec3(1.,.985,.95); if(d>-1.2)c=L;}
+   c=k; if(d>-B-1.-1.)c=mix(vec3(.93,.8,.74),k,.0); if(d>-B-1.)c=vec3(1.,.985,.95); if(d>-1.8)c=L;}
   // zzz: 말풍선보다 위에, 어두운 테두리와 함께
   for(int i=0;i<6;i++){float r=zed[i].z;if(r<1.)continue;vec2 q=(p-zed[i].xy)/r;q.x*=1.12;float w=max(.9,r*.24),m=min(min(seg(q,vec2(-1.,1.),vec2(1.,1.)),seg(q,vec2(-1.,-1.),vec2(1.,-1.))),seg(q,vec2(1.,1.),vec2(-1.,-1.)))*r;
-   if(m<w)c=vec3(1.,.985,.93);else if(m<w+1.5)c=L;}
+   if(m<w)c=vec3(1.,.985,.93);else if(m<w+2.)c=L;}
   gl_FragColor=vec4(c,1.);}`})));
 const camP=new T.Camera();
 let W=0,H=0,bub={},PX=2;
@@ -822,7 +822,10 @@ $('act').onclick=()=>{const last=max(...['a','b'].map(w=>W_.sleep[w]??1e9)),far=
 if(location.hash=='#effects')document.querySelector('[data-tab=acts]').hidden=false; // 그래픽 확인용
 
 
-function loop(now){if(!running)return;const dt=min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)}
+let slow=0,seen=0;
+function loop(now){if(!running)return;
+  if(seen<150&&now-last<400&&!document.hidden){if(++seen>30&&now-last>42)slow++;if(seen==150&&slow>70&&S.px<2){S.px=2;fit()}} // 느린 기기에서는 도트를 키워 가볍게
+  const dt=min(.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)}
 $('load').remove();apply();goHome();
 const ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe($('stage'));fit();step(.001);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){step(1);draw();shown=total;type();play(false)}else play(true);

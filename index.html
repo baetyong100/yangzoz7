@@ -136,7 +136,7 @@ const OPT={
  wingC:['천사 날개 색',['#fffefa','#ffd6e0','#ffe9a3','#cfe6ff','#d9ccf5','#c9efd8','#3a3540']],
  face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대'}],
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
- hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',bun:'만두 머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
+ hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',up:'올림머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
  eye:['눈매',{round:'동글',flat:'일자',angry:'화난',sad:'슬픈',bean:'콩눈',beanC:'콩눈+눈색'}],
  eyeC:['눈색',['#8a4a2c','#2f7f8c','#4f8f4a','#c23a3f','#7a5aa8']],
@@ -146,14 +146,14 @@ const OPT={
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
 const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골'};
 const PER=['acc','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
-const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기'};
+const WEARS={bun:'만두 머리',ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기'};
 const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:1};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
  try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];if(Array.isArray(o.items))S.items=o.items.filter(k=>k in ITEMS);
-  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});p.hair={mess:'short',lcurl:'lwave',pony:'long'}[p.hair]||p.hair;for(const k of PER)if(p[k]&&ok(k,p[k]))S[w][k]=p[k];if(p.hair&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,10);if(Array.isArray(p.wear))S[w].wear=p.wear.filter(k=>k in WEARS);if(typeof p.own=='string')S[w].own=p.own.slice(0,10)}}catch{}}
+  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});if(p.hair=='bun'){p.hair='up';p.wear=[...(Array.isArray(p.wear)?p.wear:[]),'bun']}p.hair={mess:'short',lcurl:'lwave',pony:'long'}[p.hair]||p.hair;for(const k of PER)if(p[k]&&ok(k,p[k]))S[w][k]=p[k];if(p.hair&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,10);if(Array.isArray(p.wear))S[w].wear=p.wear.filter(k=>k in WEARS);if(typeof p.own=='string')S[w].own=p.own.slice(0,10)}}catch{}}
 
 const FRINGE={"flat": [[-0.754, -0.281], [-0.538, -0.234], [-0.421, -0.039], [-0.262, 0.127], [-0.297, -0.088], [-0.278, -0.224], [-0.038, -0.299], [0.19, -0.35], [0.262, -0.183], [0.311, 0.037], [0.396, -0.176], [0.485, -0.326], [0.655, -0.358], [0.8, -0.366]], "spike": [[-0.706, -0.285], [-0.489, -0.006], [-0.498, -0.187], [-0.213, 0.19], [-0.241, -0.089], [-0.185, -0.337], [-0.141, -0.125], [-0.075, -0.439], [0.184, -0.137], [0.16, -0.367], [0.34, 0.092], [0.575, -0.354], [0.63, -0.107], [0.75, -0.372], [0.874, -0.354]], "side": [[-0.731, -0.306], [-0.649, 0.015], [-0.572, -0.232], [-0.526, 0.058], [-0.393, 0.115], [-0.296, 0.111], [-0.207, 0.085], [-0.148, 0.015], [-0.203, -0.297], [-0.016, -0.02], [0.034, -0.334], [0.209, -0.161], [0.231, -0.337], [0.502, -0.116], [0.519, -0.479], [0.675, -0.266], [0.723, -0.464], [0.828, -0.395]], "mid": [[-0.764, -0.192], [-0.592, 0.089], [-0.578, -0.185], [-0.376, 0.179], [-0.285, -0.184], [-0.214, 0.113], [-0.099, 0.149], [0.012, 0.123], [0.148, 0.068], [0.12, -0.262], [0.303, -0.002], [0.331, -0.29], [0.489, -0.114], [0.526, -0.376], [0.669, -0.144], [0.714, -0.385], [0.808, -0.34]], "chop": [[-0.79, 0.02], [-0.72, 0.1], [-0.64, -0.01], [-0.55, 0.17], [-0.44, -0.02], [-0.34, 0.19], [-0.24, 0.03], [-0.13, 0.22], [-0.02, 0.05], [0.1, 0.25], [0.17, 0.27], [0.27, 0.08], [0.36, 0.2], [0.45, -0.01], [0.56, 0.13], [0.64, -0.03], [0.72, 0.06], [0.79, -0.02]]};
 
@@ -275,7 +275,9 @@ function moreHair(hs,hair,o,hair2){const tie=mat('#e0444a',{soft:.4});
 }
 // 액세서리: 여러 개를 함께 할 수 있다. 리본끼리, 날개끼리는 하나만
 const SAME=[['ribW','ribK','ribB'],['angel','wing']];
-function moreWear(p,head,neck,o,z0){const X={},P=S[p.key];
+function moreWear(p,head,neck,o,z0,hair){const X={},P=S[p.key];
+ // 만두 머리: 어떤 뒷머리에도 얹을 수 있다. 수면 모자를 쓰면 귀 옆으로 내려온다
+ {const g=X.bun=group(head),tie=mat('#e0444a',{soft:.4});g.B=[-1,1].map(s=>{const b=group(g);ball(b,hair,0,0,0,.31);ball(b,tie,-s*.1,-.15,.01,.2,.17,.2);return b})}
  // 리본은 머리 모양에 맞춰 묶는 자리가 달라진다
  const SPOT={hat:[[.2,.66,.84,-.12,1.08]],twin:[[-.8,.4,.16,.25,.8],[.8,.4,.16,-.25,.8]],braid:[[.72,-1.4,.72,0,.78]]},bow=(g,m,x,y,z,r,k)=>{const b=group(g,x,y,z);b.rotation.z=r;b.scale.setScalar(k);for(const s of[-1,1]){const w=add(b,rbox(.36,.3,.13,.06),m,s*.23,.02,0),a=w.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=clamp(a.getX(i)*s/.36+.5);a.setY(i,a.getY(i)*(.45+q*.85))}w.geometry.computeVertexNormals();w.rotation.z=s*.12;const t=add(b,lock([[0,0,0],[s*.12,-.18,.02],[s*.24,-.4,0]],u=>.05+.05*u),m);t.scale.z=.7}ball(b,m,0,0,.05,.095,.105,.09)};
  const ribs={};for(const k in X_.rib){const g=X[k]=group(head),R={};for(const h of['def','twin','braid','hat']){const q=R[h]=group(g);for(const a of SPOT[h]||[[-o*.0+.52,.5,.52,-.42,1.02]])bow(q,X_.rib[k],...a)}ribs[k]=R}
@@ -293,7 +295,7 @@ function moreWear(p,head,neck,o,z0){const X={},P=S[p.key];
  {const g=X.volt=group(bed);g.H=[0,1].map(()=>{const h=group(g);h.quaternion.copy(SEE);const N=4,S=3,mk=m=>{const G=new T.BufferGeometry(),I=[];for(let b=0;b<N;b++)for(let i=0;i<S;i++){const o=(b*(S+1)+i)*2;I.push(o,o+1,o+2,o+1,o+3,o+2)}G.setAttribute('position',new T.BufferAttribute(new Float32Array(N*(S+1)*6),3));const nm=new Float32Array(N*(S+1)*6);for(let i=2;i<nm.length;i+=3)nm[i]=1;G.setAttribute('normal',new T.BufferAttribute(nm,3));G.setIndex(I);const q=add(h,G,m);q.frustumCulled=false;return G.attributes.position};return{h,N,S,out:mk(X_.volt),core:mk(X_.volt2)}});
   g.zap=(H,live)=>{for(let b=0;b<H.N;b++){const on=Math.random()<live,a0=(b+Math.random()*.8)/H.N*PI*2,bend=(Math.random()-.5)*.7,len=mix(.24,.42,Math.random())*(sin(a0+bend*.6)>.1?.55:1),sg=Math.random()<.5?1:-1,P=[];for(let i=0;i<=H.S;i++){const u=i/H.S,a=a0+bend*u,r=.12+len*(i==1?.5:i==2?.42:u),j=i&&i<H.S?sg*(i%2?1:-1)*mix(.05,.085,Math.random()):0;P.push([cos(a)*r-sin(a)*j,sin(a)*r+cos(a)*j])}
     P.forEach(([x,y],i)=>{const q=P[min(i+1,H.S)],o=P[max(i-1,0)],dx=q[0]-o[0],dy=q[1]-o[1],l=hypot(dx,dy)||1,f=on?[.8,1,1,.12][i]:0,k=(b*(H.S+1)+i)*2;for(const [A,w,z] of[[H.out,.05,.2],[H.core,.021,.22]]){A.setXYZ(k,x-dy/l*w*f,y+dx/l*w*f,z);A.setXYZ(k+1,x+dy/l*w*f,y-dx/l*w*f,z)}})}H.out.needsUpdate=H.core.needsUpdate=true}}
- p.wear=()=>{const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.s0=sc*(both?q>0?.86:.74:1);w.scale.setScalar(w.s0)}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
+ p.wear=()=>{X.bun.B.forEach((b,i)=>{const s=i?1:-1;P.acc=='cap'?b.position.set(s*.8,.3,-.06):P.acc=='towel'?b.position.set(s*.44,.9,.02):b.position.set(s*.6,.68,-.05)});const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.s0=sc*(both?q>0?.86:.74:1);w.scale.setScalar(w.s0)}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
  p.flap=()=>{if(X.volt.visible&&p.hand){const n=p.asleep?5:11,k=(t+p.ph)*n|0;X.volt.H.forEach((H,i)=>{const h=i?p.hand2:p.hand;H.h.position.copy(h.position).add(quilt.position);if(H.k!==k){H.k=k;const burst=sin(k*.55+i*2.1+p.ph)>-.25;X.volt.zap(H,burst?p.asleep?.35:.7:.12)}})}const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})};return X}
 /* ── 캐릭터: 같은 틀로 두 명을 만든다. dir 은 상대가 있는 쪽 ── */
 function person(key,z0,dir){const P=S[key],M={};
@@ -348,7 +350,7 @@ const fringe=XY=>{const G=group(head),A=XY[0],Z=XY[XY.length-1],poly=[[-1.4,A[1]
 const HS={};const hs=k=>HS[k]=group(head);
 {const g=hs('bob');for(const s of[-1,1]){ball(g,M.hairC,s*.76,-.16,-.16,.16,.46,.3);ball(g,M.hairC,s*.66,-.5,-.12,.17,.3,.2)}}
 {const g=hs('long');for(const s of[-1,1]){ball(g,M.hairC,s*.72,-.2,-.05,.16,.5,.3);const a=ball(g,M.hairC,s*.86,-.72,.02,.16,.55,.2);a.rotation.z=s*.28;const b=ball(g,M.hairC,s*.7,-.9,.18,.12,.42,.14);b.rotation.z=-s*.08}}
-{const g=hs('bun');for(const s of[-1,1]){ball(g,M.hairC,s*.6,.68,-.05,.31);ball(g,mat('#e0444a'),s*.5,.53,-.04,.2,.17,.2);const a=ball(g,M.hairC,s*.74,-.24,.12,.09,.4,.12);a.rotation.z=s*.08}}
+{const g=hs('up');for(const s of[-1,1]){const a=ball(g,M.hairC,s*.74,-.24,.12,.09,.4,.12);a.rotation.z=s*.08}}
 {const g=hs('curl');const L=fib(46,(x,y,z)=>[x*R*1.02,y*R+.04,z*R-.07,.23]).filter(([x,y,z])=>!(z>.12&&y<.5&&abs(x)<.66)&&!(y<-.3&&z>-.3&&abs(x)<.5)&&!(y<-.55));add(g,blob(L),M.hairC)}
 {const g=hs('short');for(const s of[-1,1]){ball(g,M.hairC,s*.77,.0,-.1,.11,.3,.3);ball(g,M.hairC,s*.7,-.22,-.3,.12,.24,.2)}for(const [x,r] of[[-.08,.35],[.12,-.35]]){const q=add(g,new T.ConeGeometry(.11,.34,20),M.hairC,x,.86,-.05);q.rotation.z=r}}
 M.hair2=mat(P.hairC,{soft:.55});moreHair(hs,M.hairC,-dir,M.hair2);
@@ -373,7 +375,7 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
  const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,10,32,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
-p.X=moreWear(p,head,neck,-dir,z0);
+p.X=moreWear(p,head,neck,-dir,z0,M.hairC);
 p.paint=()=>{p.wear();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.wingC);M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
@@ -793,7 +795,7 @@ const prompt=()=>`[OOC: 롤플레잉을 잠시 중단한다. 본편과 무관한
 const COLOR={검정:'20242e',검은:'20242e',흑:'20242e',갈색:'5a3426',밤색:'4a2b2a',고동:'4a2b2a',금:'f0cf86',은:'dfe1e6',백:'f4f0ea',흰:'f4f0ea',하얀:'f4f0ea',회색:'8f939c',빨간:'c9383f',빨강:'c9383f',붉은:'c9383f',적:'a83238',주황:'e08a3c',노란:'f0c34e',노랑:'f0c34e',초록:'4f8f4a',녹:'4f8f4a',민트:'8fd0c4',하늘:'8fc3e0',파란:'3f6fae',파랑:'3f6fae',푸른:'3f6fae',남색:'2b3a63',네이비:'2b3a63',청:'3f6fae',보라:'7a5aa8',자:'7a4a86',분홍:'e58a9a',핑크:'e58a9a',베이지:'e6d2b0',크림:'f3e6c8'};
 const hexOf=v=>{const h=/(?:^|[^0-9a-z])#?([0-9a-f]{6})(?![0-9a-z])/i.exec(v);return h?'#'+h[1].toLowerCase():null};
 const colorOf=v=>{const h=hexOf(v);if(h)return h;for(const k in COLOR)if(v.includes(k))return'#'+COLOR[k];return null};
-const HINT={hair:[[/트윈|양갈래/,'twin'],[/포니|하나로묶/,'long'],[/땋/,'braid'],[/병지|울프|멀렛/,'wolf'],[/긴(곱슬|웨이브|펌)/,'lwave'],[/장발|긴|롱|생머리/,'long'],[/숏|짧|스포츠|커트|투블럭/,'short'],[/만두|똥머리/,'bun'],[/곱슬|웨이브|펌|파마/,'curl'],[/까치|부스스|헝클|뻗친/,'short'],[/단발|보브/,'bob']],front:[[/일자|뱅|풀/,'flat'],[/삐죽|층|가르|넘긴|흐트러|짧/,'chop']],brow:[[/처진|팔자|순한/,'sad'],[/올라|치켜|날카|짙/,'up'],[/일자|평평/,'flat']]};
+const HINT={hair:[[/트윈|양갈래/,'twin'],[/포니|하나로묶/,'long'],[/땋/,'braid'],[/병지|울프|멀렛/,'wolf'],[/긴(곱슬|웨이브|펌)/,'lwave'],[/장발|긴|롱|생머리/,'long'],[/숏|짧|스포츠|커트|투블럭/,'short'],[/만두|똥머리|올림/,'up'],[/곱슬|웨이브|펌|파마/,'curl'],[/까치|부스스|헝클|뻗친/,'short'],[/단발|보브/,'bob']],front:[[/일자|뱅|풀/,'flat'],[/삐죽|층|가르|넘긴|흐트러|짧/,'chop']],brow:[[/처진|팔자|순한/,'sad'],[/올라|치켜|날카|짙/,'up'],[/일자|평평/,'flat']]};
 const optOf=(k,v)=>{const z=x=>x.replace(/\s/g,''),w=z(v);if(!w)return null;for(const [id,l] of Object.entries(OPT[k][1]).sort((a,b)=>b[1].length-a[1].length))if(w.includes(z(l)))return id;return HINT[k].find(([re])=>re.test(w))?.[1]||null};
 const tidy=v=>v.replace(/^[\s/|·"“”'‘’「」\-]+|[\s/|·"“”'‘’「」\-]+$/g,'').replace(/\s+/g,' ').slice(0,200);
 const quote=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');

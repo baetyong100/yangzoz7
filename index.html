@@ -133,6 +133,7 @@ const SAMPLE={sleep:{a:42,b:38},pose:{a:0,b:0},intro:[['b','잠이 안 와…'],
 
 const OPT={
  acc:['머리 장식',{towel:'양머리 수건',cap:'수면 모자',none:'없음'}],
+ wingC:['천사 날개 색',['#fffefa','#ffd6e0','#ffe9a3','#cfe6ff','#d9ccf5','#c9efd8','#3a3540']],
  face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대'}],
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',bun:'만두 머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
@@ -144,10 +145,10 @@ const OPT={
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
 const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형'};
-const PER=['acc','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
+const PER=['acc','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개'};
-const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wear:[]},
- b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wear:[]},
+const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
+ b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wingC:'#fffefa',wear:[]},
  quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?1:2};
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
@@ -364,7 +365,7 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
 moreWear(p,head,neck,-dir,z0);
-p.paint=()=>{p.wear();M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
+p.paint=()=>{p.wear();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.wingC);M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
@@ -689,7 +690,7 @@ function draw(){
 /* ═════════ 조작 ═════════ */
 let tabNow='a';
 const esc=x=>x.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), own=k=>PER.includes(k)?S[tabNow]||{}:S;
-function mark(){document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',S.items.includes(b.dataset.i)));document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',!!S[tabNow]?.wear?.includes(b.dataset.w)));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);})}
+function mark(){const wc=document.querySelector('[data-c=wingC]');if(wc)wc.closest('fieldset').hidden=!S[tabNow].wear.includes('angel');document.querySelectorAll('[data-i]').forEach(b=>b.setAttribute('aria-pressed',S.items.includes(b.dataset.i)));document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==own(b.dataset.k)[b.dataset.k]));document.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',!!S[tabNow]?.wear?.includes(b.dataset.w)));document.querySelectorAll('[data-tab]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.tab==tabNow);})}
 function marks(){document.querySelectorAll('.pick').forEach(l=>{const k=l.dataset.c,v=own(k)[k],on=v&&!OPT[k][1].includes(v);l.classList.toggle('on',!!on);l.style.setProperty('--c',on?v:'#fffaf0');if(v)l.lastChild.value=v})}
 function apply(){DUO.forEach(p=>p.paint());for(const k of['quilt','wool'])M[k].uniforms.c.value.set(S[k]);M.quilt.uniforms.pat.value=+S.quiltP;TH.show();
   try{localStorage.setItem('sheepnight',JSON.stringify(S))}catch{}
@@ -698,7 +699,7 @@ const field=k=>{const [l,o]=OPT[k];return `<fieldset><legend>${l}</legend><div c
 const look=k=>{if(k=='eyeC'||k=='brow'||k=='eye'||k=='face'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
 const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나':'두리';
 function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidden=w!='acts';
-  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join('').replace('<fieldset><legend>안경','<fieldset><legend>액세서리 (여러 개 골라도 돼요)</legend><div class="row">'+Object.entries(WEARS).map(([k,n])=>`<button data-w="${k}">${n}</button>`).join('')+'</div></fieldset>$&'):ALL.map(field).join('')+`<fieldset><legend>침실 소품</legend><div class="row">${Object.entries(ITEMS).map(([k,n])=>`<button data-i="${k}">${n}</button>`).join('')}</div></fieldset>`;
+  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join('').replace('<fieldset><legend>천사 날개 색','<fieldset><legend>액세서리 (여러 개 골라도 돼요)</legend><div class="row">'+Object.entries(WEARS).map(([k,n])=>`<button data-w="${k}">${n}</button>`).join('')+'</div></fieldset>$&'):ALL.map(field).join('')+`<fieldset><legend>침실 소품</legend><div class="row">${Object.entries(ITEMS).map(([k,n])=>`<button data-i="${k}">${n}</button>`).join('')}</div></fieldset>`;
   mark();marks()}
 $('look').onclick=e=>{const wr=e.target.dataset.w;if(wr){const P=S[tabNow],same=SAME.find(g=>g.includes(wr))||[];P.wear=P.wear.includes(wr)?P.wear.filter(k=>k!=wr):[...P.wear.filter(k=>!same.includes(k)),wr];if(wr=='lace'&&P.wear.includes(wr)&&P.acc!='none')P.acc='none';apply();return}const it=e.target.dataset.i;if(it){S.items=S.items.includes(it)?S.items.filter(k=>k!=it):[...S.items,it];apply();return}const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;if(k=='acc'&&b.dataset.v!='none')S[tabNow].wear=S[tabNow].wear.filter(k=>k!='lace');look(k);apply()};
 $('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};

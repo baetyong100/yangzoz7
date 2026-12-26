@@ -69,13 +69,13 @@ summary{cursor:pointer;padding:10px 0}.pick{position:relative;width:44px;height:
 .ev{border:2px solid var(--ink);padding:10px;display:grid;gap:10px;background:#fbe9cd}.hd{display:flex;justify-content:space-between;align-items:center}.hd label{display:flex!important;align-items:center;gap:8px;color:var(--ink)!important;font-size:17px!important}.hd input{width:84px!important}
 .ln{display:flex;gap:6px}.ln input{flex:1}.ln button{flex:none;min-width:44px;max-width:96px;overflow:hidden;padding:0 8px}.ln .a,.ln .b{min-width:56px}.ln .a{color:#c22f37}.ln .b{color:#1f7480}.ln2{justify-self:start;min-height:40px}.wideb{width:100%}
 #tools .ic{width:44px;padding:0;display:grid;place-items:center}#tools svg{width:22px;height:22px;fill:currentColor;shape-rendering:crispEdges}
-.rec #io,.rec #tools,.rec #intro{display:none!important}.rec #deck{padding-bottom:40px}
+.rec #io,.rec #tools,.rec #intro{display:none!important}.rec #deck{padding-bottom:40px}.rec #count b,.snap #count b{animation:none!important}
 #recbar{position:fixed;left:10px;top:10px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--ink);padding:0 0 0 12px}#recbar i{width:12px;height:12px;background:var(--red);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.2}}#recbar button{border-width:0 0 0 2px}
 #done{position:fixed;inset:0;z-index:6;background:#12262fe0;display:grid;place-items:center;padding:16px}#done>div{background:var(--panel);border:3px solid var(--ink);padding:14px;max-width:min(100%,760px);display:grid;gap:12px;justify-items:center}#view img,#view video{display:block;max-width:100%;max-height:66vh;border:2px solid var(--ink)}#told{margin:0;font-size:15px;word-break:keep-all}#told:empty{display:none}
 [hidden]{display:none!important}
 @media(min-width:760px){#talk{grid-template-columns:minmax(0,1fr) 420px;align-items:end;gap:24px}}@media(max-width:600px){#say p{font-size:17px}}@media(max-width:400px){#io>button{font-size:14px}}
 </style>
-<div id="recbar" hidden><i></i><span id="took">0:00</span><button id="cut">녹화 끝내기</button></div>
+<div id="recbar" hidden><i></i><span id="took">0:00</span><button id="cut">여기까지만 저장</button></div>
 <div id="done" role="dialog" aria-label="저장하기" hidden><div><div id="view"></div><p id="told"></p><div class="row"><button id="save" class="main">저장하기</button><button id="share">공유하기</button><button id="nope">닫기</button></div></div></div>
 <section id="deck">
   <div id="talk">
@@ -860,25 +860,55 @@ function close_(){$('done').hidden=true;$('view').replaceChildren();if(made){con
 $('save').onclick=()=>{const a=document.createElement('a');a.href=made.url;a.download=made.file.name;document.body.append(a);a.click();a.remove()};
 $('share').onclick=async()=>{try{await navigator.share({files:[made.file]})}catch{}};
 $('nope').onclick=close_;addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('done').hidden)close_()});
-$('snap').onclick=async()=>{await document.fonts.ready;const size=frameSize(),k=max(2,Math.ceil(1080/size.w)),cv=canvasFor(k,size);draw();paintFrame(cv.getContext('2d'),k,size);
+$('snap').onclick=async()=>{await document.fonts.ready;document.body.classList.add('snap');const size=frameSize(),k=max(2,Math.ceil(1080/size.w)),cv=canvasFor(k,size);draw();paintFrame(cv.getContext('2d'),k,size);document.body.classList.remove('snap');
   cv.toBlob(b=>b?present(b,`양세는밤_${stamp()}.png`):tell('스크린샷을 만들지 못했어요. 다시 눌러 주세요.'),'image/png')};
-// 녹화: 처음부터 끝까지 재생하며 담는다
+// 녹화: 처음부터 끝까지 한 장씩 그려 온전한 mp4 로 묶는다. 화면 녹화가 아니라서 끊기거나 빠지는 장면이 없다
 let rec=null;
-const KIND=['video/mp4;codecs=avc1.640033','video/mp4;codecs=avc1.4d0033','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
-$('film').onclick=async()=>{const kind=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream?KIND.find(k=>MediaRecorder.isTypeSupported(k)):null;
-  if(!kind){tell('이 브라우저는 영상 녹화를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.');return}
-  await document.fonts.ready;close_();note('');$('box').hidden=true;show('talk');document.body.classList.add('rec');$('recbar').hidden=false;$('took').textContent='0:00';start(now);
-  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))));
-  const size=frameSize(),k=size.w<700?2:1.5,cv=canvasFor(k,size),c=cv.getContext('2d',{alpha:false});draw();paintFrame(c,k,size);
-  try{const m=new MediaRecorder(cv.captureStream(30),{mimeType:kind,videoBitsPerSecond:9e6}),bits=[];rec={m,c,k,size,t0:t,endAt:0};m.ondataavailable=e=>e.data.size&&bits.push(e.data);
-   m.onerror=()=>stopRec();m.onstop=()=>{const type=(m.mimeType||kind).split(';')[0],b=new Blob(bits,{type});if(b.size>2000)present(b,`양세는밤_${stamp()}.${/mp4/.test(type)?'mp4':'webm'}`,true);else tell('녹화된 내용이 없어요. 다시 녹화해 주세요.')};
-   m.start(1000);start(now);if(!running)play(true)}
-  catch{rec=null;leaveRec();tell('녹화를 시작하지 못했어요. 다른 브라우저에서 열어 주세요.')}};
+const nap=ms=>new Promise(r=>setTimeout(r,ms));
+const grab=src=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=src;e.onload=ok;e.onerror=no;document.head.append(e)});
+async function encoderFor(width,height){if(!window.VideoEncoder||!window.VideoFrame)return null;
+  for(const codec of['avc1.640032','avc1.640028','avc1.4d0032','avc1.4d0028','avc1.42e032','avc1.42e028']){const c={codec,width,height,bitrate:8e6,framerate:30,latencyMode:'quality',avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(c)).supported)return c}catch{}}return null}
+// 기기마다 색 변환이 달라서 영상용 색(BT.709)으로 직접 바꿔 넘긴다. 가장자리는 16의 배수로 다듬는다
+function toVideo(cv,W,H){const g=document.createElement('canvas').getContext('webgl2',{antialias:false});if(!g)throw Error('gl');const w=W/4,h=H*1.5,sh=(k,x)=>{const o=g.createShader(k);g.shaderSource(o,'#version 300 es\nprecision highp float;precision highp int;\n'+x);g.compileShader(o);return o},p=g.createProgram();
+  g.attachShader(p,sh(g.VERTEX_SHADER,'void main(){gl_Position=vec4(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.,0,1);}'));
+  g.attachShader(p,sh(g.FRAGMENT_SHADER,`uniform sampler2D m;uniform ivec2 o;out vec4 c;const int H=${H};
+float Y(vec3 r){return dot(r,vec3(.2126,.7152,.0722));}
+vec3 at(int x,int y){return texelFetch(m,ivec2(x,y)+o,0).rgb;}
+float luma(int x,int y){return (16.+219.*Y(at(x,y)))/255.;}
+vec2 tint(int x,int y){vec3 r=(at(x,y)+at(x+1,y)+at(x,y+1)+at(x+1,y+1))*.25;float l=Y(r);return (128.+224.*vec2((r.b-l)/1.8556,(r.r-l)/1.5748))/255.;}
+void main(){ivec2 q=ivec2(gl_FragCoord.xy);int x=q.x*4;if(q.y<H)c=vec4(luma(x,q.y),luma(x+1,q.y),luma(x+2,q.y),luma(x+3,q.y));else{int y=(q.y-H)*2;c=vec4(tint(x,y),tint(x+2,y));}}`));
+  g.linkProgram(p);if(!g.getProgramParameter(p,g.LINK_STATUS))throw Error('link');g.useProgram(p);
+  const tex=()=>{const x=g.createTexture();g.bindTexture(g.TEXTURE_2D,x);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.NEAREST);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MAG_FILTER,g.NEAREST);return x},out=tex();g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,w,h,0,g.RGBA,g.UNSIGNED_BYTE,null);
+  g.bindFramebuffer(g.FRAMEBUFFER,g.createFramebuffer());g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,out,0);const src=tex();g.uniform2i(g.getUniformLocation(p,'o'),(cv.width-W)>>1,0);g.viewport(0,0,w,h);const buf=new Uint8Array(W*h);
+  return{frame(timestamp){g.bindTexture(g.TEXTURE_2D,src);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,cv);g.drawArrays(g.TRIANGLES,0,3);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,buf);if(g.isContextLost())throw Error('lost');return new VideoFrame(buf,{format:'NV12',codedWidth:W,codedHeight:H,timestamp,duration:33333,colorSpace:TONE})},end(){g.getExtension('WEBGL_lose_context')?.loseContext()}}}
+const TONE={primaries:'bt709',transfer:'bt709',matrix:'bt709',fullRange:false};
 const leaveRec=()=>{document.body.classList.remove('rec');$('recbar').hidden=true};
-function stopRec(){if(!rec)return;const m=rec.m;rec=null;leaveRec();if(m.state!='inactive')m.stop()}
-function filming(){if(!rec)return;paintFrame(rec.c,rec.k,rec.size);const s=(t-rec.t0)|0,x=(s/60|0)+':'+String(s%60).padStart(2,'0');if($('took').textContent!=x)$('took').textContent=x;if(ended){rec.endAt=rec.endAt||t+4;if(t>rec.endAt)stopRec()}}
+async function enterRec(){await document.fonts.ready;close_();note('');$('box').hidden=true;show('talk');document.body.classList.add('rec');$('recbar').hidden=false;$('took').textContent='준비 중';start(now);await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(r))))}
+$('film').onclick=async()=>{if(rec)return;rec={stop:false};let lock=null;try{lock=await navigator.wakeLock?.request('screen')}catch{}
+  await enterRec();const size=frameSize(),k=size.w<700?2:1.5;const cv=canvasFor(k,size),c=cv.getContext('2d',{alpha:false});const W=cv.width>>4<<4,H=cv.height>>4<<4;let cfg=null;
+  try{cfg=await encoderFor(W,H);if(cfg&&!window.Mp4Muxer)await grab('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js')}catch{cfg=null}
+  if(cfg)try{const dye=toVideo(cv,W,H),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mux=new M.Muxer({target,video:{codec:'avc',width:W,height:H},fastStart:'in-memory',firstTimestampBehavior:'offset'});let bad=null;
+    const enc=new VideoEncoder({output:(b,m)=>{if(m?.decoderConfig)m={...m,decoderConfig:{...m.decoderConfig,colorSpace:TONE}};mux.addVideoChunk(b,m)},error:e=>bad=e});enc.configure(cfg);
+    running=false;start(now);let end=0,i=0;const goal=()=>pos[pos.length-1]+GAP*3;
+    for(;!rec.stop&&!bad;i++){step(1/30);draw();paintFrame(c,k,size);
+     const f=dye.frame(round(i*1e6/30));enc.encode(f,{keyFrame:i%60==0});f.close();
+     if(ended){end=end||i+120;if(i>=end)break}
+     if(i%3==0){$('took').textContent=`녹화 중 ${min(99,run/goal()*100|0)}%`;await nap(0)}while(enc.encodeQueueSize>6&&!bad)await nap(4)}
+    if(bad)throw bad;$('took').textContent='마무리 중';await enc.flush();enc.close();dye.end();mux.finalize();leaveRec();rec=null;lock?.release?.();play(true);
+    present(new Blob([target.buffer],{type:'video/mp4'}),`양세는밤_${stamp()}.mp4`,true);return}
+   catch(e){console.warn(e)}
+  await live(cv,c,k,size);lock?.release?.()};
+// 위 방식을 못 쓰는 브라우저에서는 재생하면서 그대로 담는다
+const KIND=['video/mp4;codecs=avc1.640033','video/mp4','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];
+async function live(cv,c,k,size){const kind=window.MediaRecorder&&HTMLCanvasElement.prototype.captureStream?KIND.find(k=>MediaRecorder.isTypeSupported(k)):null;
+  if(!kind){rec=null;leaveRec();play(true);tell('이 브라우저는 영상 녹화를 지원하지 않아요. 크롬이나 사파리에서 열어 주세요.');return}
+  try{draw();paintFrame(c,k,size);const m=new MediaRecorder(cv.captureStream(30),{mimeType:kind,videoBitsPerSecond:9e6}),bits=[];rec={m,c,k,size,t0:t,endAt:0};m.ondataavailable=e=>e.data.size&&bits.push(e.data);m.onerror=()=>stopRec();
+   m.onstop=()=>{const type=(m.mimeType||kind).split(';')[0],b=new Blob(bits,{type});if(b.size>2000)present(b,`양세는밤_${stamp()}.${/mp4/.test(type)?'mp4':'webm'}`,true);else tell('녹화된 내용이 없어요. 다시 녹화해 주세요.')};m.start();start(now);rec.t0=t;play(true)}
+  catch{rec=null;leaveRec();play(true);tell('녹화를 시작하지 못했어요. 다른 브라우저에서 열어 주세요.')}}
+function stopRec(){if(!rec)return;if(!rec.m){rec.stop=true;return}const m=rec.m;rec=null;leaveRec();if(m.state!='inactive')m.stop()}
+function filming(){if(!rec?.m)return;paintFrame(rec.c,rec.k,rec.size);const s=(t-rec.t0)|0,x=(s/60|0)+':'+String(s%60).padStart(2,'0');if($('took').textContent!=x)$('took').textContent=x;if(ended){rec.endAt=rec.endAt||t+4;if(t>rec.endAt)stopRec()}}
 $('cut').onclick=stopRec;
-document.addEventListener('visibilitychange',()=>{if(!rec)return;if(document.hidden){if(rec.m.state=='recording')rec.m.pause()}else if(rec.m.state=='paused')rec.m.resume()});
+document.addEventListener('visibilitychange',()=>{if(!rec?.m)return;if(document.hidden){if(rec.m.state=='recording')rec.m.pause()}else if(rec.m.state=='paused')rec.m.resume()});
 
 let slow=0,seen=0;
 function loop(now){if(!running)return;

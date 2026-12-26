@@ -145,7 +145,7 @@ const OPT={
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
 const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형'};
 const PER=['acc','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
-const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',tail:'용 꼬리'};
+const WEARS={ribW:'하얀 리본',ribK:'검은 리본',ribB:'파란 리본',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개'};
 const S={a:{name:'하나',acc:'towel',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',wear:[]},
  b:{name:'두리',acc:'towel',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',wear:[]},
  quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:innerWidth<700?1:2};
@@ -258,7 +258,7 @@ function lock(pts,rad,n=22,k=10){const cv=new T.CatmullRomCurve3(pts.map(p=>V(..
  for(let i=0;i<=n;i++){const r=rad(i/n),c=cv.getPointAt(i/n);for(let j=0;j<=k;j++){const q=i*(k+1)+j;p.setXYZ(q,c.x+m.getX(q)*r,c.y+m.getY(q)*r,c.z+m.getZ(q)*r)}}g.curve=cv;return g}
 const swell=(a,b,end=.02)=>u=>mix(a,b,sin(min(1,u*1.6)*PI/2))*(u<.62?1:mix(end/b,1,Math.sqrt(max(0,1-((u-.62)/.38)**2))));
 const X_={rib:{ribW:mat('#fffaf2',{soft:.5}),ribK:mat('#37313d',{soft:.4}),ribB:mat('#5b9fd8',{soft:.5})},lace:mat('#fffaf4',{soft:.6}),lace2:mat('#e9d6d8',{soft:.4}),horn:mat('#fffaf0',{soft:.6}),
- fe:mat('#fffdf6',{soft:.6}),scale:mat('#35313c',{soft:.35}),web:mat('#b8505c',{soft:.5})};
+ fe:mat('#fffefa',{soft:.7,glow:.4}),fe2:mat('#fffefa',{soft:.7,glow:.4}),scale:mat('#201d26',{soft:.6}),scale2:mat('#201d26',{soft:.6}),};
 // 뒷머리 다섯 가지. o 는 상대 반대쪽
 function moreHair(hs,hair,o,hair2){const tie=mat('#e0444a',{soft:.4});
  {const g=hs('lwave');for(const s of[-1,1]){ball(g,hair,s*.68,-.1,-.08,.19,.46,.36);const P=[];for(let i=0;i<=16;i++){const u=i/16;P.push([s*(.6+.3*Math.sqrt(u)*(1-.35*u)+.1*sin(u*12.5-.9)*min(1,u*3)),.2-1.62*u,-.1+.2*u+.5*u*u])}
@@ -274,21 +274,20 @@ function moreHair(hs,hair,o,hair2){const tie=mat('#e0444a',{soft:.4});
 const SAME=[['ribW','ribK','ribB'],['angel','wing']];
 function moreWear(p,head,neck,o,z0){const X={},P=S[p.key];
  // 리본은 머리 모양에 맞춰 묶는 자리가 달라진다
- const SPOT={twin:[[-.8,.4,.16,.25,.8],[.8,.4,.16,-.25,.8]],braid:[[.72,-1.4,.72,0,.78]]},bow=(g,m,x,y,z,r,k)=>{const b=group(g,x,y,z);b.rotation.z=r;b.scale.setScalar(k);for(const s of[-1,1]){const w=add(b,rbox(.36,.3,.13,.06),m,s*.23,.02,0),a=w.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=clamp(a.getX(i)*s/.36+.5);a.setY(i,a.getY(i)*(.45+q*.85))}w.geometry.computeVertexNormals();w.rotation.z=s*.12;const t=add(b,lock([[0,0,0],[s*.12,-.18,.02],[s*.24,-.4,0]],u=>.05+.05*u),m);t.scale.z=.7}ball(b,m,0,0,.05,.095,.105,.09)};
- const ribs={};for(const k in X_.rib){const g=X[k]=group(head),R={};for(const h of['def','twin','braid']){const q=R[h]=group(g);for(const a of SPOT[h]||[[-o*.0+.52,.5,.52,-.42,1.02]])bow(q,X_.rib[k],...a)}ribs[k]=R}
+ const SPOT={hat:[[.2,.66,.84,-.12,1.08]],twin:[[-.8,.4,.16,.25,.8],[.8,.4,.16,-.25,.8]],braid:[[.72,-1.4,.72,0,.78]]},bow=(g,m,x,y,z,r,k)=>{const b=group(g,x,y,z);b.rotation.z=r;b.scale.setScalar(k);for(const s of[-1,1]){const w=add(b,rbox(.36,.3,.13,.06),m,s*.23,.02,0),a=w.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=clamp(a.getX(i)*s/.36+.5);a.setY(i,a.getY(i)*(.45+q*.85))}w.geometry.computeVertexNormals();w.rotation.z=s*.12;const t=add(b,lock([[0,0,0],[s*.12,-.18,.02],[s*.24,-.4,0]],u=>.05+.05*u),m);t.scale.z=.7}ball(b,m,0,0,.05,.095,.105,.09)};
+ const ribs={};for(const k in X_.rib){const g=X[k]=group(head),R={};for(const h of['def','twin','braid','hat']){const q=R[h]=group(g);for(const a of SPOT[h]||[[-o*.0+.52,.5,.52,-.42,1.02]])bow(q,X_.rib[k],...a)}ribs[k]=R}
  {const g=X.lace=group(head),n=17;for(let i=0;i<n;i++){const a=mix(.04,.96,i/(n-1))*PI,x=cos(a),y=sin(a);const q=ball(g,X_.lace,x*.86,.1+y*.84,.2,.115,.115,.1);if(i%2==0)ball(g,X_.lace2,x*.87,.1+y*.86,.3,.035,.035,.03)}add(g,lock(Array.from({length:11},(_,i)=>{const a=i/10*PI;return[cos(a)*.79,.08+sin(a)*.78,.25]}),()=>.055,40),X_.lace2)}
  {const g=X.horn=group(head);for(const s of[-1,1])add(g,lock([[s*.34,.56,.24],[s*.4,.8,.28],[s*.47,.95,.27]],u=>.135*Math.sqrt(1.03-u)*(1-.25*u),16,12),X_.horn)}
- // 날개는 작고 통통하게, 볼 옆으로 살짝 나온다
- const pair=(k,f)=>{const g=X[k]=group(neck),W=[];for(const s of[-1,1]){const w=group(g,s*.7,-.42,-.12);w.scale.set(s,1,1);if(s!=o)w.scale.multiplyScalar(.8);f(w);W.push(w)}g.W=W};
- pair('angel',w=>{for(const [x,y,l,r,a] of[[.3,.26,.34,.15,-.85],[.33,.06,.29,.135,-1.3],[.26,-.1,.22,.12,-1.75]]){const h=ball(w,X_.fe,x,y,0,r,l,.1);h.rotation.z=a}ball(w,X_.fe,.06,.05,.02,.15,.17,.11)});
- pair('wing',w=>{w.scale.multiplyScalar(.86);const S=(k,dx,dy)=>{const q=(x,y)=>[x*k+dx,y*k+dy],h=new T.Shape();h.moveTo(...q(-.05,-.1));h.quadraticCurveTo(...q(.0,.36),...q(.24,.6));h.quadraticCurveTo(...q(.5,.62),...q(.98,.5));h.quadraticCurveTo(...q(.74,.34),...q(.82,.04));h.quadraticCurveTo(...q(.56,.12),...q(.46,-.24));h.quadraticCurveTo(...q(.24,-.02),...q(-.05,-.1));return h};
-  add(w,new T.ExtrudeGeometry(S(1,0,0),{depth:.06,bevelEnabled:true,bevelSize:.035,bevelThickness:.03,bevelSegments:3,curveSegments:8}),X_.scale);add(w,new T.ExtrudeGeometry(S(.76,.1,.05),{depth:.02,bevelEnabled:false,curveSegments:8}),X_.web,0,0,.09)});
- // 꼬리는 이불 옆자락에서 나와 이불 위에 짧게 걸친다
- {const g=X.tail=group(quilt),q=quilt.children[0].geometry.attributes.position,top=(x,z)=>{let b=9,y=0;for(let i=0;i<q.count;i++){const d=(q.getX(i)-x)**2+(q.getZ(i)-z)**2;if(d<b){b=d;y=q.getY(i)}}return y},rad=u=>mix(.17,.085,u)*(u<.93?1:Math.sqrt(max(.01,1-((u-.93)/.071)**2)));
-  const base=(z0>0?[[.85,2.52],[.95,2.2],[1.1,1.88],[1.08,1.55]]:[[.6,-2.3],[.8,-1.75],[1.0,-1.2],[1.1,-.72]]).map(([x,z],i)=>[x,top(x,z)+(i?.12:-.12),z]),e=base[3];z0>0?base.push([e[0]-.1,e[1]+.2,e[2]-.16],[e[0]-.32,e[1]+.34,e[2]-.1]):base.push([e[0]-.08,e[1]+.16,e[2]+.18],[e[0]-.3,e[1]+.42,e[2]+.2]);
-  const body=add(g,lock(base,rad,34,12),X_.scale);g.wag=k=>{body.geometry.dispose();body.geometry=lock(base.map((b,i)=>i<3?b:[b[0]+k*[.02,.07,.14][i-3],b[1],b[2]+k*[.02,.08,.16][i-3]]),rad,34,12)};g.wag(0)}
- p.wear=()=>{X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(SPOT[P.hair]?P.hair:'def')};
- p.flap=()=>{const T0=t+p.ph,a=p.asleep?.05:.12,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.y=(i?1:-1)*(sin(T0*v)*a-.12);w.rotation.z=(i?1:-1)*sin(T0*v+.6)*a*.35});if(X.tail.visible)X.tail.wag(sin(T0*(p.asleep?.9:2.1))*(p.asleep?.35:1))}}
+ // 날개는 어깨에서 나온다. 화면을 보는 납작한 판이라 그린 모양 그대로 보인다
+ const FEA=[[[-0.007,-0.007],[0.007,0.280],[0.154,0.483],[0.336,0.574],[0.497,0.595],[0.644,0.504],[0.644,0.364],[0.546,0.294],[0.413,0.301]],[[0.413,0.301],[0.469,0.238],[0.448,0.154],[0.350,0.105],[0.245,0.133]],[[0.245,0.133],[0.252,0.056],[0.168,-0.021],[0.056,0.000],[-0.007,-0.007]]],BATS={1:[[-0.021,0.042],[0.049,0.224],[0.042,0.511],[0.301,0.497],[0.511,0.413],[0.714,0.294],[0.581,0.287],[0.455,0.273],[0.364,0.063],[0.280,0.133],[0.196,0.028],[0.112,0.077],[0.028,-0.042]],'-1':[[0.007,-0.035],[-0.021,0.042],[-0.245,-0.021],[-0.441,0.007],[-0.560,0.126],[-0.637,-0.014],[-0.721,-0.196],[-0.752,-0.546],[-0.630,-0.378],[-0.518,-0.371],[-0.392,-0.420],[-0.357,-0.266],[-0.287,-0.203],[-0.189,-0.196]]},SEE=new T.Quaternion().setFromEuler(new T.Euler(-.62,.82,0,'YXZ'));
+ const flat=h=>new T.ExtrudeGeometry(h,{depth:.03,bevelEnabled:true,bevelSize:.012,bevelThickness:.02,bevelSegments:2,curveSegments:14});
+ const feather=s=>{const h=new T.Shape(),v=([x,y])=>new T.Vector2(x*s,y);FEA.forEach((l,i)=>{if(!i)h.moveTo(l[0][0]*s,l[0][1]);h.splineThru(l.slice(1).map(v))});return h},
+  bat=s=>{const L=BATS[s],h=new T.Shape();h.moveTo(...L[0]);for(let i=1;i<=L.length;i++){const a=L[i-1],b=L[i%L.length];h.lineTo(...b)}return h};
+ // 자리: 어깨 위치(화면 가로, 세로, 깊이)와 기울기 [천사, 용], 크기
+ const AT={a:{'-1':[-1.658,.631,1.75,1.2,0,1],1:[-.846,1.077,1.0,-.35,0,1]},b:{'-1':[-.091,1.534,.62,1.2,.1,.9],1:[.767,2.073,.95,0,.12,1]}}[p.key];
+ for(const k of['angel','wing']){const g=X[k]=group(bed);g.quaternion.copy(SEE);g.W=[-1,1].map(s=>{const [x,y,z,ra,rb,sc]=AT[s],w=group(g,x,y,z);w.scale.setScalar(sc);w.r0=k=='angel'?ra:rb;add(w,flat(k=='angel'?feather(s):bat(s)),X_[(k=='angel'?'fe':'scale')+(p.key=='a'?'':2)]);return w})}
+ p.wear=()=>{const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.scale.setScalar(sc*(both?q>0?.86:.74:1))}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
+ p.flap=()=>{const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})}}
 /* ── 캐릭터: 같은 틀로 두 명을 만든다. dir 은 상대가 있는 쪽 ── */
 function person(key,z0,dir){const P=S[key],M={};
 for(const k of['hairC','eyeC','skin','paja'])M[k]=mat(k=='paja'?'#f6e3b4':P[k],{two:k=='hairC',id:k=='skin'?190:undefined,soft:{skin:1,hairC:.55,paja:.5}[k]||0});

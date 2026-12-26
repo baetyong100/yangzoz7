@@ -287,8 +287,8 @@ function moreWear(p,head,neck,o,z0){const X={},P=S[p.key];
  // 자리: 어깨 위치(화면 가로, 세로, 깊이)와 기울기 [천사, 용], 크기
  const AT={a:{'-1':[-1.658,.631,1.75,1.2,0,1],1:[-.846,1.077,1.0,-.35,0,1]},b:{'-1':[-.091,1.534,.62,1.2,.1,.9],1:[.767,2.073,.95,0,.12,1]}}[p.key];
  for(const k of['angel','wing']){const g=X[k]=group(bed);g.quaternion.copy(SEE);g.W=[-1,1].map(s=>{const [x,y,z,ra,rb,sc]=AT[s],w=group(g,x,y,z);w.scale.setScalar(sc);w.r0=k=='angel'?ra:rb;add(w,flat(k=='angel'?feather(s):bat(s)),X_[(k=='angel'?'fe':'scale')+(p.key=='a'?'':2)]);return w})}
- p.wear=()=>{const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.scale.setScalar(sc*(both?q>0?.86:.74:1))}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
- p.flap=()=>{const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})}}
+ p.wear=()=>{const both=['a','b'].every(k=>S[k].wear.some(w=>SAME[1].includes(w)));for(const k of SAME[1]){const q=p.key=='a'?1:-1,w=X[k].W[q>0?1:0],[x,y,z,,,sc]=AT[q];w.position.set(x+(both?q>0?-.02:.08:0),y+(both?q>0?-.12:.05:0),z);w.s0=sc*(both?q>0?.86:.74:1);w.scale.setScalar(w.s0)}X.horn.position.set(0,P.acc=='none'?0:.2,P.acc=='none'?0:.14);for(const k in X)X[k].visible=P.wear.includes(k);for(const k in ribs)for(const h in ribs[k])ribs[k][h].visible=h==(P.hair=='braid'?'braid':P.acc!='none'?'hat':P.hair=='twin'?'twin':'def')};
+ p.flap=()=>{const T0=t+p.ph,a=p.asleep?.035:.07,v=p.asleep?1.1:1.9;for(const k of['angel','wing'])if(X[k].visible)X[k].W.forEach((w,i)=>{w.rotation.z=w.r0+(i?1:-1)*sin(T0*v)*a})};return X}
 /* ── 캐릭터: 같은 틀로 두 명을 만든다. dir 은 상대가 있는 쪽 ── */
 function person(key,z0,dir){const P=S[key],M={};
 for(const k of['hairC','eyeC','skin','paja'])M[k]=mat(k=='paja'?'#f6e3b4':P[k],{two:k=='hairC',id:k=='skin'?190:undefined,soft:{skin:1,hairC:.55,paja:.5}[k]||0});
@@ -366,8 +366,8 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
  bar(pair('shades',(q,s)=>{ball(q,lens,0,-.01,0,.235,.2,.03);ball(q,white,-.09,.07,.03,.05,.025,.01)}),lens);
  const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,10,32,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
-const p={key,dir,drop,hand:hands[dir>0?0:1],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
-moreWear(p,head,neck,-dir,z0);
+const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
+p.X=moreWear(p,head,neck,-dir,z0);
 p.paint=()=>{p.wear();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.wingC);M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
@@ -539,8 +539,8 @@ function fit(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)
 /* ═════════ 진행 ═════════ */
 let count=0,rolled=0,running=true,knock=0,lines=[],shown=0,total=0,doneAt=0,run=0,tail=0,ended=false,dawn=0,dawnTo=0,ev={},seq=[],beat=new Map();
 let home=true;let holdTo=0,holdV=0,weather='',lampTo=1;
-const EM={wake:'!',kiss:'♥',laugh:'♪',shy:'♥'},emote=(p,x)=>{p.em=x;p.emT=t;$('em-'+p.key).textContent=x};
-const go=(a,to='ab')=>{ev[a]=t;for(const p of DUO)if(to.includes(p.key)){p.ev[a]=t+(a=='yawn'&&to=='ab'&&p.key=='b'?1.3:0);if(a=='sleep')p.asleep=true;if(a=='toss')p.turnTo=1;if(a=='away'){p.turnTo=-1;holdTo=0}}
+const EM={wake:'!',kiss:'♥',hug:'♥',laugh:'♪',shy:'♥'},emote=(p,x)=>{p.em=x;p.emT=t;$('em-'+p.key).textContent=x};
+const go=(a,to='ab')=>{ev[a]=t;for(const p of DUO)if(to.includes(p.key)){p.ev[a]=t+(a=='yawn'&&to=='ab'&&p.key=='b'?1.3:0);if(a=='sleep')p.asleep=true;if(a=='toss'||a=='hug')p.turnTo=1;if(a=='away'){p.turnTo=-1;holdTo=0}}
   if(a=='hold')holdTo=1;if(a=='rain'||a=='snow')weather=a;if(a=='dark')lampTo=.42;if(a=='light')lampTo=1;if(EM[a])for(const p of DUO)if(to.includes(p.key))emote(p,EM[a])};
 // 대본 → 셀 순서. 사건 사이가 멀면 가운데 숫자는 빨리 넘긴다
 function load(sc){beat=new Map();const {a,b}=sc.sleep,all=a!=null&&b!=null?max(a,b):1e9;
@@ -624,7 +624,7 @@ function tick(n){if(n==null){if(++tail>=2&&!busy()&&!ended)finish();return}
   count=n;const c=$('count');let w=n%2?'a':'b';if(DUO.find(p=>p.key==w).asleep)w=w=='a'?'b':'a';c.classList.toggle('b',w=='b');go('count',w);
   c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
   const q=beat.get(n);if(q){speak(q.talk,q.real);q.acts.forEach(([a,to,x])=>{if(a)go(a,to);if(x)for(const p of DUO)if(to.includes(p.key))emote(p,x)})}}
-const WAKE=[['wake',3.6],['phone',3.4],['cat',3.4],['thunder',3],['peek',3.6]];
+const HUG=7,hv0=V();const WAKE=[['wake',3.6],['phone',3.4],['cat',3.4],['thunder',3],['peek',3.6]];
 const since=a=>ev[a]==null?1e3:t-ev[a];
 const bump=(x,d)=>x<0||x>d?0:sin(x/d*PI);
 
@@ -650,17 +650,18 @@ function step(dt){t+=dt;
   const br=sin(t*1.7),ph=since('phone')<3.4?1:0,sc=since('thunder')<1.4?1:0,roll=bump(since('toss'),1);
   holdV+=(holdTo-holdV)*min(1,dt*3);const st=since('steal'),sv=ease(clamp(st/.35))*ease(clamp((5-st)/.7)),thief=DUO.find(p=>p.since('steal')<5);quilt.position.z=thief?thief.dir*.55*sv:0;
   quilt.scale.y=1+br*.035+roll*.25+bump(since('laugh'),1.8)*abs(sin(t*11))*.05;
-  for(const p of DUO){const {head,dir,asleep}=p,T0=t+p.ph,b=sin(T0*(asleep?1.3:1.9)),ya=bump(p.since('yawn'),2.4),say=asleep?0:bump(p.since('count'),.45),pk=ease(clamp(p.since('peek')/.4))*ease(clamp((3.8-p.since('peek'))/.6));
+  const hh=DUO.find(p=>p.since('hug')<HUG),ht=hh?hh.since('hug'):0,hin=hh?ease(clamp((ht-.35)/.9)):0,hout=hh?ease(clamp((HUG-ht)/1.1)):0,hv=hin*hout,rub=hh?bump(ht-1.2,1.6)*sin(ht*9):0;
+  for(const p of DUO){const {head,dir,asleep}=p,hg=hh==p?1:0,sn=hh&&hh!=p?1:0,T0=t+p.ph,b=sin(T0*(asleep?1.3:1.9)),ya=bump(p.since('yawn'),2.4),say=asleep?0:bump(p.since('count'),.45),pk=ease(clamp(p.since('peek')/.4))*ease(clamp((3.8-p.since('peek'))/.6));
    p.sleepy+=((asleep?1:clamp(count/42)*.62)-p.sleepy)*min(1,dt*2);p.turn+=(p.turnTo-p.turn)*min(1,dt*3);p.torso.scale.y=.3+b*.015;
-   head.rotation.set(-.05+ya*.12+b*.012,-.56+dir*(p.turn*(p.turn<0?.5:.24)+pk*(dir>0?.42:.24))-ph*.2+(asleep?0:sin(T0*.5)*.05),-dir*(p.turn*.13+pk*.06)+roll*.12*dir);const la=bump(p.since('laugh'),1.8),shy=bump(p.since('shy'),5),an=bump(p.since('cross'),3.6);const ks=bump(since('kiss'),3),kw=p.since('kiss')<3?.42:.16,tr=p.since('tear'),sh=bump(p.since('shiver'),2.4)||(thief&&thief!=p?sv*.6:0);
+   head.rotation.set(-.05+ya*.12+b*.012,-.56+dir*(p.turn*(p.turn<0?.5:.24)+pk*(dir>0?.42:.24))-ph*.2+(asleep?0:sin(T0*.5)*.05),-dir*(p.turn*.13+pk*.06)+roll*.12*dir);const la=bump(p.since('laugh'),1.8),shy0=bump(p.since('shy'),5),an=bump(p.since('cross'),3.6);const ks=bump(since('kiss'),3),kw=p.since('kiss')<3?.42:.16,tr=p.since('tear'),sh=bump(p.since('shiver'),2.4)||(thief&&thief!=p?sv*.6:0);
    head.position.set(dir*(p.turn*.1+pk*.05+ks*kw)+sh*sin(t*46)*.014,-say*.012+la*sin(t*22)*.018,ya*.03);head.rotation.y+=dir*ks*.3;
    p.drop.visible=tr<3.2;if(p.drop.visible){const k=ease(clamp(tr/2.6));p.drop.position.set(dir>0?-.36:.33,-.58-k*.17,.6-k*.16);p.drop.scale.set(.06,.085,.04).multiplyScalar(clamp(tr*3)*clamp((3.2-tr)*3))}
-   if(!p.h0)p.h0=p.hand.position.clone();p.hand.position.set(mix(p.h0.x,-.57,holdV),mix(p.h0.y,.37,holdV)+sin(holdV*PI)*.12,mix(p.h0.z,dir*.12,holdV));
+   if(!p.h0)p.h0=p.hand.position.clone();if(!p.h1)p.h1=p.hand2.position.clone();p.hand.position.set(mix(p.h0.x,-.57,holdV),mix(p.h0.y,.37,holdV)+sin(holdV*PI)*.12,mix(p.h0.z,dir*.12,holdV));p.hand2.position.copy(p.h1);if(hv){const q=hh==DUO[0]?DUO[1]:DUO[0],N=q.key=='a'?[.86,-.5,.2]:[1.12,-.5,.6],on=(x,y,z)=>{const X=q.dir*N[0]+x,Y=N[1]+y,Z=N[2]+z;return hv0.set(-1.47-.77*Y+.638*Z,.87+.638*Y+.77*Z,q.z0-X)};if(hg){const g=ease(clamp(ht/.9))*hout,pat=ht>1.8?max(0,sin((ht-1.8)*4))*.05*hout:0;p.hand.position.lerp(on(-q.dir*.2,.56,.64+pat),g);p.hand.position.y+=sin(g*PI)*.25}else{p.hand.position.lerp(on(q.dir*.2,-.86,.0),hv);p.hand2.position.lerp(on(-q.dir*.2,-.86,.0),hv)}}if(sn||hg||p.hs){p.hs=hh?sn*hv*.5+.0001:0;for(const k of['angel','wing']){p.X[k].position.z=-dir*p.hs;const w=p.X[k].W[dir>0?1:0];w.scale.setScalar(max(.001,w.s0*(1-hv)))}}if(hv){const N=p.key=='a'?[.86,-.5,.2]:[1.12,-.5,.6];if(sn){head.position.x=mix(head.position.x,dir*(N[0]+rub*.03),hv);head.position.y=mix(head.position.y,N[1]+br*.012,hv);head.position.z=mix(head.position.z,N[2],hv)+sin(hv*PI)*.12;head.rotation.z+=-dir*.26*hv+rub*.06;head.rotation.y+=dir*(p.key=='a'?.3:-.02)*hv}else{head.position.x+=dir*.1*hv;head.position.y+=.06*hv;head.rotation.z+=-dir*.2*hv;head.rotation.y+=dir*.1*hv}}
    // 기본은 감은 눈. 깰 만한 일이 생기면 떴다가 스르르 다시 감는다
    let op=0;for(const [a,d] of WAKE){const k=p.since(a);if(k<d)op=max(op,clamp(k/.12)*ease(clamp((d-k)/.8)))}
    if(op>.9&&T0%1.7<.12)op=0;op*=sc?1.12:asleep?.55:1;if(p.awake||home)op=T0%4.1<.14||home&&T0%8.2>4.3&&T0%8.2<4.42?0:max(op,home?.95:.85);if(ya>.25)op=0;
    for(const e of p.eyes){const c=op<.12;e.o.visible=e.lid.visible=!c;e.shut.visible=c;e.o.scale.y=max(.1,op);e.o.position.y=-(1-op)*.05;e.lid.position.y=.02-(1-op)*.12;e.lid.scale.y=.6+op*.5;e.o.position.x=ph?-.02:pk?dir*.03:.015;e.b.position.y=sc?.07:-p.sleepy*.03}
-   p.eyes.forEach((e,i)=>{e.b.rotation.z=mix(e.br,PI/2+(i?1:-1)*.5,min(1,an*2));const q=1+min(1,shy*2)*.45;e.k.scale.set(e.bs.x*(1+(q-1)*.6),e.bs.y*q,e.bs.z)});p.mL.rotation.z=an>.2?0:PI;p.mL.scale.setScalar(1+la*.5);
+   const shy=max(shy0,hv*.75);p.eyes.forEach((e,i)=>{e.b.rotation.z=mix(e.br,PI/2+(i?1:-1)*.5,min(1,an*2));const q=1+min(1,shy*2)*.45;e.k.scale.set(e.bs.x*(1+(q-1)*.6),e.bs.y*q,e.bs.z)});p.mL.rotation.z=an>.2?0:PI;p.mL.scale.setScalar(1+la*.5);
    p.flap();p.mO.visible=ya>.1||sc>0||asleep||say>.3;p.mL.visible=!p.mO.visible;p.mO.scale.set(.05+ya*.07,asleep?.03:.045+ya*.125+say*.015,.02);
   }
   // 방 연출
@@ -706,10 +707,10 @@ function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidd
   mark();marks()}
 $('look').onclick=e=>{const wr=e.target.dataset.w;if(wr){const P=S[tabNow],same=SAME.find(g=>g.includes(wr))||[];P.wear=P.wear.includes(wr)?P.wear.filter(k=>k!=wr):[...P.wear.filter(k=>!same.includes(k)),wr];if(wr=='lace'&&P.wear.includes(wr)&&P.acc!='none')P.acc='none';apply();return}const it=e.target.dataset.i;if(it){S.items=S.items.includes(it)?S.items.filter(k=>k!=it):[...S.items,it];apply();return}const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;if(k=='acc'&&b.dataset.v!='none')S[tabNow].wear=S[tabNow].wear.filter(k=>k!='lace');look(k);apply()};
 $('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};
-$('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불 끄기',light:'불 켜기',peek:'몰래 보기',yawn:'하품',toss:'마주 눕기',away:'등 돌리기',hold:'손잡기',steal:'이불 뺏기',kiss:'입맞춤',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',sleep:'잠들기'}],
+$('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불 끄기',light:'불 켜기',peek:'몰래 보기',yawn:'하품',toss:'마주 눕기',away:'등 돌리기',hold:'손잡기',steal:'이불 뺏기',kiss:'입맞춤',hug:'포옹',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',sleep:'잠들기'}],
  ['꿈','dream',Object.fromEntries('초원 노을 밤하늘 우주 눈밭 벚꽃 단풍 바다 사막 폐허 허들 울타리 책더미 케이크 선인장 눈사람 선물상자 베개더미 성벽 통나무 꽃밭 검 하트'.split(' ').map(x=>[x,x]))],
  ['양','sheep',Object.fromEntries('쳐다보는 양,대왕 양,아기 양 떼,넘어지는 양,황금 양,공중제비,높이 뛰는 양,밑으로 기어감,부수고 돌진,옆으로 돌아감,굴러감,풍선 타고 둥실,뒷걸음,졸면서,춤추는 양,왕관,모자,리본,안경,목도리,꽃,수면모자,늑대,NPC 닮은 양,PC 닮은 양'.split(',').map(x=>[x,x]))]].map(([l,k,o])=>`<fieldset><legend>${l}</legend><div class="row">${Object.entries(o).map(([v,n])=>`<button data-${k}="${v}">${n}</button>`).join('')}</div></fieldset>`).join('');
-$('acts').onclick=e=>{const {act,sheep,dream}=e.target.dataset;if(act){if(act=='sleep'&&DUO.every(p=>p.asleep))DUO.forEach(p=>p.asleep=false);else go(act,/peek|steal|kiss|tear/.test(act)?'a':'ab')}
+$('acts').onclick=e=>{const {act,sheep,dream}=e.target.dataset;if(act){if(act=='sleep'&&DUO.every(p=>p.asleep))DUO.forEach(p=>p.asleep=false);else go(act,/peek|steal|kiss|tear|hug/.test(act)?'a':'ab')}
   if(dream)dreamOf(dream);if(sheep){const s=flock.filter(s=>s.x>1.7).sort((a,b)=>a.x-b.x)[0];if(s){s.o=sheepOf(sheep);wearIt(s)}}if((act||sheep||dream)&&!running)play(true)};
 document.querySelector('#edit header').onclick=e=>{const w=e.target.dataset.tab;if(w)tab(w)};
 const show=id=>{for(const k of['talk','edit','write'])$(k).hidden=k!=id};
@@ -743,7 +744,7 @@ const prompt=()=>`[OOC: 롤플레잉을 잠시 중단한다. 본편과 무관한
 
 아래는 화면에 그려지는 재료다. 없는 일은 대사와 현실로 쓴다.
 연출은 둘에게 어울리는 것을 다양하게 골라 누가 하는지 NPC, PC를 붙이고 현실과 맞춘다. 같은 연출 반복이나 웃음, 하품만 쓰는 것은 피한다. 꿈과 양은 어울리는 것만 섞는다.
-연출: 휴대폰, 고양이, 천둥, 비, 눈, 불끄기, 불켜기, 하품, 웃음, 부끄러움, 발끈, 눈물, 떨림, 눈번쩍, 몰래보기, 마주눕기, 등돌리기, 손잡기, 이불뺏기, 입맞춤, 따옴표 속 짧은 소리. 예: PC 이불뺏기, NPC "헉"
+연출: 휴대폰, 고양이, 천둥, 비, 눈, 불끄기, 불켜기, 하품, 웃음, 부끄러움, 발끈, 눈물, 떨림, 눈번쩍, 몰래보기, 마주눕기, 등돌리기, 손잡기, 이불뺏기, 입맞춤, 포옹, 따옴표 속 짧은 소리. 예: PC 이불뺏기, NPC "헉"
 꿈: 초원, 노을, 밤하늘, 우주, 눈밭, 벚꽃, 단풍, 바다, 사막, 폐허 + 허들, 울타리, 책더미, 케이크, 선인장, 눈사람, 선물상자, 베개더미, 성벽, 통나무, 꽃밭, 검, 하트
 양(생김새와 행동은 꿈이 아니라 여기에): 색, 황금, 대왕, 아기, 떼, 왕관, 모자, 리본, 안경, 목도리, 꽃, 늑대, NPC 닮은, PC 닮은 + 쳐다봄, 넘어짐, 공중제비, 높이 뜀, 기어감, 부수고 돌진, 옆으로 돌아감, 굴러감, 풍선 타고 날아감, 뒷걸음, 졸면서, 춤추며. 예: 안경 쓴 검은 양이 굴러감
 양대사: 10자 이내]`;
@@ -757,8 +758,8 @@ const optOf=(k,v)=>{const z=x=>x.replace(/\s/g,''),w=z(v);if(!w)return null;for(
 const tidy=v=>v.replace(/^[\s/|·"“”'‘’「」\-]+|[\s/|·"“”'‘’「」\-]+$/g,'').replace(/\s+/g,' ').slice(0,200);
 const quote=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // 누구의 연출인지: NPC(왼쪽) a, PC(오른쪽) b
-const ACT=[[/휴대폰|핸드폰|전화|알림/,'phone'],[/고양이/,'cat'],[/천둥|번개/,'thunder'],[/(^|\s)비(가|\s|$)|빗/,'rain'],[/첫눈|눈송이|눈(이)?\s*(내|온|와|오)|(^|\s|PC)눈\s*$/,'snow'],[/불\s*(을\s*)?끄|불\s*꺼|정전|어두워/,'dark'],[/불\s*(을\s*)?켜|불\s*켜/,'light'],[/하품/,'yawn'],[/손\s*(을\s*)?잡|깍지/,'hold'],[/이불\s*(을\s*)?(뺏|빼앗|독차지|끌어)/,'steal'],[/입(?:을|술을)?\s*맞|키스|뽀뽀/,'kiss'],[/눈물|훌쩍|(^|\s)(울|운)/,'tear'],[/떨|오들|추위/,'shiver'],[/등\s*돌/,'away'],[/마주|돌아눕|껴안|끌어안|품에/,'toss'],[/웃/,'laugh'],[/부끄|수줍|얼굴이?\s*(붉|빨개)/,'shy'],[/발끈|찡그|화남|삐짐|삐침/,'cross'],[/몰래|훔쳐/,'peek'],[/눈\s*번쩍|깜짝/,'wake']];
-const GUESS=[[/휴대폰|핸드폰|알림음/,'phone'],[/고양이(가|는|도|의)/,'cat'],[/천둥|번개/,'thunder'],[/빗소리|비가\s*(내|오|쏟)/,'rain'],[/눈이\s*(내|오)|첫눈/,'snow'],[/하품/,'yawn'],[/손을\s*잡|깍지/,'hold'],[/입(?:을|술을)?\s*맞|뽀뽀/,'kiss'],[/눈물/,'tear'],[/웃음|웃는|웃었|웃으|미소/,'laugh'],[/야옹/,'cat'],[/손(?:가락)?[을만이]?\s*(얽|가져|쥐|쥔|포개|맞잡|끌)/,'hold'],[/끌어안|껴안|품\s*(에|안에|으로)\s*(꼭\s*)?(안|파고|끌)|돌아누/,'toss'],[/이불을\s*(뺏|빼앗|독차지)/,'steal'],[/얼굴이?\s*(붉|빨개|달아)|부끄/,'shy']];
+const ACT=[[/휴대폰|핸드폰|전화|알림/,'phone'],[/고양이/,'cat'],[/천둥|번개/,'thunder'],[/(^|\s)비(가|\s|$)|빗/,'rain'],[/첫눈|눈송이|눈(이)?\s*(내|온|와|오)|(^|\s|PC)눈\s*$/,'snow'],[/불\s*(을\s*)?끄|불\s*꺼|정전|어두워/,'dark'],[/불\s*(을\s*)?켜|불\s*켜/,'light'],[/하품/,'yawn'],[/손\s*(을\s*)?잡|깍지/,'hold'],[/이불\s*(을\s*)?(뺏|빼앗|독차지|끌어)/,'steal'],[/입(?:을|술을)?\s*맞|키스|뽀뽀/,'kiss'],[/눈물|훌쩍|(^|\s)(울|운)/,'tear'],[/떨|오들|추위/,'shiver'],[/등\s*돌/,'away'],[/포옹|껴안|끌어안|부둥켜|품|안기|안겨|안아/,'hug'],[/마주|돌아눕/,'toss'],[/웃/,'laugh'],[/부끄|수줍|얼굴이?\s*(붉|빨개)/,'shy'],[/발끈|찡그|화남|삐짐|삐침/,'cross'],[/몰래|훔쳐/,'peek'],[/눈\s*번쩍|깜짝/,'wake']];
+const GUESS=[[/휴대폰|핸드폰|알림음/,'phone'],[/고양이(가|는|도|의)/,'cat'],[/천둥|번개/,'thunder'],[/빗소리|비가\s*(내|오|쏟)/,'rain'],[/눈이\s*(내|오)|첫눈/,'snow'],[/하품/,'yawn'],[/손을\s*잡|깍지/,'hold'],[/입(?:을|술을)?\s*맞|뽀뽀/,'kiss'],[/눈물/,'tear'],[/웃음|웃는|웃었|웃으|미소/,'laugh'],[/야옹/,'cat'],[/손(?:가락)?[을만이]?\s*(얽|가져|쥐|쥔|포개|맞잡|끌)/,'hold'],[/포옹|끌어안|껴안|부둥켜|(품|가슴팍?)\s*(에|안에|안으로|으로|속으로)\s*(?:[가-힣]+\s*){0,2}(안|파고|끌|기대|묻)/,'hug'],[/돌아누/,'toss'],[/이불을\s*(뺏|빼앗|독차지)/,'steal'],[/얼굴이?\s*(붉|빨개|달아)|부끄/,'shy']];
 // 채팅마다 형식을 조금씩 다르게 쓴다. 괄호, 콜론, 숫자, 이름이 달라도 뜻으로 알아듣는다
 const ONE={하나:1,한:1,둘:2,두:2,셋:3,세:3,석:3,넷:4,네:4,넉:4,다섯:5,여섯:6,일곱:7,여덟:8,아홉:9},TEN={열:10,스물:20,스무:20,서른:30,마흔:40,쉰:50,예순:60,일흔:70,여든:80,아흔:90};
 const KN=`(?:백\\s*)?(?:(?:${Object.keys(TEN).join('|')})\\s*(?:${Object.keys(ONE).join('|')})?|(?:${Object.keys(ONE).join('|')}))|[일이삼사오육칠팔구]?[백십][일이삼사오육칠팔구십]*`;
@@ -827,7 +828,7 @@ function parse(raw){const out={sleep:{a:null,b:null},pose:{a:0,b:0},beats:[],loo
   // 누가 하는지: 이름이 하나면 그 사람, 둘이면 "이/가/은/는"이 붙은 사람
   const subj=(v,w)=>new RegExp(`(?:${[w=='a'?'NPC':'(?:^|[^N])PC',...(w=='a'?A:B).map(quote)].join('|')})(?:이|가|은|는|께서)(?=[\\s,])`).test(v);
   const side=(v,a)=>{const i=at(v,'a'),j=at(v,'b');if(i==999&&j==999)return'';if(j==999)return'a';if(i==999)return'b';const p=subj(v,'a'),q=subj(v,'b');if(p!=q)return p?'a':'b';return /steal|kiss|peek|tear|shiver/.test(a||'')?(i<=j?'a':'b'):''};
-  let prev=0;const loose=[];
+  let prev=0;const loose=[],hugger=(a,w,v)=>a=='hug'&&w.length==1&&/파고|안기|안겨|안겼|안긴|기대|묻/.test(v)?(w=='a'?'b':'a'):w;
   for(const [h,body] of secs){
     if(/^결말/.test(h)){const f=fields(body.replace(/((?:맺음|마무리)\s*[:=]\s*[^\n]+)\n\s*\n[\s\S]*$/,'$1').replace(new RegExp(`(^|[\\s/|,])(${people.map(quote).join('|')})(\\s+|(?:은|는|이|가)\\s+)(?=\\d|못|끝내|끝까지|밤새|결국|잠들지|안\\s|(?:${KN})\\s*마리)`,'g'),'$1$2: '),[...people,'맺음']);
       for(const [k,v] of f){if(!v)continue;if(k=='맺음'){out.close=v;continue}const w=who(k),d=/\d+/.exec(v),n=/(못\s*(잠|자|잤|든|들|이루)|잠들지|잠\s*못|밤새|안\s*(잠|자|잤)|불면|뜬\s*눈|실패|깨어)|^(x|못|없음)$/i.test(v)?null:d?+d[0]:countIn(v)||numK(v.replace(/[^가-힣].*$/,''))||null;gotEnd=true;out.sleep[w]=n&&min(n,99999)}
@@ -846,8 +847,8 @@ function parse(raw){const out={sleep:{a:null,b:null},pose:{a:0,b:0},beats:[],loo
     // 꿈 칸에 양의 생김새를 써 준 경우: 양은 양대로, 풍경은 풍경대로 나눈다
     if(/양(이|은|는|을|들|떼|\s|[.,!…]|$)/.test(q.dream)){const o=sheepOf(q.yang),plain=!(o.move||o.wear.length||o.size!=1||o.gold||o.many||o.wolf||o.like||o.col);if(plain)q.yang=[q.yang,q.dream].filter(Boolean).join(' ').slice(0,200);if(![...SCENE,...BLOCK].some(([r])=>r.test(q.dream)))q.dream=''}
     const solo=[...new Set(q.talk.map(l=>l[0]))].length==1?q.talk[0][0]:'';
-    for(const one of show.split(/[,+/]|\s그리고\s/)){const hit=ACT.find(([r])=>r.test(one)),x=(/["“'‘「『]([^"”'’」』]{1,6})/.exec(one)||/([♥♡♪!?…]{1,3})\s*$/.exec(one)||[])[1]||'',a=hit?.[1]||'';if(hit||x)q.acts.push([a,side(one,a)||(a&&side(q.real,a))||(/yawn|laugh|shy|cross|wake/.test(a)&&solo)||(a=='peek'?'a':'ab'),x])}
-    if(!q.acts.length)for(const [r,a] of GUESS)if(r.test(q.real)&&!q.acts.some(v=>v[0]==a))q.acts.push([a,side(q.real,a)||'ab','']);
+    for(const one of show.split(/[,+/]|\s그리고\s/)){const hit=ACT.find(([r])=>r.test(one)),x=(/["“'‘「『]([^"”'’」』]{1,6})/.exec(one)||/([♥♡♪!?…]{1,3})\s*$/.exec(one)||[])[1]||'',a=hit?.[1]||'';if(hit||x)q.acts.push([a,hugger(a,side(one,a),one)||(a&&hugger(a,side(q.real,a),q.real))||(/yawn|laugh|shy|cross|wake/.test(a)&&solo)||(a=='peek'?'a':'ab'),x])}
+    if(!q.acts.length)for(const [r,a] of GUESS)if(r.test(q.real)&&!q.acts.some(v=>v[0]==a))q.acts.push([a,hugger(a,side(q.real,a),q.real)||'ab','']);
     if(q.talk.length||q.real||q.yang||q.dream||q.acts.length){const o=map.get(n);if(o){o.talk.push(...q.talk);for(const k of['real','yang','dream','bleat'])o[k]=o[k]||q[k];o.acts.push(...q.acts)}else map.set(n,q)}}
   // 상대를 이름으로 부르는 쪽을 보고, 순서가 통째로 뒤집혔으면 바로잡는다
   {const sc=loose.reduce((n,[w,v])=>{const a=at(v,'a')<999,b=at(v,'b')<999;return a==b?n:n+((w=='a')==b?1:-1)},0);if(sc<-1)loose.forEach(l=>l[0]=l[0]=='a'?'b':'a')}
@@ -882,8 +883,8 @@ $('more').onclick=()=>copy($('more'),`[OOC: 방금 출력이 중간에 끊겼다
 $('home').onclick=goHome;$('again').onclick=()=>use(store('play'));
 $('sample').onclick=()=>{S.a.name=S.a.own||'하나';S.b.name=S.b.own||'두리';apply();note('');show('talk');start(SAMPLE);if(!running)play(true)};
 /* ═════════ 직접 쓰기: AI 채팅 없이 칸을 채워 만드는 대본 ═════════ */
-const KO={phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불끄기',light:'불켜기',yawn:'하품',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',wake:'눈번쩍',peek:'몰래보기',toss:'마주눕기',away:'등돌리기',hold:'손잡기',steal:'이불뺏기',kiss:'입맞춤'};
-const ROOM=['휴대폰','고양이','천둥','비','눈','불끄기','불켜기','손잡기','마주눕기','등돌리기'],EACH=['하품','웃음','부끄러움','발끈','눈물','떨림','눈번쩍','몰래보기','이불뺏기','입맞춤','등돌리기'];
+const KO={phone:'휴대폰',cat:'고양이',thunder:'천둥',rain:'비',snow:'눈',dark:'불끄기',light:'불켜기',yawn:'하품',laugh:'웃음',shy:'부끄러움',cross:'발끈',tear:'눈물',shiver:'떨림',wake:'눈번쩍',peek:'몰래보기',toss:'마주눕기',away:'등돌리기',hold:'손잡기',steal:'이불뺏기',kiss:'입맞춤',hug:'포옹'};
+const ROOM=['휴대폰','고양이','천둥','비','눈','불끄기','불켜기','손잡기','마주눕기','등돌리기'],EACH=['하품','웃음','부끄러움','발끈','눈물','떨림','눈번쩍','몰래보기','이불뺏기','입맞춤','포옹','등돌리기'];
 const PICK={fx:{'방, 둘이 함께':ROOM,NPC:EACH.map(x=>'NPC '+x),PC:EACH.map(x=>'PC '+x)},
  dream:{풍경:'초원 노을 밤하늘 우주 눈밭 벚꽃 단풍 바다 사막 폐허'.split(' '),장애물:'허들 울타리 책더미 케이크 선인장 눈사람 선물상자 베개더미 성벽 통나무 꽃밭 검 하트'.split(' ')},
  yang:{모습:'황금 양,대왕 양,아기 양,떼로,검은 양,흰 양,분홍 양,하늘색 양,왕관,모자,리본,안경,목도리,꽃,늑대,NPC 닮은 양,PC 닮은 양'.split(','),행동:'쳐다봄,넘어짐,공중제비,높이 뜀,밑으로 기어감,부수고 돌진,옆으로 돌아감,굴러감,풍선 타고 날아감,뒷걸음,졸면서,춤추며'.split(',')}};

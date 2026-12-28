@@ -481,7 +481,7 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   const s=TH.spin=group(g,0,.27,0);cy(s,p,.29,.29,.04,0,.02,0);add(s,blob([[0,.24,0,.13],[-.1,.24,0,.11],[.08,.25,0,.11],[0,.3,.0,.1]]),v);for(const x of[-.09,.09])cy(s,dark,.03,.03,.12,x,.09,0);ball(s,f,.2,.31,0,.08,.08,.075);ball(s,v,.16,.39,0,.08,.05,.075);for(const z of[-1,1]){ball(s,dark,.255,.32,z*.045,.018,.022,.018);ball(s,o,.15,.33,z*.09,.05,.05,.03)}
   const k=group(g,.37,.12,0),a=cy(k,o,.025,.025,.14,.05,0,0);a.rotation.z=PI/2;TH.crank=group(k,.12,0,0);cy(TH.crank,o,.025,.025,.14,0,.06,0);ball(TH.crank,c('#e0444a',{soft:.6}),0,.15,0,.05)}
  // 벗어둔 넥타이: 헐겁게 풀린 목 고리, 매듭, 넓은 자락과 좁은 자락이 이불 곡면을 따라 늘어진다
- {const g=mk('tie',quilt),A=mat('#34477a',{soft:.5,two:1}),A2=mat('#2a3a66',{soft:.5,two:1}),L=mat('#f3d9a0',{id:NL,soft:.6,two:1}),
+ {const g=mk('tie',quilt),A=mat('#34477a',{soft:.5,two:1}),A2=mat('#2a3a66',{soft:.5,two:1}),
    qp=quilt.children[0].geometry.attributes.position,qy=(x,z)=>{const u=clamp((x+.64)/2.92)*43.99,s=clamp((z/2.448*.89+1)/2)*83.99,i=u|0,j=s|0,f=u-i,h=s-j,Y=(a,b)=>qp.getY(a*85+b);return mix(mix(Y(i,j),Y(i,j+1),h),mix(Y(i+1,j),Y(i+1,j+1),h),f)},
    // 바닥에 그린 길 P 를 따라 폭 w(s) 의 띠를 이불 위에 얹는다. sk 는 줄무늬 기울기
    band=(m,P,w,s0,s1,up,sk=0,closed=false)=>{const cv=new T.CatmullRomCurve3(P.map(([x,z])=>V(x,0,z)),closed),N=40,M_=6,Q=[],I=[];
@@ -491,7 +491,6 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   band(A2,loop,()=>.05,0,1,.035,0,true);
   const wt=k=>k>.9?.075*(1-k)/.1:.045+.03*k,ww=k=>k>.8?.17*(1-k)/.2:.065+.105*(k/.8)**.8;
   band(A2,thin,wt,0,1,.035);band(A,wide,ww,0,1,.05);
-  for(const k of[.16,.31,.46,.61,.76])band(L,wide,k=>ww(k)*.98,k,k+.055,.058,.05);for(const k of[.45,.7])band(L,thin,k=>wt(k)*.98,k,k+.06,.043,.04);
   const b=ball(g,A,K[0],qy(...K)+.07,K[1],.12,.075,.1);b.rotation.y=-1.9}
  TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k))}
 

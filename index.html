@@ -146,7 +146,7 @@ const OPT={
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄'};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이'};
 const PER=['acc','ear','ribC','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고'};
 const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
@@ -480,6 +480,19 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   const l=group(g,0,.27,-.33);l.rotation.x=-.18;const rim=cy(l,o,.35,.35,.05,0,.33,0),gl=cy(l,c('#cfeaf4',{soft:.9}),.29,.29,.05,0,.33,.02);rim.rotation.x=gl.rotation.x=PI/2;
   const s=TH.spin=group(g,0,.27,0);cy(s,p,.29,.29,.04,0,.02,0);add(s,blob([[0,.24,0,.13],[-.1,.24,0,.11],[.08,.25,0,.11],[0,.3,.0,.1]]),v);for(const x of[-.09,.09])cy(s,dark,.03,.03,.12,x,.09,0);ball(s,f,.2,.31,0,.08,.08,.075);ball(s,v,.16,.39,0,.08,.05,.075);for(const z of[-1,1]){ball(s,dark,.255,.32,z*.045,.018,.022,.018);ball(s,o,.15,.33,z*.09,.05,.05,.03)}
   const k=group(g,.37,.12,0),a=cy(k,o,.025,.025,.14,.05,0,0);a.rotation.z=PI/2;TH.crank=group(k,.12,0,0);cy(TH.crank,o,.025,.025,.14,0,.06,0);ball(TH.crank,c('#e0444a',{soft:.6}),0,.15,0,.05)}
+ // 벗어둔 넥타이: 헐겁게 풀린 목 고리, 매듭, 넓은 자락과 좁은 자락이 이불 곡면을 따라 늘어진다
+ {const g=mk('tie',quilt),A=mat('#34477a',{soft:.5,two:1}),A2=mat('#2a3a66',{soft:.5,two:1}),L=mat('#f3d9a0',{id:NL,soft:.6,two:1}),
+   qp=quilt.children[0].geometry.attributes.position,qy=(x,z)=>{const u=clamp((x+.64)/2.92)*43.99,s=clamp((z/2.448*.89+1)/2)*83.99,i=u|0,j=s|0,f=u-i,h=s-j,Y=(a,b)=>qp.getY(a*85+b);return mix(mix(Y(i,j),Y(i,j+1),h),mix(Y(i+1,j),Y(i+1,j+1),h),f)},
+   // 바닥에 그린 길 P 를 따라 폭 w(s) 의 띠를 이불 위에 얹는다. sk 는 줄무늬 기울기
+   band=(m,P,w,s0,s1,up,sk=0,closed=false)=>{const cv=new T.CatmullRomCurve3(P.map(([x,z])=>V(x,0,z)),closed),N=40,M_=6,Q=[],I=[];
+    for(let i=0;i<=N;i++)for(let j=0;j<=M_;j++){const v=j/M_*2-1,k=clamp(mix(s0,s1,i/N)+sk*v),p=cv.getPoint(k),t_=cv.getTangent(k),x=p.x-t_.z*v*w(k),z=p.z+t_.x*v*w(k);Q.push(x,qy(x,z)+up+.025*(1-v*v),z);if(i<N&&j<M_){const a=i*(M_+1)+j,b=a+M_+1;I.push(a,a+1,b,b,a+1,b+1)}}
+    const G=new T.BufferGeometry();G.setAttribute('position',new T.Float32BufferAttribute(Q,3));G.setIndex(I);G.computeVertexNormals();return add(g,G,m)};
+  const K=[.64,1.52],loop=[K,[.56,1.32],[.7,1.16],[1.0,1.18],[1.08,1.38],[.88,1.54]],thin=[K,[.8,1.68],[.84,1.84],[1.0,1.96]],wide=[K,[.5,1.64],[.36,1.76],[.3,1.92],[.4,2.12],[.52,2.36]];
+  band(A2,loop,()=>.05,0,1,.035,0,true);
+  const wt=k=>k>.9?.075*(1-k)/.1:.045+.03*k,ww=k=>k>.8?.17*(1-k)/.2:.065+.105*(k/.8)**.8;
+  band(A2,thin,wt,0,1,.035);band(A,wide,ww,0,1,.05);
+  for(const k of[.16,.31,.46,.61,.76])band(L,wide,k=>ww(k)*.98,k,k+.055,.058,.05);for(const k of[.45,.7])band(L,thin,k=>wt(k)*.98,k,k+.06,.043,.04);
+  const b=ball(g,A,K[0],qy(...K)+.07,K[1],.12,.075,.1);b.rotation.y=-1.9}
  TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k))}
 
 /* ── 방 소품 연출 ── */

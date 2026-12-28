@@ -395,7 +395,7 @@ p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front]);for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face};
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}
 let t=0;

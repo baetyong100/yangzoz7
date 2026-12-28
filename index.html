@@ -360,6 +360,15 @@ const eyes=[-1,1].map(s=>{const g=on(s*.385-.025,-.505,.095),o=group(g);
 const mouth=on(-.045,-.645,.01), mO=ball(mouth,mat('#a5353f',{id:NL}),0,0,0,.05,.05,.02), mL=add(mouth,new T.TorusGeometry(.062,.024,10,32,PI),line0,0,.02,.01);mL.rotation.z=PI;
 // 머리카락
 const cap=group(head);{const h=add(cap,new T.SphereGeometry(1,48,28,0,PI*2,0,PI*.56),M.hairC,0,.02,-.04,R*1.09,R*1.06,R*1.08);h.rotation.x=-.85}
+// 잔머리: 머리 둘레를 따라 흐르다 끝이 들리는 가닥. th 도에서 시작해 dt 만큼 돌며 h 만큼 뜬다 (up: 모자에 가려지는 위쪽)
+const fly={up:group(head),side:group(head)};{const u=V(.83,0,.555),v=V(0,1,.08);
+ const st=(g,th,dt,h,w=.085,q0=.735)=>{const P=[];for(let i=0;i<=5;i++){const k=i/5,a=(th+dt*k)*PI/180,q=q0+(h+.09)*k**1.5;P.push([u.x*cos(a)*q+v.x*sin(a)*q,.02+v.y*sin(a)*q,-.04+u.z*cos(a)*q+v.z*sin(a)*q])}
+  add(fly[g],lock(P,x=>w*Math.pow(1-x,.75)+.006,20,10),M.hairC)};
+ st('up',84,30,.13);st('up',100,-26,.1,.07);
+ // 두 갈래로 삐친 자리 (사용자가 그려 준 위치)
+ const sp=(g,w,...P)=>add(fly[g],lock(P,x=>w*Math.pow(1-x,.7)+.008,16,10),M.hairC);
+ if(key=='a'){sp('up',0.08,[0.532,0.298,0.041],[0.703,0.394,0.058],[0.919,0.523,0.081]);sp('up',0.06,[0.686,0.282,0.094],[0.719,0.443,0.117],[0.63,0.629,0.14]);sp('up',0.07,[0.806,0.054,0.015],[0.959,0.139,0.03],[1.105,0.202,0.042]);sp('up',0.055,[0.822,0.117,0.066],[0.949,0.123,0.07],[1.069,0.069,0.066]);sp('side',0.08,[-0.627,0.074,0.385],[-0.794,0.031,0.374],[-0.955,-0.055,0.359]);sp('side',0.06,[-0.737,-0.096,0.359],[-0.824,-0.129,0.352],[-0.934,-0.178,0.342]);}
+ else{sp('up',0.08,[0.61,0.175,0.049],[0.761,0.239,0.067],[0.955,0.309,0.088]);sp('up',0.06,[0.742,0.131,0.105],[0.772,0.278,0.125],[0.69,0.428,0.138]);}}
 // 앞머리: 끝선(정면에서 본 x, y)을 따라 머리 껍질을 오려낸다. 가닥이 겹치는 모양도 된다
 const bangs={};
 const fringe=XY=>{const G=group(head),A=XY[0],Z=XY[XY.length-1],poly=[[-1.4,A[1]-.12],...XY,[1.4,Z[1]-.1],[1.4,2],[-1.4,2]];
@@ -428,13 +437,13 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
    add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
-p.specs=()=>{if(GL.square.visible)GL.square.face()};
+p.specs=()=>{fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
 p.X=moreWear(p,head,neck,-dir,z0,M.hairC);moreEars(p,head);
 p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.wingC);M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover');
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover');fly.up.visible=P.acc!='cap'&&P.acc!='box';fly.side.visible=P.acc!='box';
   if(P.acc=='box'){for(const k in GL)GL[k].visible=false;for(const k in HS)HS[k].visible=false;for(const k of['lace','horn','bun'])p.X[k].visible=false;p.noEars()}};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}

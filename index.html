@@ -164,7 +164,7 @@ let nextId=1;
 function mat(color,o={}){
   return new T.ShaderMaterial({side:o.two?T.DoubleSide:T.FrontSide,blending:T.NoBlending,
    uniforms:{c:{value:new T.Color(color)},id:{value:(o.id??nextId++)/255},pat:{value:o.pat||0},c2:{value:new T.Color(o.c2||color)},glow:{value:o.glow||0},soft:{value:o.soft||0},day:{value:o.day?1:0},...LIT},
-   vertexShader:`varying vec3 n,w,o;void main(){o=position;n=normalize(mat3(modelMatrix)*(normal/vec3(dot(modelMatrix[0].xyz,modelMatrix[0].xyz),dot(modelMatrix[1].xyz,modelMatrix[1].xyz),dot(modelMatrix[2].xyz,modelMatrix[2].xyz))));vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}`,
+   vertexShader:`varying vec3 n,w,o;void main(){o=position;n=normalize(mat3(modelMatrix)*(normal/vec3(dot(modelMatrix[0].xyz,modelMatrix[0].xyz),dot(modelMatrix[1].xyz,modelMatrix[1].xyz),dot(modelMatrix[2].xyz,modelMatrix[2].xyz))));vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;${o.fr?`gl_Position.z+=projectionMatrix[2][2]*${o.fr.toFixed(2)};`:''}}`,
    fragmentShader:`varying vec3 n,w,o;uniform vec3 c,c2,lamp,phoneP;uniform float id,pat,glow,soft,day,flash,phone,lampOn;
    float bayer(vec2 p){p=mod(floor(p),4.);float a=mod(p.x,2.),b=mod(p.y,2.),e=floor(p.x/2.),f=floor(p.y/2.);
      float m=mod(a+b,2.)*2.+b,q=mod(e+f,2.)*2.+f;return (m*4.+q+.5)/16.;}
@@ -261,7 +261,7 @@ const quilt=group(bed,0,.9,0);
 function lock(pts,rad,n=22,k=10){const cv=new T.CatmullRomCurve3(pts.map(p=>V(...p))),g=new T.TubeGeometry(cv,n,1,k),p=g.attributes.position,m=g.attributes.normal;
  for(let i=0;i<=n;i++){const r=rad(i/n),c=cv.getPointAt(i/n);for(let j=0;j<=k;j++){const q=i*(k+1)+j;p.setXYZ(q,c.x+m.getX(q)*r,c.y+m.getY(q)*r,c.z+m.getZ(q)*r)}}g.curve=cv;return g}
 const swell=(a,b,end=.02)=>u=>mix(a,b,sin(min(1,u*1.6)*PI/2))*(u<.62?1:mix(end/b,1,Math.sqrt(max(0,1-((u-.62)/.38)**2))));
-const X_={rib:{ribW:mat('#fffaf2',{soft:.5}),ribK:mat('#37313d',{soft:.4}),ribB:mat('#5b9fd8',{soft:.5}),ribY:mat('#ffd04a',{soft:.6})},lace:mat('#fffaf4',{soft:.6}),volt:mat('#2f8cff',{id:NL,glow:1,two:1}),volt2:mat('#e6fbff',{id:NL,glow:1,two:1}),lace2:mat('#e9d6d8',{soft:.4}),horn:mat('#fffaf0',{soft:.6}),
+const X_={rib:{ribW:mat('#fffaf2',{soft:.5,fr:.6}),ribK:mat('#37313d',{soft:.4,fr:.6}),ribB:mat('#5b9fd8',{soft:.5,fr:.6}),ribY:mat('#ffd04a',{soft:.6,fr:.6})},lace:mat('#fffaf4',{soft:.6}),volt:mat('#2f8cff',{id:NL,glow:1,two:1}),volt2:mat('#e6fbff',{id:NL,glow:1,two:1}),lace2:mat('#e9d6d8',{soft:.4}),horn:mat('#fffaf0',{soft:.6}),
  fe:mat('#fffefa',{soft:.7,glow:.4}),fe2:mat('#fffefa',{soft:.7,glow:.4}),scale:mat('#201d26',{soft:.6}),scale2:mat('#201d26',{soft:.6}),};
 // 뒷머리 다섯 가지. o 는 상대 반대쪽
 function moreHair(hs,hair,o,hair2){const tie=mat('#e0444a',{soft:.4});
@@ -300,8 +300,8 @@ function moreWear(p,head,neck,o,z0,hair){const X={},P=S[p.key];
  // 만두 머리: 어떤 뒷머리에도 얹을 수 있다. 수면 모자를 쓰면 귀 옆으로 내려온다
  {const g=X.bun=group(head),tie=mat('#e0444a',{soft:.4});g.B=[-1,1].map(s=>{const b=group(g);ball(b,hair,0,0,0,.31);ball(b,tie,-s*.1,-.15,.01,.2,.17,.2);return b})}
  // 리본은 머리 모양에 맞춰 묶는 자리가 달라진다
- const SPOT={box:[[.6,.74,.95,-.3,1.2]],hat:[[.2,.66,.84,-.12,1.08]],twin:[[-.8,.4,.16,.25,.85,.34],[.8,.42,.16,-.25,.85,.56]],braid:[[.72,-1.36,.72,0,.85,.24]]},bow=(g,m,x,y,z,r,k,o=0)=>{const b=group(g,x-.555*o,y-.087*o,z+.827*o);b.rotation.z=r;if(o)b.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(V(0,0,1),V(-.38,.1,.92).normalize()));b.scale.setScalar(k);for(const s of[-1,1]){const w=add(b,rbox(.36,.3,.13,.06),m,s*.23,.02,0),a=w.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=clamp(a.getX(i)*s/.36+.5);a.setY(i,a.getY(i)*(.45+q*.85))}w.geometry.computeVertexNormals();w.rotation.z=s*.12;const t=add(b,lock([[0,0,0],[s*.12,-.18,.09],[s*.24,-.4,.13]],u=>.05+.05*u),m);t.scale.z=.7}ball(b,m,0,0,.05,.095,.105,.09)};
- const ribs={};for(const k in X_.rib){const g=X[k]=group(head),R={};for(const h of['def','twin','braid','hat','box']){const q=R[h]=group(g);for(const a of SPOT[h]||[[.52,.54,.52,-.42,1.02,.32]])bow(q,X_.rib[k],...a)}ribs[k]=R}
+ const SPOT={box:[[.6,.74,.95,-.3,1.2]],hat:[[.2,.66,.84,-.12,1.08]],twin:[[-.77,.36,.06,.3,.9,.12],[.77,.38,.06,-.35,.9,.12]],braid:[[.72,-1.38,.56,.15,.9,.12]]},bow=(g,m,x,y,z,r,k,o=0)=>{const b=group(g,x-.555*o,y-.087*o,z+.827*o);b.rotation.z=r;if(o)b.quaternion.premultiply(new T.Quaternion().setFromUnitVectors(V(0,0,1),V(-.5,0,.86).normalize()));b.scale.setScalar(k);for(const s of[-1,1]){const w=add(b,rbox(.36,.3,.13,.06),m,s*.23,.02,0),a=w.geometry.attributes.position;for(let i=0;i<a.count;i++){const q=clamp(a.getX(i)*s/.36+.5);a.setY(i,a.getY(i)*(.45+q*.85))}w.geometry.computeVertexNormals();w.rotation.z=s*.12;const t=add(b,lock([[0,0,0],[s*.12,-.18,.09],[s*.24,-.4,.13]],u=>.05+.05*u),m);t.scale.z=.7}ball(b,m,0,0,.05,.095,.105,.09)};
+ const ribs={};for(const k in X_.rib){const g=X[k]=group(head),R={};for(const h of['def','twin','braid','hat','box']){const q=R[h]=group(g);for(const a of SPOT[h]||[[.52,.54,.52,-.42,1.02,.14]])bow(q,X_.rib[k],...a)}ribs[k]=R}
  {const g=X.lace=group(head),n=17;for(let i=0;i<n;i++){const a=mix(.04,.96,i/(n-1))*PI,x=cos(a),y=sin(a);const q=ball(g,X_.lace,x*.86,.1+y*.84,.2,.115,.115,.1);if(i%2==0)ball(g,X_.lace2,x*.87,.1+y*.86,.3,.035,.035,.03)}add(g,lock(Array.from({length:11},(_,i)=>{const a=i/10*PI;return[cos(a)*.79,.08+sin(a)*.78,.25]}),()=>.055,40),X_.lace2)}
  {const g=X.horn=group(head);for(const s of[-1,1])add(g,lock([[s*.34,.56,.24],[s*.4,.8,.28],[s*.47,.95,.27]],u=>.135*Math.sqrt(1.03-u)*(1-.25*u),16,12),X_.horn)}
  // 날개는 어깨에서 나온다. 화면을 보는 납작한 판이라 그린 모양 그대로 보인다

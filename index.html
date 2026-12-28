@@ -135,7 +135,7 @@ const OPT={
  acc:['머리 장식',{towel:'양머리 수건',cap:'수면 모자',box:'박스',none:'없음'}],
  ear:['동물귀 (머리색을 따라가요)',{none:'없음',dog:'강아지',cat:'고양이',rabbit:'토끼',sheep:'양',wolf:'늑대',bear:'곰'}],
  wingC:['천사 날개 색',['#fffefa','#ffd6e0','#ffe9a3','#cfe6ff','#d9ccf5','#c9efd8','#3a3540']],
- face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대'}],
+ face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대',cover:'눈 가린 안대'}],
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',up:'올림머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
@@ -394,17 +394,30 @@ AC.none=group(head);
 // 안경과 안대
 const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441',{id:NL}),lens=mat('#2b2733',{id:NL,glow:.5}),sleep=mat('#5b6fa8',{soft:.7}),ly=-.47;
  const pair=(k,f)=>{const g=GL[k]=group(head);for(const s of[-1,1]){const q=on(s*.385-.025,ly,.16);g.add(q);f(q,s)}return g};
- const bar=(g,m)=>{const b=add(g,new T.CapsuleGeometry(.02,.2,4,6),m,-.025,ly+.05,.77);b.rotation.z=PI/2};
- bar(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,10,32),gold_)),gold_);
- bar(pair('square',q=>{for(const y of[-.17,.17])add(q,rbox(.46,.045,.04,.015),rim,0,y,0);for(const x of[-.21,.21])add(q,rbox(.045,.36,.04,.015),rim,x,0,0)}),rim);
+ const link=(g,mt,x,y,up,w,out=.17,z=.03)=>{const P2=(i,x)=>{const q=g.children[i];q.updateMatrix();return V(x,y,z).applyMatrix4(q.matrix)},a=P2(0,x),b=P2(1,-x),c=a.clone().add(b),m=c.clone().multiplyScalar(.5);m.y+=up;m.z+=out;m.x-=.02;
+  add(g,new T.TubeGeometry(new T.QuadraticBezierCurve3(a,m.multiplyScalar(2).sub(c.multiplyScalar(.5)),b),16,w,8),mt)};
+ link(pair('round',q=>add(q,new T.TorusGeometry(.225,.024,10,32),gold_)),gold_,.215,.05,.05,.026,.15,0);
+ link(pair('square',q=>{for(const y of[-.17,.17])add(q,rbox(.46,.045,.04,.015),rim,0,y,0);for(const x of[-.21,.21])add(q,rbox(.045,.36,.04,.015),rim,x,0,0)}),rim,.2,.06,.035,.027,.15,0);
  // 선글라스: 금테, 아래로 밝아지는 렌즈, 비스듬한 반짝임, 두 줄 다리
  {const L=(k,s)=>{const h=new T.Shape(),q=(x,y)=>[x*s*k,y*k];h.moveTo(...q(-.2,.13));h.bezierCurveTo(...q(-.1,.19),...q(.14,.19),...q(.235,.12));h.bezierCurveTo(...q(.275,-.02),...q(.2,-.2),...q(.05,-.215));h.bezierCurveTo(...q(-.1,-.215),...q(-.2,-.08),...q(-.2,.13));return h},ex=(h,d)=>new T.ExtrudeGeometry(h,{depth:d,bevelEnabled:false,curveSegments:16}),au=mat('#e3b34e',{soft:.7}),d1=mat('#2b2530',{id:NL,soft:.7}),d2=mat('#6d4a55',{id:NL,soft:.8}),d3=mat('#a8737a',{id:NL,soft:.8}),sh=mat('#fff6ee',{id:NL,glow:.8});
   const g=pair('shades',(q,s)=>{add(q,ex(L(1.16,s),.03),au);add(q,ex(L(1,s),.012),d1,0,0,.032);const lo=(k,y,m,z)=>{const c=add(q,ex(L(k,s),.006),m,s*.012,y,z);c.scale.y=.52;return c};lo(.86,-.085,d2,.046);lo(.62,-.13,d3,.054);
    for(const [x,w,l] of[[-.07,.035,.17],[-.015,.016,.13]]){const m=add(q,rbox(w,l,.008,.004),sh,x,.045,.064);m.rotation.z=-.5}ball(q,au,s*.25,.12,.02,.035,.035,.035);
    const a=add(q,new T.CapsuleGeometry(.022,.34,4,8),au,s*.31,.12,-.15);a.rotation.set(PI/2,0,s*.38)});
-  const P2=(i,x,y)=>{const q=g.children[i];q.updateMatrix();return V(x,y,.03).applyMatrix4(q.matrix)};
-  for(const [x,y,up,w] of[[.19,.045,.05,.05]]){const a=P2(0,x,y),b=P2(1,-x,y),m=a.clone().add(b).multiplyScalar(.5);m.y+=up;m.z+=.17;m.x-=.02;add(g,new T.TubeGeometry(new T.QuadraticBezierCurve3(a,m.clone().multiplyScalar(2).sub(a.clone().add(b).multiplyScalar(.5)),b),16,w,8),au)}}
- const g=GL.mask=group(head);for(const s of[-1,1]){const q=on(s*.27-.02,.12,.12);g.add(q);ball(q,sleep,0,0,0,.31,.19,.07);const e=add(q,new T.TorusGeometry(.1,.024,10,32,PI*.8),white,0,.03,.07);e.rotation.z=PI*1.1}}
+  link(g,au,.19,.045,.05,.05)}
+ // 수면안대: 머리 곡면을 따라 감기는 한 장짜리. 레이스 테두리, 속눈썹 자수, 볼터치, 머리 뒤로 두르는 끈
+ {const o_={fr:.14},A=mat('#a3bbff',{soft:.7,glow:.22,two:1,...o_}),W=mat('#fffaf2',{soft:.7,...o_}),K=mat('#4a4f86',{id:NL,glow:.5,...o_}),B=mat('#ffb0bd',{id:NL,soft:1,...o_}),S_=mat('#8ea4e2',{soft:.6,two:1}),
+   at=(a,e,q)=>V(sin(a)*cos(e)*q*1.04,sin(e)*q,cos(a)*cos(e)*q),bell=(u,w)=>Math.exp(-((u/w)**2)),
+   end=u=>Math.pow(max(0,1-Math.pow(abs(u),3.2)),.5),top=u=>.27*end(u)*(1-.14*bell(u,.2)),bot=u=>-.27*end(u)*(1-.52*bell(u,.2)),HW=.98;
+  const grid=(nx,ny,f)=>{const P=[],I=[];for(let i=0;i<=nx;i++)for(let j=0;j<=ny;j++){const q=f(i/nx,j/ny);P.push(q.x,q.y,q.z);if(i<nx&&j<ny){const a=i*(ny+1)+j,b=a+ny+1;I.push(a,b,a+1,b,b+1,a+1)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();return g};
+  for(const [k,tilt] of[['mask',-.3],['cover',.5]]){const g=GL[k]=group(head);g.rotation.x=tilt;
+   add(g,grid(60,16,(i,j)=>{const u=-cos(i*PI),v=j*2-1;return at(u*HW,mix(bot(u),top(u),j),.875+.06*(1-v**4)*end(u))}),A);
+   const n=46,E=[];for(let i=0;i<400;i++){const a=i/400*PI*2,u=cos(a);E.push(at(u*HW,sin(a)>0?top(u):bot(u),.9))}
+   const cv=new T.CatmullRomCurve3(E,true);for(let i=0;i<n;i++){const p=cv.getPointAt(i/n);ball(g,W,p.x,p.y,p.z,.05)}
+   for(const s of[-1,1]){const c=s*.47,ln=(P,w)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(P.map(([a,e])=>at(c+a,e,.95))),14,w,6),K);
+    ln([[-.17,.05],[-.1,-.025],[0,-.055],[.1,-.025],[.17,.05]],.022);
+    for(const [a,e,b,f] of[[-.12,-.02,-.17,-.09],[0,-.055,0,-.135],[.12,-.02,.17,-.09]])ln([[a,e],[(a+b)/2,(e+f)/2],[b,f]],.018);
+    const q=at(c+s*.24,-.07,.925),m=ball(g,B,q.x,q.y,q.z,.065,.04,.03);m.rotation.y=c+s*.24}
+   add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
 p.X=moreWear(p,head,neck,-dir,z0,M.hairC);moreEars(p,head);
@@ -412,8 +425,8 @@ p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;
-  if(P.acc=='box'){for(const k in HS)HS[k].visible=false;for(const k of['lace','horn','bun'])p.X[k].visible=false;p.noEars()}};
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover');
+  if(P.acc=='box'){for(const k in GL)GL[k].visible=false;for(const k in HS)HS[k].visible=false;for(const k of['lace','horn','bun'])p.X[k].visible=false;p.noEars()}};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}
 let t=0;

@@ -146,7 +146,7 @@ const OPT={
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스',kukri:'쿠크리',rifle:'총',sniper:'저격총'};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스',kukri:'쿠크리',rifle:'총',sniper:'저격총',game:'게임기'};
 const PER=['acc','ear','ribC','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고'};
 const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
@@ -542,6 +542,16 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
    rod(g,dk,.034,.94,1.92,-.01);rod(g,st,.052,1.9,2.06,-.01);for(const y of[1.94,2.0])ex(g,hi,[[-.045,y],[.025,y],[.025,y+.02],[-.045,y+.02]],.11);
    rod(g,dk,.042,.6,1.0,-.15);rod(g,dk,.045,.98,1.1,-.15,0,.068);rod(g,dk,.062,.52,.61,-.15,0,.045);cy(g,ln,.05,.05,.012,-.15,1.105,0);for(const y of[.68,.9])ex(g,st,[[-.12,y],[-.05,y],[-.05,y+.045],[-.12,y+.045]],.05);
    for(const z of[-.03,.045])rod(g,st,.02,1.0,1.42,.075,z);const b=rod(g,st,.018,0,.12,.02,.09);b.position.y=.6;b.rotation.x=PI/2;ball(g,dk,.02,.6,.16,.035)}}
+ // 이불 위에 놓인 휴대용 게임기: 화면 속 양이 울타리를 뛰어넘는다
+ {const a=mk('game',quilt,.7,.95,-.92),bd=c('#8fd3c4',{soft:.7}),bz=c('#33303c',{soft:.6}),cr=c('#fff6e2',{id:NL,soft:.8}),co=c('#f0707a',{id:NL,soft:.7}),ye=c('#ffd160',{id:NL,soft:.7}),sk=c('#a8dcf4',{id:NL,glow:1}),gr=c('#7fc873',{id:NL,glow:1}),wh=c('#ffffff',{id:NL,glow:1}),fc=c('#5a3a44',{id:NL,glow:1}),fn=c('#c9743c',{id:NL,glow:1}),dk=c('#4f8d82',{id:NL});
+  a.rotation.y=.82;const g=group(a);g.rotation.set(-.92,0,.1);g.scale.setScalar(1.12);
+  const pl=(m,w,h,q,d,z,x=0,y=0)=>{const p=new T.Shape(),X=w/2,Y=h/2;p.moveTo(X,Y-q);p.absarc(X-q,Y-q,q,0,PI/2);p.absarc(-X+q,Y-q,q,PI/2,PI);p.absarc(-X+q,-Y+q,q,PI,PI*1.5);p.absarc(X-q,-Y+q,q,PI*1.5,PI*2);return add(g,new T.ExtrudeGeometry(p,{depth:d,bevelEnabled:false,curveSegments:10}),m,x,y,z)};
+  pl(bd,.86,.44,.15,.09,0);pl(bz,.44,.35,.035,.012,.09);pl(sk,.38,.28,.008,.006,.103);pl(gr,.38,.09,.005,.006,.108,0,-.095);
+  pl(cr,.13,.042,.01,.014,.09,-.32,.05);pl(cr,.042,.13,.01,.014,.09,-.32,.05);
+  for(const [m,x,y] of[[co,.355,.075],[ye,.29,.02]]){const b=cy(g,m,.034,.034,.03,x,y,.1);b.rotation.x=PI/2}
+  for(const x of[-.35,-.29])pl(dk,.035,.014,.006,.01,.09,x,-.11);for(let i=0;i<3;i++)pl(dk,.012,.05,.005,.01,.09,.29+i*.028,-.1);
+  const sh=TH.gs=group(g,-.05,-.035,.118);for(const [x,y,q] of[[-.035,0,.04],[.02,.008,.044],[-.005,.024,.036]])ball(sh,wh,x,y,0,q,q,.006);ball(sh,fc,.062,.012,.004,.024,.024,.006);for(const x of[-.03,.022])add(sh,rbox(.013,.034,.006,.002),fc,x,-.048,.002);
+  const f=TH.gf=group(g,.1,-.06,.117);for(const x of[-.022,.022])add(f,rbox(.012,.085,.005,.002),fn,x,0,0);for(const y of[-.012,.02])add(f,rbox(.07,.012,.005,.002),fn,0,y,.001)}
  TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k),TH.desk())}
 
 /* ── 방 소품 연출 ── */
@@ -856,7 +866,7 @@ function step(dt){t+=dt;if(cues.length&&cues[0].at<=t)fire(cues.shift());
   {const c=since('dog'),D=14;dog.visible=c<D;if(dog.visible){const a=clamp(c/.8),z=clamp((c-D+.8)/.8),k=1-ease(a)+ease(z),two=dog.w=c<.1?+(since('cat')<14):mix(dog.w??0,+(since('cat')<14),.07),hop=c>1&&c<2.6?abs(sin((c-1)*5.9))*.12:0;
    dog.rotation.y=.8;dog.position.set(mix(1.35,1.0,two)+k*.6,mix(1.36,1.68,two)+sin(two*PI)*.25+br*.02+sin(a*PI)*.8+sin(z*PI)*.7-k*1.5+hop,mix(.3,-1.05,two)+k*3.4);dog.scale.set(1.25,1.25*(1+sin(t*3)*.02-(a>=1&&c<1?.14:0)),1.25);
    dog.t.rotation.z=sin(t*13)*.55;dog.h.rotation.z=ease(clamp((c-3.4)/.5))*(sin(t*.9)>0?.2:-.16);dog.h.rotation.x=sin(t*3)*.03;dog.e.forEach((e,i)=>e.rotation.z=(i?1:-1)*(hop*2.4+sin(t*3)*.04));dog.m.scale.y=.055+sin(t*9)*.012;const bl=t%3.7<.13?.15:1;dog.o.forEach(e=>e.scale.y=.046*bl)}}
-  TH.dog.rotation.z=sin(t*1.1)*.035;TH.spin.rotation.y=t*.9;TH.crank.rotation.x=t*1.8;
+  if(TH.game.visible){const u=((t*.45)%1+1)%1,x=.148-.296*u,d=(x+.05)/.1;TH.gf.position.x=x;TH.gs.position.y=-.035+max(0,1-d*d)*.085;TH.gs.rotation.z=abs(d)<1?-d*.25:0}TH.dog.rotation.z=sin(t*1.1)*.035;TH.spin.rotation.y=t*.9;TH.crank.rotation.x=t*1.8;
   const c=since('cat'),D1=14;cat.visible=c<D1;if(cat.visible){const a=clamp(c/.8),z=clamp((c-D1+.8)/.8),k=1-ease(a)+ease(z);cat.rotation.y=-.75;cat.position.set(1.3+k*.4,1.2+br*.02+sin(a*PI)*.8+sin(z*PI)*.7-k*1.4,.3+k*3.4);cat.t.rotation.y=sin(t*2)*.3;cat.scale.set(1.3,1.3*(1+sin(t*2.4)*.03-(a>=1&&c<1?.15:0)),1.3)}
   if(shown<total){shown=min(total,shown+dt*17);type();doneAt=t}}
 

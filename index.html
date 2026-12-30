@@ -146,9 +146,9 @@ const OPT={
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스',kukri:'쿠크리',rifle:'총',sniper:'저격총',game:'게임기'};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스',kukri:'쿠크리',rifle:'총',sniper:'저격총',game:'게임기',bat:'야구배트'};
 const PER=['acc','ear','ribC','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
-const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고'};
+const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고',moon:'이마 달 문양',gum:'파란 풍선껌'};
 const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
  b:{name:'두리',acc:'towel',ear:'none',face:'none',front:'chop',hair:'short',brow:'sad',eye:'round',hairC:'#20242e',eyeC:'#2f7f8c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
  quiltP:'1',items:['plant','bulbs','teddy'],quilt:'#d8383f',wool:'#e0444a',px:1};
@@ -456,8 +456,16 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
    add(g,grid(60,2,(i,j)=>at(mix(HP-.1,PI*2-HP+.1,i),(j-.5)*.13,.885-.055*clamp(1-abs(abs(i-.5)-.42)/.12))),sp)}}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
-p.specs=()=>{fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
+p.specs=()=>{const bx=P.acc=='box'||P.face=='plague',G=p.X.gum;G.visible=P.wear.includes('gum')&&!bx;if(G.visible)p.gum();p.X.moon.visible=P.wear.includes('moon')&&!bx&&P.face!='mask';p.X.moon.Q.forEach((q,i)=>q.visible=i==({flat:2,spike:2,side:1}[P.front]||0));fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
 p.X=moreWear(p,head,neck,-dir,z0,M.hairC);moreEars(p,head);
+// 이마의 까만 초승달 문양
+{const g=p.X.moon=group(head),h=new T.Shape(),R=.095,D=PI/180,m=mat('#17131c',{id:NL,two:1,fr:.14});h.absarc(0,0,R,55*D,305*D,false);h.absarc(.45*R,0,.828*R,-81.4*D,81.4*D,true);
+ g.Q=[-.28,-.41,-.475].map((y,i)=>{const q=on(i?-.02:-.03,y,.035);q.scale.setScalar(i?.9:1);head.remove(q);g.add(q);add(q,new T.ShapeGeometry(h,20),m).rotation.z=-.35;return q})}
+// 풍선껌: 입에서 부풀다가 톡 터지고 다시 분다
+{const g=p.X.gum=group(head),q=on(-.045,-.655,.1),f={fr:.3},A=mat('#6fbdf5',{soft:.6,glow:.12,...f}),W=mat('#ffffff',{id:NL,glow:1,...f}),L=mat('#a9dcff',{id:NL,glow:.4,...f});head.remove(q);g.add(q);
+ const b=group(q);ball(b,A,0,0,.21,.23,.22,.22);const a=ball(b,W,-.115,.1,.375,.04,.05,.02);a.rotation.z=-.6;ball(b,W,-.05,.14,.38,.018,.018,.01);
+ const d=[...Array(7)].map((_,i)=>ball(q,i%2?A:L,0,0,.2,.03,.03,.03));
+ p.gum=()=>{const u=(((t+p.ph*1.7)/5.4)%1+1)%1,k=u<.76?.32+.83*ease(u/.76):0,w=u<.76?1+.035*sin(t*5)*k:1;b.visible=u<.76||u>.84;const z=u>.84?.32*ease((u-.84)/.16):k*w;b.scale.set(z,z*(2-w),z);const e=(u-.76)/.06;d.forEach((m,i)=>{m.visible=e>=0&&e<1;const v=i/7*PI*2+.3,l=.2+.16*e;m.position.set(cos(v)*l,sin(v)*l,.22);m.scale.setScalar(.034*(1-e*.6))})}}
 p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'rb':'rb2'].uniforms.c.value.set(P.ribC);X_[p.key=='a'?'fe':'fe2'].uniforms.c.value.set(P.wingC);M.hair2.uniforms.c.value.set(P.hairC).multiplyScalar(.86);for(const k of['hairC','eyeC','skin'])M[k].uniforms.c.value.set(P[k]);M.eyeN.uniforms.c.value.set(P.eyeC);
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
@@ -520,7 +528,7 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   pair_('gShades',au,.14,.265,.035,.115,(e,s)=>{plate(e,d1,drop_(.53,s),0);rimOf(e,au,drop_(.53,s),.015);const l=plate(e,d2,drop_(.42,s),.008);l.position.y=-.035;l.scale.y=.5;shine(e,-.03,.03)})}
  // 켠 개수에 맞춰 앞자리부터 놓는다. 세로 화면에서는 협탁이 화면 밖이라 안경을 켰을 때만 침대 옆을 따라 앞으로 당긴다
  TH.desk=()=>{const on=['gRound','gSquare','gShades'].filter(k=>S.items.includes(k)),P=on.length==1?[[.27,.27]]:[[-.17,.34],[.37,-.07],[.41,.41]];on.forEach((k,i)=>TH[k].position.set(P[i][0],.92,P[i][1]));
-  const d=on.length?clamp((camA.left+(on.length>1?.7:.48)+3.87)/.682,0,1.62):0;nt.position.x=-2.4+d;const v=d>1.5?.38:d?.2:0;TH.rifle.position.x=-.66+v;TH.kukri.position.x=-.3+v*.9;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
+  const d=on.length?clamp((camA.left+(on.length>1?.7:.48)+3.87)/.682,0,1.62):0;nt.position.x=-2.4+d;{const L=['bat','rifle','kukri'].filter(k=>S.items.includes(k)),X0={bat:-1.2,rifle:-.66,kukri:-.3},v=d>1.5?-.28:-.44;for(const k of L)TH[k].position.x=d>.9?v+L.indexOf(k)*.36:X0[k]}TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
  // 침대에 기대 세운 것들: 옆모습을 xy 평면에 그려 두께를 주고, y 가 위쪽
  {const st=c('#4d5360',{soft:.6}),dk=c('#343844',{soft:.6}),wd=c('#9a5b32',{soft:.6}),wd2=c('#7a4426',{soft:.6}),ol=c('#6f7f52',{soft:.6}),ol2=c('#59683f',{soft:.6}),sv=c('#d3dbe2',{soft:.75,glow:.12}),sv2=c('#a3aebb',{id:NL,soft:.75}),br=c('#e0b04e',{soft:.7}),ln=c('#8fd6e8',{id:NL,glow:.6}),hi=c('#8d95a3',{id:NL,soft:.7}),
    lean=(k,x,z,yaw,back,side,sc)=>{const a=mk(k,room,x,.02,z);a.rotation.y=yaw;a.scale.setScalar(sc);const q=group(a);q.rotation.set(-back,0,side);return q},
@@ -531,6 +539,10 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
    ex(g,sv2,[[.0,.12],[.035,.3,-.02,.52],[.012,.54],[.07,.32,.03,.1]],.052);
    ex(g,wd2,[[-.055,.65],[.06,.65],[.045,.78,.075,.93],[-.06,.95],[-.035,.8,-.055,.65]],.085);ex(g,br,[[-.065,.61],[.07,.61],[.07,.655],[-.065,.655]],.095);ex(g,br,[[-.075,.925],[.09,.905],[.085,.965],[-.07,.985]],.1);
    for(const y of[.75,.83])ex(g,br,[[-.02,y],[.02,y],[.02,y+.022],[-.02,y+.022]],.095)}
+  // 야구배트: 굵은 쪽이 바닥
+  {const g=lean('bat',-1.2,2.84,.5,.21,.06,1.08),wb=c('#efc684',{soft:.65}),tp=c('#3d4f86',{soft:.6}),lb=c('#c9443f',{id:NL,soft:.6});
+   const lt=(m,P)=>add(g,new T.LatheGeometry(P.map(([r_,y])=>new T.Vector2(r_,y)),28),m);
+   lt(wb,[[0,0],[.06,.004],[.092,.035],[.1,.1],[.1,.36],[.088,.54],[.062,.7],[.044,.84],[.038,.92]]);lt(lb,[[.1015,.37],[.0985,.41]]);lt(lb,[[.0965,.44],[.095,.455]]);lt(tp,[[.043,.88],[.041,1.2]]);lt(wb,[[.041,1.2],[.066,1.215],[.07,1.24],[.055,1.265],[0,1.272]])}
   // 총: 나무 개머리판과 총열 덮개, 휜 탄창
   {const g=lean('rifle',-.66,2.84,.5,.2,.07,1.08);ex(g,wd,[[-.07,0],[.13,.01],[.1,.2],[.055,.42],[-.055,.42],[-.055,.2]],.08);ex(g,dk,[[-.075,-.012],[.135,0],[.13,.035],[-.07,.025]],.088);
    ex(g,st,[[-.065,.4],[.065,.4],[.065,.8],[-.065,.8]],.09);ex(g,hi,[[-.03,.6],[.015,.6],[.015,.73],[-.03,.73]],.096);

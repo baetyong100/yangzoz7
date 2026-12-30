@@ -136,7 +136,7 @@ const OPT={
  ear:['동물귀 (머리색을 따라가요)',{none:'없음',dog:'강아지',cat:'고양이',rabbit:'토끼',sheep:'양',wolf:'늑대',bear:'곰'}],
  ribC:['리본 색',['#fffaf2','#37313d','#5b9fd8','#ffd04a','#ff9dbb','#e0444a','#b79be8','#7fcfae']],
  wingC:['천사 날개 색',['#fffefa','#ffd6e0','#ffe9a3','#cfe6ff','#d9ccf5','#c9efd8','#3a3540']],
- face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대',cover:'눈 가린 안대'}],
+ face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대',cover:'눈 가린 안대',plague:'역병의사 가면'}],
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',up:'올림머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
@@ -440,7 +440,20 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
     ln([[-.17,.05],[-.1,-.025],[0,-.055],[.1,-.025],[.17,.05]],.022);
     for(const [a,e,b,f] of[[-.12,-.02,-.17,-.09],[0,-.055,0,-.135],[.12,-.02,.17,-.09]])ln([[a,e],[(a+b)/2,(e+f)/2],[b,f]],.018);
     const q=at(c+s*.24,-.07,.925),m=ball(g,B,q.x,q.y,q.z,.065,.04,.03);m.rotation.y=c+s*.24}
-   add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}}}
+   add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}
+  // 역병의사 가면: 얼굴을 덮는 가죽판, 아래로 휜 긴 부리, 놋쇠 테 고글, 바느질 자국, 머리 뒤로 두르는 끈
+  {const g=GL.plague=group(head),f={fr:.3},lt=mat('#4a4350',{soft:.75,two:1,...f}),bk=mat('#544c5b',{soft:.75,...f}),br=mat('#e0a94a',{soft:.7,...f}),le=mat('#8fd6cf',{id:NL,soft:.4,glow:.45,...f}),ld=mat('#3f8f95',{id:NL,soft:.5,...f}),st=mat('#d9c7a6',{id:NL,soft:.7,glow:.2,...f}),wh=mat('#ffffff',{id:NL,glow:1,...f}),dk=mat('#231d28',{id:NL,...f}),sp=mat('#3a3440',{soft:.6,two:1});
+   g.rotation.x=.5;const HP=1.02,tp=u=>.36*Math.pow(max(0,1-abs(u)**3),.5),bt=u=>-.5*Math.pow(max(0,1-abs(u)**2.2),.6);
+   add(g,grid(60,16,(i,j)=>{const u=-cos(i*PI),v=j*2-1;return at(u*HP,mix(bt(u),tp(u),j),.885+.05*(1-v**4)*Math.pow(max(0,1-u*u),.5))}),lt);
+   for(let i=0;i<22;i++){const a=(i+.5)/22*PI*2,u=cos(a),q=at(u*HP*.9,(sin(a)>0?tp(u):bt(u))*.86,.935);ball(g,st,q.x,q.y,q.z,.017)}
+   const B=[[0,-.09,.8],[0,-.09,1.05],[0,-.13,1.27],[0,-.25,1.47],[0,-.42,1.6]],cv=new T.CatmullRomCurve3(B.map(p=>V(...p))),R=k=>.25*Math.pow(1-k,.75)+.035;
+   add(g,lock(B,R,30,20),bk);const e=cv.getPoint(1);ball(g,bk,e.x,e.y,e.z,.036);
+   for(const s of[-1,1]){for(let i=0;i<6;i++){const k=.2+i*.115,q=cv.getPoint(k),w=R(k);ball(g,st,s*w*.8,q.y+w*.62,q.z+w*.2,.016)}
+    const q=cv.getPoint(.42),w=R(.42),n=ball(g,dk,s*w*.99,q.y,q.z,.012,.022,.05);n.rotation.x=.5;
+    const c=group(g),p=at(s*.45,.1,.95);c.position.copy(p);c.rotation.set(-.1,s*.45,0,'YXZ');
+    add(c,new T.CylinderGeometry(.185,.2,.09,32),br).rotation.x=PI/2;add(c,new T.CylinderGeometry(.135,.135,.02,32),ld,0,0,.045).rotation.x=PI/2;
+    add(c,new T.CylinderGeometry(.115,.115,.02,32),le,.012,-.014,.052).rotation.x=PI/2;ball(c,wh,-.045,.05,.065,.036,.036,.01);ball(c,wh,.045,-.04,.065,.018,.018,.01)}
+   add(g,grid(60,2,(i,j)=>at(mix(HP-.1,PI*2-HP+.1,i),(j-.5)*.13,.885-.055*clamp(1-abs(abs(i-.5)-.42)/.12))),sp)}}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
 p.specs=()=>{fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
@@ -449,7 +462,7 @@ p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'rb':'rb2'].uniforms.c.value.set(P.
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover');fly.up.visible=P.acc!='cap'&&P.acc!='box';fly.side.visible=P.acc!='box';
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover'&&(P.face!='plague'||P.acc=='box'));fly.up.visible=P.acc!='cap'&&P.acc!='box';fly.side.visible=P.acc!='box';
   if(P.acc=='box'){for(const k in GL)GL[k].visible=false;for(const k in HS)HS[k].visible=false;for(const k of['lace','horn','bun'])p.X[k].visible=false;p.noEars()}};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}

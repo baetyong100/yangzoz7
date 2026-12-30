@@ -442,7 +442,7 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
     const q=at(c+s*.24,-.07,.925),m=ball(g,B,q.x,q.y,q.z,.065,.04,.03);m.rotation.y=c+s*.24}
    add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}
   // 역병의사 가면: 얼굴을 덮는 가죽판, 아래로 휜 긴 부리, 놋쇠 테 고글, 바느질 자국, 머리 뒤로 두르는 끈
-  {const g=GL.plague=group(head),f={fr:.3},lt=mat('#4a4350',{soft:.75,two:1,...f}),bk=mat('#544c5b',{soft:.75,...f}),br=mat('#e0a94a',{soft:.7,...f}),le=mat('#8fd6cf',{id:NL,soft:.4,glow:.45,...f}),ld=mat('#3f8f95',{id:NL,soft:.5,...f}),st=mat('#d9c7a6',{id:NL,soft:.7,glow:.2,...f}),wh=mat('#ffffff',{id:NL,glow:1,...f}),dk=mat('#231d28',{id:NL,...f}),sp=mat('#3a3440',{soft:.6,two:1});
+  {const g=GL.plague=group(head),f={fr:.3},lt=mat('#4a4350',{soft:.75,two:1,...f}),bk=mat('#544c5b',{soft:.75,...f}),br=mat('#2e2935',{soft:.75,...f}),le=mat('#15121a',{id:NL,soft:.4,...f}),ld=mat('#5d5568',{id:NL,soft:.5,...f}),st=mat('#d9c7a6',{id:NL,soft:.7,glow:.2,...f}),wh=mat('#ffffff',{id:NL,glow:1,...f}),dk=mat('#231d28',{id:NL,...f}),sp=mat('#3a3440',{soft:.6,two:1});
    g.rotation.x=.5;const HP=1.02,tp=u=>.36*Math.pow(max(0,1-abs(u)**3),.5),bt=u=>-.5*Math.pow(max(0,1-abs(u)**2.2),.6);
    add(g,grid(60,16,(i,j)=>{const u=-cos(i*PI),v=j*2-1;return at(u*HP,mix(bt(u),tp(u),j),.885+.05*(1-v**4)*Math.pow(max(0,1-u*u),.5))}),lt);
    for(let i=0;i<22;i++){const a=(i+.5)/22*PI*2,u=cos(a),q=at(u*HP*.9,(sin(a)>0?tp(u):bt(u))*.86,.935);ball(g,st,q.x,q.y,q.z,.017)}

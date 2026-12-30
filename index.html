@@ -520,7 +520,7 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   pair_('gShades',au,.14,.265,.035,.115,(e,s)=>{plate(e,d1,drop_(.53,s),0);rimOf(e,au,drop_(.53,s),.015);const l=plate(e,d2,drop_(.42,s),.008);l.position.y=-.035;l.scale.y=.5;shine(e,-.03,.03)})}
  // 켠 개수에 맞춰 앞자리부터 놓는다. 세로 화면에서는 협탁이 화면 밖이라 안경을 켰을 때만 침대 옆을 따라 앞으로 당긴다
  TH.desk=()=>{const on=['gRound','gSquare','gShades'].filter(k=>S.items.includes(k)),P=on.length==1?[[.27,.27]]:[[-.17,.34],[.37,-.07],[.41,.41]];on.forEach((k,i)=>TH[k].position.set(P[i][0],.92,P[i][1]));
-  const st=$('stage'),d=on.length&&st.clientWidth<=st.clientHeight*1.05?(on.length>1?1.62:1.3):0;nt.position.x=-2.4+d;const v=d>1.5?.38:d?.2:0;TH.rifle.position.x=-.66+v;TH.kukri.position.x=-.3+v*.9;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
+  const d=on.length?clamp((camA.left+(on.length>1?.7:.48)+3.87)/.682,0,1.62):0;nt.position.x=-2.4+d;const v=d>1.5?.38:d?.2:0;TH.rifle.position.x=-.66+v;TH.kukri.position.x=-.3+v*.9;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
  // 침대에 기대 세운 것들: 옆모습을 xy 평면에 그려 두께를 주고, y 가 위쪽
  {const st=c('#4d5360',{soft:.6}),dk=c('#343844',{soft:.6}),wd=c('#9a5b32',{soft:.6}),wd2=c('#7a4426',{soft:.6}),ol=c('#6f7f52',{soft:.6}),ol2=c('#59683f',{soft:.6}),sv=c('#d3dbe2',{soft:.75,glow:.12}),sv2=c('#a3aebb',{id:NL,soft:.75}),br=c('#e0b04e',{soft:.7}),ln=c('#8fd6e8',{id:NL,glow:.6}),hi=c('#8d95a3',{id:NL,soft:.7}),
    lean=(k,x,z,yaw,back,side,sc)=>{const a=mk(k,room,x,.02,z);a.rotation.y=yaw;a.scale.setScalar(sc);const q=group(a);q.rotation.set(-back,0,side);return q},

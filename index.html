@@ -146,7 +146,7 @@ const OPT={
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이'};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스'};
 const PER=['acc','ear','ribC','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고'};
 const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
@@ -226,8 +226,8 @@ const drops=[...Array(16)].map((_,i)=>ball(win,M.drop=M.drop||mat('#cfe9f2',{glo
 // 협탁과 램프
 const nt=group(room,-2.4,0,3.3);
 add(nt,rbox(1,.9,.95,.07),wood2,0,.47,0);add(nt,rbox(.06,.26,.65,.02),wood,.5,.6,0);ball(nt,trim,.55,.6,0,.06);
-add(nt,new T.CylinderGeometry(.2,.24,.1,32),trim,0,.98,0);add(nt,new T.CylinderGeometry(.05,.05,.5,32),trim,0,1.2,0);
-add(nt,new T.CylinderGeometry(.24,.44,.52,32),M.shadeN=mat('#ffd98a',{glow:.75}),0,1.62,0);
+const ntL=group(nt),LK=.6;add(ntL,new T.CylinderGeometry(.2,.24,.1,32),trim,0,.98,0);add(ntL,new T.CylinderGeometry(.05,.05,.5,32),trim,0,1.2,0);
+add(ntL,new T.CylinderGeometry(.24,.44,.52,32),M.shadeN=mat('#ffd98a',{glow:.75}),0,1.62,0);
 // 슬리퍼
 [['#f0b0a8',.25],['#8fc3c4',1.55]].forEach(([c,x])=>{const m=mat(c);for(const i of[0,1]){const s=group(room,x+i*.45,.12,3.35+i*.1);s.rotation.y=.3-i*.45;ball(s,m,0,0,0,.17,.1,.3);ball(s,white,0,.09,.1,.16,.09,.16)}});
 // 화분
@@ -505,7 +505,23 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   const wt=k=>k>.9?.075*(1-k)/.1:.045+.03*k,ww=k=>k>.8?.17*(1-k)/.2:.065+.105*(k/.8)**.8;
   band(A2,thin,wt,0,1,.035);band(A,wide,ww,0,1,.05);
   const b=ball(g,A,K[0],qy(...K)+.07,K[1],.12,.075,.1);b.rotation.y=-1.9}
- TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k))}
+ // 협탁 위에 벗어둔 안경 셋: 다리를 뒤로 펴고 테를 세워 앉은 모양
+ {const au=c('#e8b64a',{id:NL,soft:.7}),dk=c('#33252d',{id:NL}),gl=c('#d6ecee',{soft:.7,glow:.15}),wh=c('#ffffff',{id:NL,glow:1}),d1=c('#2b2530',{soft:.7}),d2=c('#7a5561',{id:NL,soft:.8}),
+   ag=c('#94601c',{id:NL,soft:.7}),round_=(w,h,q)=>{const p=new T.Shape(),x=w/2,y=h/2;p.moveTo(x,y-q);p.absarc(x-q,y-q,q,0,PI/2);p.absarc(-x+q,y-q,q,PI/2,PI);p.absarc(-x+q,-y+q,q,PI,PI*1.5);p.absarc(x-q,-y+q,q,PI*1.5,PI*2);return p},
+   drop_=(k,s)=>{const h=new T.Shape(),q=(x,y)=>[x*s*k,y*k];h.moveTo(...q(-.2,.13));h.bezierCurveTo(...q(-.1,.19),...q(.14,.19),...q(.235,.12));h.bezierCurveTo(...q(.275,-.02),...q(.2,-.2),...q(.05,-.215));h.bezierCurveTo(...q(-.1,-.215),...q(-.2,-.08),...q(-.2,.13));return h},
+   plate=(g,m,h,z)=>add(g,new T.ExtrudeGeometry(h,{depth:.01,bevelEnabled:false,curveSegments:16}),m,0,0,z),
+   rimOf=(g,m,h,w)=>{const P=h.getPoints(24).map(p=>V(p.x,p.y,.012)),q=P.filter((p,i)=>!i||p.distanceTo(P[i-1])>1e-4);if(q[0].distanceTo(q[q.length-1])<1e-4)q.pop();const C=new T.CurvePath();q.forEach((p,i)=>C.add(new T.LineCurve3(p,q[(i+1)%q.length])));add(g,new T.TubeGeometry(C,120,w,8,true),m)},
+   tube=(g,m,P,w)=>add(g,new T.TubeGeometry(new T.CatmullRomCurve3(P.map(p=>V(...p))),16,w,8),m),
+   // D 렌즈 중심까지, X 바깥 끝, I 안쪽 끝, y 렌즈 높이
+   pair_=(k,m,D,X,I,y,f)=>{const g=mk(k,nt);g.rotation.y=.82;const q=g.F=group(g);q.rotation.x=-.12;for(const s of[-1,1]){const e=group(q,s*D,y,0);f(e,s);tube(q,m,[[s*X,y+.03,0],[s*(X+.01),y+.03,-.12],[s*(X-.02),y+.0,-.3],[s*(X-.05),y-.08,-.38]],.015)}tube(q,m,[[-I,y+.02,.01],[0,y+.055,.02],[I,y+.02,.01]],.015);g.scale.setScalar(1.12)};
+  const shine=(e,x,y)=>{const a=add(e,rbox(.016,.07,.006,.003),wh,x,y,.022);a.rotation.z=-.6};
+  pair_('gRound',ag,.135,.24,.03,.115,(e,s)=>{const h=new T.Shape();h.absarc(0,0,.098,0,PI*2);plate(e,gl,h,0);rimOf(e,ag,h,.017);shine(e,-.03,.025)});
+  pair_('gSquare',dk,.145,.265,.028,.085,(e,s)=>{const h=round_(.225,.12,.028);plate(e,gl,h,0);rimOf(e,dk,h,.017);shine(e,-.045,.012)});
+  pair_('gShades',au,.14,.265,.035,.115,(e,s)=>{plate(e,d1,drop_(.53,s),0);rimOf(e,au,drop_(.53,s),.015);const l=plate(e,d2,drop_(.42,s),.008);l.position.y=-.035;l.scale.y=.5;shine(e,-.03,.03)})}
+ // 켠 개수에 맞춰 앞자리부터 놓는다. 세로 화면에서는 협탁이 화면 밖이라 안경을 켰을 때만 침대 옆을 따라 앞으로 당긴다
+ TH.desk=()=>{const on=['gRound','gSquare','gShades'].filter(k=>S.items.includes(k)),P=on.length==1?[[.27,.27]]:[[-.17,.34],[.37,-.07],[.41,.41]];on.forEach((k,i)=>TH[k].position.set(P[i][0],.92,P[i][1]));
+  const st=$('stage'),d=on.length&&st.clientWidth<=st.clientHeight*1.05?(on.length>1?1.62:1.3):0;nt.position.x=-2.4+d;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
+ TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k),TH.desk())}
 
 /* ── 방 소품 연출 ── */
 const phone=group(bed,-1.2,1.0,2.08);phone.rotation.set(0,.35,0);add(phone,rbox(.34,.06,.58,.03),mat('#2b2f3a'));
@@ -650,7 +666,7 @@ function fit(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)
   const asp=W/H,wide=asp>1.05;
   aim(camA,.82,.62,V(-.1,1.1,.15));
   const vw=wide?max(6.6*asp,9.4):max(6.3,7.6*asp),vh=vw/asp,fx=wide?.34:.55,fy=wide?.31:min(.26,2.0/vh);
-  camA.left=-vw*fx;camA.right=vw*(1-fx);camA.bottom=-vh*fy;camA.top=vh*(1-fy);camA.updateProjectionMatrix();
+  camA.left=-vw*fx;camA.right=vw*(1-fx);camA.bottom=-vh*fy;camA.top=vh*(1-fy);camA.updateProjectionMatrix();TH.desk();
   const bw=round(wide?min(W*.56,H*1.15):W*.94),bh=round(min(H*(wide?.66:.43),bw*(wide?.72:.86)));
   bub={w:bw,h:bh,x:wide?round(min(W*.98-bw,W*.47)):round((W-bw)/2),y:H-bh-round(H*(wide?.03:.02))};
   B.setSize(bw,bh);const dw=max(7.4,min(9,bw/bh*5.6));aim(camB,-.2,.2,V(0,1.7,0));const dh=dw*bh/bw;

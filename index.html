@@ -146,7 +146,7 @@ const OPT={
  skin:['피부색',['#ffe0c8','#f6c7a2','#d79a6c','#9a6242','#6b412d']],
  quiltP:['이불 무늬',{1:'체크',6:'줄무늬',7:'물방울',8:'하트',9:'별',10:'양',0:'민무늬'}],
  quilt:['이불 색',['#d8383f','#2f8f95','#e9a13a','#3f5f8f','#e88fa0']]};
-const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스'};
+const ITEMS={bulbs:'꼬마전구',teddy:'곰 인형',lamb:'양 인형',book:'읽던 책',frame:'액자',clock:'벽시계',curtain:'커튼',balloon:'풍선',mug:'머그컵',plant:'화분',wombat:'웜뱃 인형',bird:'뱁새 인형',berry:'딸기 인형',orgel:'오르골',tags:'군번줄',tie:'벗어둔 넥타이',gRound:'벗어둔 동그란 안경',gSquare:'벗어둔 네모 안경',gShades:'벗어둔 선글라스',kukri:'쿠크리',rifle:'총',sniper:'저격총'};
 const PER=['acc','ear','ribC','wingC','face','front','hair','hairC','brow','eye','eyeC','skin'], ALL=['quiltP','quilt'];
 const WEARS={bun:'만두 머리',rib:'리본',flower:'분홍 꽃핀',lace:'레이스 머리띠',horn:'뿔',angel:'천사 날개',wing:'용 날개',volt:'푸른 전기',halo:'헤일로',mole:'눈물점',band:'볼 반창고'};
 const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'bob',brow:'sad',eye:'round',hairC:'#4a2b2a',eyeC:'#8a4a2c',skin:'#ffe0c8',ribC:'#fffaf2',wingC:'#fffefa',wear:[]},
@@ -520,7 +520,28 @@ const TH={};{const mk=(k,p=room,...a)=>TH[k]=group(p,...a),c=(x,o)=>mat(x,o),cy=
   pair_('gShades',au,.14,.265,.035,.115,(e,s)=>{plate(e,d1,drop_(.53,s),0);rimOf(e,au,drop_(.53,s),.015);const l=plate(e,d2,drop_(.42,s),.008);l.position.y=-.035;l.scale.y=.5;shine(e,-.03,.03)})}
  // 켠 개수에 맞춰 앞자리부터 놓는다. 세로 화면에서는 협탁이 화면 밖이라 안경을 켰을 때만 침대 옆을 따라 앞으로 당긴다
  TH.desk=()=>{const on=['gRound','gSquare','gShades'].filter(k=>S.items.includes(k)),P=on.length==1?[[.27,.27]]:[[-.17,.34],[.37,-.07],[.41,.41]];on.forEach((k,i)=>TH[k].position.set(P[i][0],.92,P[i][1]));
-  const st=$('stage'),d=on.length&&st.clientWidth<=st.clientHeight*1.05?(on.length>1?1.62:1.3):0;nt.position.x=-2.4+d;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
+  const st=$('stage'),d=on.length&&st.clientWidth<=st.clientHeight*1.05?(on.length>1?1.62:1.3):0;nt.position.x=-2.4+d;const v=d>1.5?.38:d?.2:0;TH.rifle.position.x=-.66+v;TH.kukri.position.x=-.3+v*.9;TH.mug.position.set(-2.05+d,.92,on.length>1?2.93:3);const b=on.length?1:0;ntL.position.set(-.2*b,0,-.2*b);LIT.lamp.value.set(-2.1+d*LK,2.2,3.2)};
+ // 침대에 기대 세운 것들: 옆모습을 xy 평면에 그려 두께를 주고, y 가 위쪽
+ {const st=c('#4d5360',{soft:.6}),dk=c('#343844',{soft:.6}),wd=c('#9a5b32',{soft:.6}),wd2=c('#7a4426',{soft:.6}),ol=c('#6f7f52',{soft:.6}),ol2=c('#59683f',{soft:.6}),sv=c('#d3dbe2',{soft:.75,glow:.12}),sv2=c('#a3aebb',{id:NL,soft:.75}),br=c('#e0b04e',{soft:.7}),ln=c('#8fd6e8',{id:NL,glow:.6}),hi=c('#8d95a3',{id:NL,soft:.7}),
+   lean=(k,x,z,yaw,back,side,sc)=>{const a=mk(k,room,x,.02,z);a.rotation.y=yaw;a.scale.setScalar(sc);const q=group(a);q.rotation.set(-back,0,side);return q},
+   ex=(g,m,P,d,z=0)=>{const h=new T.Shape();P.forEach((p,i)=>i?p.length>2?h.quadraticCurveTo(...p):h.lineTo(...p):h.moveTo(...p));return add(g,new T.ExtrudeGeometry(h,{depth:d,bevelEnabled:false,curveSegments:14}),m,0,0,z-d/2)},
+   rod=(g,m,r,y0,y1,x=0,z=0,r2=r)=>cy(g,m,r2,r,y1-y0,x,(y0+y1)/2,z);
+  // 쿠크리: 칼끝이 바닥, 앞으로 꺾인 넓은 날
+  {const g=lean('kukri',-.3,2.78,.5,.24,-.1,1.05);ex(g,sv,[[.02,0],[.2,.13,.19,.3],[.17,.42,.07,.52],[.055,.62],[-.045,.62],[-.05,.5],[.0,.34,-.02,.2],[-.03,.08,.02,0]],.045);
+   ex(g,sv2,[[.0,.12],[.035,.3,-.02,.52],[.012,.54],[.07,.32,.03,.1]],.052);
+   ex(g,wd2,[[-.055,.65],[.06,.65],[.045,.78,.075,.93],[-.06,.95],[-.035,.8,-.055,.65]],.085);ex(g,br,[[-.065,.61],[.07,.61],[.07,.655],[-.065,.655]],.095);ex(g,br,[[-.075,.925],[.09,.905],[.085,.965],[-.07,.985]],.1);
+   for(const y of[.75,.83])ex(g,br,[[-.02,y],[.02,y],[.02,y+.022],[-.02,y+.022]],.095)}
+  // 총: 나무 개머리판과 총열 덮개, 휜 탄창
+  {const g=lean('rifle',-.66,2.84,.5,.2,.07,1.08);ex(g,wd,[[-.07,0],[.13,.01],[.1,.2],[.055,.42],[-.055,.42],[-.055,.2]],.08);ex(g,dk,[[-.075,-.012],[.135,0],[.13,.035],[-.07,.025]],.088);
+   ex(g,st,[[-.065,.4],[.065,.4],[.065,.8],[-.065,.8]],.09);ex(g,hi,[[-.03,.6],[.015,.6],[.015,.73],[-.03,.73]],.096);
+   ex(g,wd2,[[.06,.42],[.2,.33],[.225,.395],[.06,.52]],.07);ex(g,dk,[[.06,.62],[.2,.6,.3,.7],[.26,.79],[.17,.72,.06,.75]],.06);
+   ex(g,wd,[[-.05,.8],[.06,.8],[.05,1.06],[-.04,1.06]],.085);rod(g,dk,.03,1.05,1.42,.01);rod(g,dk,.042,1.36,1.45,.01);ex(g,dk,[[-.03,1.27],[-.09,1.29],[-.09,1.32],[-.03,1.34]],.04)}
+  // 저격총: 긴 총열, 조준경, 접어 둔 받침다리
+  {const g=lean('sniper',-1.8,2.66,.62,.07,.1,1);ex(g,ol,[[-.07,0],[.14,.01],[.12,.2],[.05,.32],[.055,.95],[-.05,.95],[-.05,.5],[-.09,.42],[-.09,.16]],.09);ex(g,dk,[[-.08,-.015],[.145,0],[.14,.04],[-.075,.03]],.098);
+   ex(g,ol2,[[.05,.42],[.18,.36],[.2,.43],[.05,.53]],.075);ex(g,dk,[[.05,.62],[.15,.62],[.15,.76],[.05,.76]],.06);ex(g,st,[[-.07,.55],[-.03,.55],[-.03,.92],[-.07,.92]],.08);
+   rod(g,dk,.034,.94,1.92,-.01);rod(g,st,.052,1.9,2.06,-.01);for(const y of[1.94,2.0])ex(g,hi,[[-.045,y],[.025,y],[.025,y+.02],[-.045,y+.02]],.11);
+   rod(g,dk,.042,.6,1.0,-.15);rod(g,dk,.045,.98,1.1,-.15,0,.068);rod(g,dk,.062,.52,.61,-.15,0,.045);cy(g,ln,.05,.05,.012,-.15,1.105,0);for(const y of[.68,.9])ex(g,st,[[-.12,y],[-.05,y],[-.05,y+.045],[-.12,y+.045]],.05);
+   for(const z of[-.03,.045])rod(g,st,.02,1.0,1.42,.075,z);const b=rod(g,st,.018,0,.12,.02,.09);b.position.y=.6;b.rotation.x=PI/2;ball(g,dk,.02,.6,.16,.035)}}
  TH.plant=pot;const ITEM_=Object.keys(ITEMS);TH.show=()=>ITEM_.forEach(k=>TH[k].visible=S.items.includes(k),TH.desk())}
 
 /* ── 방 소품 연출 ── */

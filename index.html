@@ -37,6 +37,7 @@ button[aria-pressed=true]{background:var(--red);color:#fff;box-shadow:inset -2px
   <div id="count" hidden><b id="num">0</b> <small>마리</small></div>
   <span id="em-a" class="em" hidden></span><span id="em-b" class="em" hidden></span><span id="bleat" hidden></span>
   <h1 id="title" hidden>양 세는 밤<small>2027 붉은 양의 해</small></h1>
+  <div id="prog" role="progressbar" aria-label="재생 위치" aria-valuemin="0" aria-valuemax="100" hidden><i></i><svg viewBox="0 0 14 9" aria-hidden="true"><path fill="#3a1d24" d="M2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM7 0h1v1h-1zM8 0h1v1h-1zM2 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM0 2h1v1h-1zM1 2h1v1h-1zM9 2h1v1h-1zM12 2h1v1h-1zM0 3h1v1h-1zM9 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM0 4h1v1h-1zM9 4h1v1h-1zM13 4h1v1h-1zM0 5h1v1h-1zM10 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM1 6h1v1h-1zM10 6h1v1h-1zM2 7h1v1h-1zM3 7h1v1h-1zM4 7h1v1h-1zM5 7h1v1h-1zM6 7h1v1h-1zM7 7h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1z"/><path fill="#f07a72" d="M3 1h1v1h-1zM4 1h1v1h-1zM5 1h1v1h-1zM6 1h1v1h-1zM7 1h1v1h-1zM8 1h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM5 2h1v1h-1zM6 2h1v1h-1zM7 2h1v1h-1zM8 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM5 3h1v1h-1zM6 3h1v1h-1zM7 3h1v1h-1zM8 3h1v1h-1zM1 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM5 4h1v1h-1zM6 4h1v1h-1zM7 4h1v1h-1zM8 4h1v1h-1zM1 5h1v1h-1zM2 5h1v1h-1zM3 5h1v1h-1zM4 5h1v1h-1zM5 5h1v1h-1zM6 5h1v1h-1zM7 5h1v1h-1zM8 5h1v1h-1zM9 5h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM7 6h1v1h-1zM8 6h1v1h-1zM9 6h1v1h-1z"/><path fill="#ffe3c6" d="M10 2h1v1h-1zM11 2h1v1h-1zM10 3h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1z"/><path fill="#3a1d24" d="M11 3h1v1h-1z"/></svg></div><span id="when" hidden></span>
   <div id="tools"><button id="home">처음으로</button><button id="snap" class="ic" aria-label="스크린샷 찍기" title="스크린샷 찍기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M4 1h4v1h1v1h2v8H1V3h2V2h1zM4 5v3h1v1h2V8h1V5H7V4H5v1zM5 5h2v3H5z" fill-rule="evenodd"/></svg></button><button id="film" class="ic" aria-label="영상 녹화하기" title="영상 녹화하기"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3h7v2h1V4h1V3h1v6h-1V8H9V7H8v2H1z"/></svg></button><button id="pause" aria-label="멈추기"></button></div>
 </main>
 
@@ -70,6 +71,8 @@ summary{cursor:pointer;padding:10px 0}.pick{position:relative;width:44px;height:
 .ln{display:flex;gap:6px}.ln input{flex:1}.ln button{flex:none;min-width:44px;max-width:96px;overflow:hidden;padding:0 8px}.ln .a,.ln .b{min-width:56px}.ln .a{color:#c22f37}.ln .b{color:#1f7480}.ln2{justify-self:start;min-height:40px}.wideb{width:100%}
 #tools .ic{width:44px;padding:0;display:grid;place-items:center}#tools svg{width:22px;height:22px;fill:currentColor;shape-rendering:crispEdges}
 .rec #io,.rec #tools,.rec #intro{display:none!important}.rec #deck{padding-bottom:40px}.rec #count b,.snap #count b{animation:none!important}
+#prog{position:absolute;left:0;right:0;bottom:0;height:8px;background:#12262f;border-top:2px solid var(--ink);z-index:2;pointer-events:none}#prog>i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleX(0)}#prog>u{position:absolute;top:2px;width:4px;height:4px;margin-left:-2px;background:#fff4e0}#prog>svg{position:absolute;bottom:7px;left:0;width:28px;height:18px;margin-left:-14px;shape-rendering:crispEdges}
+#when{position:absolute;left:10px;bottom:30px;z-index:2;padding:0 7px;font-size:14px;line-height:22px;color:#fff4e0;background:#12262fd0;pointer-events:none;white-space:nowrap}.rec #when{display:none}#prog:not([hidden])~#tools{bottom:30px}
 #recbar{position:fixed;left:10px;top:10px;z-index:5;display:flex;align-items:center;gap:10px;background:var(--panel);border:2px solid var(--ink);padding:0 0 0 12px}#recbar i{width:12px;height:12px;background:var(--red);animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:.2}}#recbar button{border-width:0 0 0 2px}
 #done{position:fixed;inset:0;z-index:6;background:#12262fe0;display:grid;place-items:center;padding:16px}#done>div{background:var(--panel);border:3px solid var(--ink);padding:14px;max-width:min(100%,760px);display:grid;gap:12px;justify-items:center}#view img,#view video{display:block;max-width:100%;max-height:66vh;border:2px solid var(--ink)}#told{margin:0;font-size:15px;word-break:keep-all}#told:empty{display:none}
 [hidden]{display:none!important}
@@ -136,7 +139,7 @@ const OPT={
  ear:['동물귀 (머리색을 따라가요)',{none:'없음',dog:'강아지',cat:'고양이',rabbit:'토끼',sheep:'양',wolf:'늑대',bear:'곰'}],
  ribC:['리본 색',['#fffaf2','#37313d','#5b9fd8','#ffd04a','#ff9dbb','#e0444a','#b79be8','#7fcfae']],
  wingC:['천사 날개 색',['#fffefa','#ffd6e0','#ffe9a3','#cfe6ff','#d9ccf5','#c9efd8','#3a3540']],
- face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대',cover:'눈 가린 안대',plague:'역병의사 가면'}],
+ face:['안경',{none:'없음',round:'동그란 안경',square:'네모 안경',shades:'선글라스',mask:'이마 위 안대',cover:'눈 가린 안대',plague:'역병의사 가면',fox:'여우 가면'}],
  front:['앞머리',{flat:'일자',spike:'삐죽',side:'옆 가르마',mid:'가운데 가르마',chop:'짧은 앞머리'}],
  hair:['뒷머리',{bob:'단발',long:'긴 머리',lwave:'긴 웨이브 머리',braid:'한쪽으로 땋은 머리',twin:'트윈테일',up:'올림머리',curl:'곱슬',short:'짧은 머리',wolf:'병지머리'}],
  hairC:['머리색',['#4a2b2a','#20242e','#c9803f','#f0cf86','#e58a9a','#8fb7c9','#e9e4dc']],
@@ -441,6 +444,19 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
     for(const [a,e,b,f] of[[-.12,-.02,-.17,-.09],[0,-.055,0,-.135],[.12,-.02,.17,-.09]])ln([[a,e],[(a+b)/2,(e+f)/2],[b,f]],.018);
     const q=at(c+s*.24,-.07,.925),m=ball(g,B,q.x,q.y,q.z,.065,.04,.03);m.rotation.y=c+s*.24}
    add(g,grid(60,2,(i,j)=>at(mix(HW-.06,PI*2-HW+.06,i),(j-.5)*.13,.9)),S_)}
+  // 여우 가면: 하얀 얼굴판에 붉은 무늬, 뾰족한 귀, 가늘게 웃는 눈, 붉은 끈
+  {const g=GL.fox=group(head),f={fr:.3},wt=mat('#fffaf2',{soft:.8,glow:.08,two:1,...f}),rd=mat('#d6323c',{id:NL,soft:.7,glow:.15,...f}),bk=mat('#2b1a20',{id:NL,...f}),au=mat('#e2a93f',{id:NL,soft:.7,glow:.15,...f}),cd=mat('#c92f39',{soft:.6,two:1});
+   g.rotation.x=.5;const HP=.98,tp=u=>.44*Math.pow(max(0,1-abs(u)**3.2),.5),bt=u=>-.5*Math.pow(max(0,1-abs(u)**1.7),.8),
+    ink=(m,P,w,q=.94,both=1)=>add(g,lock(P.map(([a,e])=>{const p=at(a,e,q);return[p.x,p.y,p.z]}),k=>w*(both?Math.pow(sin(PI*clamp(k*.94+.03)),.7):Math.pow(1-k,.7))+.004,18,8),m);
+   add(g,grid(60,18,(i,j)=>{const u=-cos(i*PI),v=j*2-1;return at(u*HP,mix(bt(u),tp(u),j),.88+.055*(1-v**4)*Math.pow(max(0,1-u*u),.5))}),wt);
+   for(const s of[-1,1]){const e=group(g,s*.5,.5,.6);e.rotation.set(-.12,s*.35,-s*.22);const h=new T.Shape();h.moveTo(-.19,-.12);h.quadraticCurveTo(-.17,.18,0,.42);h.quadraticCurveTo(.17,.18,.19,-.12);h.closePath();add(e,new T.ExtrudeGeometry(h,{depth:.05,bevelEnabled:false,curveSegments:14}),wt);
+    const n=new T.Shape();n.moveTo(-.1,-.06);n.quadraticCurveTo(-.09,.12,0,.29);n.quadraticCurveTo(.09,.12,.1,-.06);n.closePath();add(e,new T.ExtrudeGeometry(n,{depth:.012,bevelEnabled:false,curveSegments:14}),rd,0,0,.05);
+    ink(rd,[[s*.2,.07],[s*.36,.2],[s*.54,.25],[s*.72,.31]],.034);ink(bk,[[s*.22,.045],[s*.36,.13],[s*.5,.145],[s*.67,.2]],.04,.95);
+    for(const [e0,e1,l] of[[-.08,-.03,.74],[-.15,-.14,.7],[-.22,-.25,.6]])ink(rd,[[s*.4,e0],[s*(.4+l)/2,(e0+e1)/2-.012],[s*l,e1]],.019,.94,0)}
+   ink(rd,[[0,.42],[0,.34],[0,.25]],.036);for(const s of[-1,1])ink(rd,[[s*.1,.4],[s*.085,.33],[s*.03,.26]],.024);ball(g,au,0,.2,.92,.028,.028,.015);
+   ball(g,wt,0,-.13,.93,.16,.115,.17);const n=ball(g,bk,0,-.09,1.1,.05,.036,.03);
+   for(const s of[-1,1])add(g,lock([[0,-.17,1.09],[s*.06,-.21,1.05],[s*.13,-.19,.99]],k=>.014*(1-k*.6),10,6),rd);
+   add(g,grid(60,2,(i,j)=>at(mix(HP-.1,PI*2-HP+.1,i),(j-.5)*.1,.885-.055*clamp(1-abs(abs(i-.5)-.42)/.12))),cd)}
   // 역병의사 가면: 얼굴을 덮는 가죽판, 아래로 휜 긴 부리, 놋쇠 테 고글, 바느질 자국, 머리 뒤로 두르는 끈
   {const g=GL.plague=group(head),f={fr:.3},lt=mat('#4a4350',{soft:.75,two:1,...f}),bk=mat('#544c5b',{soft:.75,...f}),br=mat('#2e2935',{soft:.75,...f}),le=mat('#15121a',{id:NL,soft:.4,...f}),ld=mat('#5d5568',{id:NL,soft:.5,...f}),st=mat('#d9c7a6',{id:NL,soft:.7,glow:.2,...f}),wh=mat('#ffffff',{id:NL,glow:1,...f}),dk=mat('#231d28',{id:NL,...f}),sp=mat('#3a3440',{soft:.6,two:1});
    g.rotation.x=.5;const HP=1.02,tp=u=>.36*Math.pow(max(0,1-abs(u)**3),.5),bt=u=>-.5*Math.pow(max(0,1-abs(u)**2.2),.6);
@@ -456,7 +472,7 @@ const GL={none:group(head)};{const rim=mat('#3b2b33',{id:NL}),gold_=mat('#d9a441
    add(g,grid(60,2,(i,j)=>at(mix(HP-.1,PI*2-HP+.1,i),(j-.5)*.13,.885-.055*clamp(1-abs(abs(i-.5)-.42)/.12))),sp)}}}
 const drop=ball(head,mat('#8fd4f2',{id:NL,glow:.6}),0,0,0,.05,.075,.04);drop.visible=false;
 const p={key,dir,drop,hand:hands[dir>0?0:1],hand2:hands[dir>0?1:0],head,eyes,mO,mL,torso,ev:{},sleepy:0,asleep:false,turn:0,turnTo:0,ph:key=='a'?0:1.7,z0};
-p.specs=()=>{const bx=P.acc=='box'||P.face=='plague',G=p.X.gum;G.visible=P.wear.includes('gum')&&!bx;if(G.visible)p.gum();p.X.moon.visible=P.wear.includes('moon')&&!bx&&P.face!='mask';p.X.moon.Q.forEach((q,i)=>q.visible=i==({flat:2,spike:2,side:1}[P.front]||0));fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
+p.specs=()=>{const bx=P.acc=='box'||/plague|fox/.test(P.face),G=p.X.gum;G.visible=P.wear.includes('gum')&&!bx;if(G.visible)p.gum();p.X.moon.visible=P.wear.includes('moon')&&!bx&&P.face!='mask';p.X.moon.Q.forEach((q,i)=>q.visible=i==({flat:2,spike:2,side:1}[P.front]||0));fly.side.visible=P.acc!='box'&&!DUO.some(q=>q.since('hug')<HUG);if(GL.square.visible)GL.square.face()};
 p.X=moreWear(p,head,neck,-dir,z0,M.hairC);moreEars(p,head);
 // 이마의 까만 초승달 문양
 {const g=p.X.moon=group(head),h=new T.Shape(),R=.095,D=PI/180,m=mat('#17131c',{id:NL,two:1,fr:.14});h.absarc(0,0,R,55*D,305*D,false);h.absarc(.45*R,0,.828*R,-81.4*D,81.4*D,true);
@@ -470,7 +486,7 @@ p.paint=()=>{p.wear();p.ears();X_[p.key=='a'?'rb':'rb2'].uniforms.c.value.set(P.
   M.handN.uniforms.c.value.set(P.skin);M.neckN.uniforms.c.value.set(P.skin).multiply(new T.Color('#f6d6c8'));skinN.uniforms.c.value.set(P.skin).lerp(new T.Color('#f0605c'),.42);
   for(const k in HS)HS[k].visible=k==P.hair;for(const k in AC)AC[k].visible=k==P.acc;
   eyes.forEach(e=>{for(const k in e.kinds)e.kinds[k].forEach(q=>q.visible=k==P.eye)});eyes.forEach((e,i)=>e.br=PI/2-(i?1:-1)*{sad:.42,flat:0,up:-.42}[P.brow]);
-  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover'&&(P.face!='plague'||P.acc=='box'));fly.up.visible=P.acc!='cap'&&P.acc!='box';fly.side.visible=P.acc!='box';
+  bangs[P.front]=bangs[P.front]||fringe(FRINGE[P.front].map(([x,y])=>[x,y-(P.front=='chop'?.12:.06)]));for(const k in bangs)bangs[k].visible=k==P.front;for(const k in GL)GL[k].visible=k==P.face;eyes.forEach(e=>e.o.parent.visible=P.face!='cover'&&(!/plague|fox/.test(P.face)||P.acc=='box'));fly.up.visible=P.acc!='cap'&&P.acc!='box';fly.side.visible=P.acc!='box';
   if(P.acc=='box'){for(const k in GL)GL[k].visible=false;for(const k in HS)HS[k].visible=false;for(const k of['lace','horn','bun'])p.X[k].visible=false;p.noEars()}};
 p.since=a=>p.ev[a]==null||t<p.ev[a]?1e3:t-p.ev[a];
 return p}
@@ -742,7 +758,11 @@ function load(sc){beat=new Map();const {a,b}=sc.sleep,all=a!=null&&b!=null?max(a
   for(const q of beat.values())q.spec=q.yang?sheepOf(q.yang):null;{const L=[...beat.values()].sort((x,y)=>x.n-y.n);let mv=-9,bl=-9;L.forEach((q,i)=>{const o=q.spec,said=[q,L[i+1]].flatMap(v=>v?.talk||[]).map(l=>l[1]).join(' ');
    if(o){const told=o.move&&MOVE.find(m=>m[1]==o.move)[0].test(said);if(o.move&&!told&&i-mv<2)o.move='';if(o.move)mv=i;if(o.size>1)o.size=1.4;if(!o.like)o.col=soften(o.col)}
    if(q.bleat){if(i-bl<2)q.bleat='';else bl=i}
-   });const D=L.filter(q=>q.dream),keep=D.length<4?D:[D[0],D[D.length>>1],D[D.length-1]];D.forEach(q=>{if(!keep.includes(q))q.dream=''})}now=sc;reset();room_()}
+   });const D=L.filter(q=>q.dream),keep=D.length<4?D:[D[0],D[D.length>>1],D[D.length-1]];D.forEach(q=>{if(!keep.includes(q))q.dream=''})}{const z=pos[pos.length-1]??3.6,q=beat.get(seq[seq.length-1]);long=(z+GAP*max(2,Math.ceil(((q?readTime(q)+.35:0)*SPEED-EARLY)/GAP)))/SPEED;
+   $('prog').querySelectorAll('u').forEach(e=>e.remove());seq.forEach((n,i)=>{if(!beat.has(n))return;const u=document.createElement('u');u.style.left=(pos[i]-EARLY)/SPEED/long*100+'%';$('prog').firstChild.after(u)})}now=sc;reset();room_()}
+// 재생바: 화면에만 얹는다. 영상과 스크린샷은 paintFrame 이 따로 그리므로 여기에 있는 것은 찍히지 않는다
+let long=1,whenS='';const clock=x=>(x/60|0)+':'+String((x|0)%60).padStart(2,'0'),spot=()=>{const x=run/SPEED;if(!ended&&x>long)long=x;return ended?long:x};
+function prog(){if(home)return;const k=clamp(spot()/long),b=$('prog');b.children[0].style.transform=`scaleX(${k})`;b.lastChild.style.left=`calc(14px + ${k} * (100% - 28px))`;const w=clock(spot())+' / '+clock(long);if(w!=whenS){whenS=$('when').textContent=w;b.setAttribute('aria-valuenow',k*100|0)}}
 // 쨍한 색은 붉은 양 사이에서 튀지 않게 살짝 눌러 준다
 const soften=c=>{if(!c)return c;const k=new T.Color(c),g=k.r*.3+k.g*.6+k.b*.1;return'#'+k.lerp(new T.Color(g,g,g),.1).getHexString()};
 let now=SAMPLE,pos=[];
@@ -750,7 +770,7 @@ const readTime=q=>max(LEAD(q.real)+q.talk.reduce((n,l)=>n+l[1].length+6,0)/17+1.
 const at=k=>k<pos.length?pos[k]:(pos[pos.length-1]??3.6)+GAP*(k-pos.length+1);
 function reset(){run=0;cues=[];holdTo=0;weather='';lampTo=1;dreamOf(now.dream||'',true);count=rolled=tail=0;ended=false;dawnTo=0;ev={};for(const p of DUO){p.asleep=p.awake=false;p.turnTo=now.pose?.[p.key]||0;p.ev={}}flock.forEach((s,i)=>{s.k=i;s.x=at(i);number(s)});$('num').textContent=0;$('count').classList.remove('b');label()}
 // 메인 화면: 세지 않고 쉬는 양, 말똥말똥한 두 사람
-function setHome(v){home=v;for(const [id,h] of[['title',!v],['intro',!v],['home',v],['pause',v],['film',v],['book',v],['count',v]])$(id).hidden=h;
+function setHome(v){home=v;for(const [id,h] of[['title',!v],['intro',!v],['home',v],['pause',v],['film',v],['book',v],['count',v],['prog',v],['when',v]])$(id).hidden=h;
   flock.forEach((s,i)=>{s.g.visible=s.shadow.visible=!v||i<2;s.h.position.y=.3;s.h.rotation.x=0;if(v){s.o={};s.say='';wearIt(s)}});if(v)$('again').hidden=!saved()}
 function goHome(){load(SAMPLE);lines=[];total=shown=0;note('');$('box').hidden=true;show('talk');setHome(true);if(!running)play(true)}
 function rest_(){[[1.95,1,0],[-2,.62,PI]].forEach(([x,big,ry],i)=>{const s=flock[i],g=ease(clamp(sin(t*.55+i*2.2)*2.2-.4)),b=sin(t*1.8+i);pose(s,x,x,{size:big},0);
@@ -897,7 +917,7 @@ function draw(){
    for(let i=0;i<3;i++){const k=((t+p.ph)*.3+i/3)%1;U.zed.value[n*3+i].set(hx+u*((n?.3:-.5)+(n?.5:.55)*k+sin(k*6+i)*.12),hy+u*(.85+k*(n?2.1:2.9)),p.asleep?u*(.13+.2*k)*min(1,(1-k)*6):0)}
    const e=$('em-'+p.key),k=t-(p.emT??-9),on=k<3.2&&!p.asleep;e.hidden=!on;if(on){e.style.left=(hx+u*(n?.25:-.55))*PX+'px';e.style.top=(H-hy-u*(1.12+.12*bump(k,.3)))*PX+'px'}});
   bleat();
-  R3.setRenderTarget(A);R3.clear();R3.render(room,camA);R3.setRenderTarget(B);R3.clear();R3.render(dream,camB);R3.setRenderTarget(null);R3.render(post,camP)}
+  R3.setRenderTarget(A);R3.clear();R3.render(room,camA);R3.setRenderTarget(B);R3.clear();R3.render(dream,camB);R3.setRenderTarget(null);R3.render(post,camP);prog()}
 
 /* ═════════ 조작 ═════════ */
 let tabNow='a';
@@ -1215,11 +1235,11 @@ $('film').onclick=async()=>{if(rec)return;rec={stop:false};let lock=null;try{loc
   try{cfg=await encoderFor(W,H);if(cfg&&!window.Mp4Muxer)await grab('https://cdn.jsdelivr.net/npm/mp4-muxer@5.2.2/build/mp4-muxer.js')}catch{cfg=null}
   if(cfg)try{const dye=toVideo(cv,W,H),M=window.Mp4Muxer,target=new M.ArrayBufferTarget(),mux=new M.Muxer({target,video:{codec:'avc',width:W,height:H},fastStart:'in-memory',firstTimestampBehavior:'offset'});let bad=null;
     const enc=new VideoEncoder({output:(b,m)=>{if(m?.decoderConfig)m={...m,decoderConfig:{...m.decoderConfig,colorSpace:TONE}};mux.addVideoChunk(b,m)},error:e=>bad=e});enc.configure(cfg);
-    running=false;start(now);let end=0,i=0;const goal=()=>pos[pos.length-1]+GAP*3;
+    running=false;start(now);let end=0,i=0;
     for(;!rec.stop&&!bad;i++){step(1/30);draw();paintFrame(c,k,size);
      const f=dye.frame(round(i*1e6/30));enc.encode(f,{keyFrame:i%60==0});f.close();
      if(ended){end=end||i+120;if(i>=end)break}
-     if(i%3==0){$('took').textContent=`녹화 중 ${min(99,run/goal()*100|0)}%`;await nap(0)}while(enc.encodeQueueSize>6&&!bad)await nap(4)}
+     if(i%3==0){$('took').textContent=`녹화 중 ${whenS}`;await nap(0)}while(enc.encodeQueueSize>6&&!bad)await nap(4)}
     if(bad)throw bad;$('took').textContent='마무리 중';await enc.flush();enc.close();dye.end();mux.finalize();leaveRec();rec=null;lock?.release?.();play(true);
     present(new Blob([target.buffer],{type:'video/mp4'}),`양세는밤_${stamp()}.mp4`,true);return}
    catch(e){console.warn(e)}
@@ -1232,7 +1252,7 @@ async function live(cv,c,k,size){const kind=window.MediaRecorder&&HTMLCanvasElem
    m.onstop=()=>{const type=(m.mimeType||kind).split(';')[0],b=new Blob(bits,{type});if(b.size>2000)present(b,`양세는밤_${stamp()}.${/mp4/.test(type)?'mp4':'webm'}`,true);else tell('녹화된 내용이 없어요. 다시 녹화해 주세요.')};m.start();start(now);rec.t0=t;play(true)}
   catch{rec=null;leaveRec();play(true);tell('녹화를 시작하지 못했어요. 다른 브라우저에서 열어 주세요.')}}
 function stopRec(){if(!rec)return;if(!rec.m){rec.stop=true;return}const m=rec.m;rec=null;leaveRec();if(m.state!='inactive')m.stop()}
-function filming(){if(!rec?.m)return;paintFrame(rec.c,rec.k,rec.size);const s=(t-rec.t0)|0,x=(s/60|0)+':'+String(s%60).padStart(2,'0');if($('took').textContent!=x)$('took').textContent=x;if(ended){rec.endAt=rec.endAt||t+4;if(t>rec.endAt)stopRec()}}
+function filming(){if(!rec?.m)return;paintFrame(rec.c,rec.k,rec.size);const x='녹화 중 '+whenS;if($('took').textContent!=x)$('took').textContent=x;if(ended){rec.endAt=rec.endAt||t+4;if(t>rec.endAt)stopRec()}}
 $('cut').onclick=stopRec;
 document.addEventListener('visibilitychange',()=>{if(!rec?.m)return;if(document.hidden){if(rec.m.state=='recording')rec.m.pause()}else if(rec.m.state=='paused')rec.m.resume()});
 

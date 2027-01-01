@@ -9,7 +9,7 @@
 <style>
 :root{color-scheme:dark;--bg:#12262f;--panel:#fff4e0;--ink:#3a1d24;--red:#d8383f;--soft:#f2dcc0;--dim:#7d5a55}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}#say,#real,#state,#told{overflow-wrap:anywhere}#say .yet{visibility:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Galmuri11,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;overflow:hidden;display:flex;flex-direction:column}
 button{font:inherit;color:inherit;border:2px solid var(--ink);background:#fffaf0;min-height:44px;padding:0 14px;cursor:pointer;box-shadow:inset -2px -2px 0 var(--soft)}
 button:active{box-shadow:inset 2px 2px 0 var(--soft)}
@@ -158,7 +158,7 @@ const S={a:{name:'하나',acc:'towel',ear:'none',face:'none',front:'flat',hair:'
 const ok=(k,v)=>Array.isArray(OPT[k][1])?/^#[0-9a-f]{6}$/i.test(v):v in OPT[k][1];
 {
  try{const o=JSON.parse(localStorage.getItem('sheepnight')||'{}');for(const k of ALL)if(k in o&&ok(k,o[k]))S[k]=o[k];if(Array.isArray(o.items))S.items=o.items.filter(k=>k in ITEMS);
-  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});if(p.hair=='bun'){p.hair='up';p.wear=[...(Array.isArray(p.wear)?p.wear:[]),'bun']}p.hair={mess:'short',lcurl:'lwave',pony:'long'}[p.hair]||p.hair;if(Array.isArray(p.wear))p.wear=p.wear.map(k=>{const c={ribW:'#fffaf2',ribK:'#37313d',ribB:'#5b9fd8',ribY:'#ffd04a'}[k];if(c)p.ribC=c;return c?'rib':k});for(const k of PER)if(p[k]&&ok(k,p[k]))S[w][k]=p[k];if(p.hair&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,10);if(Array.isArray(p.wear))S[w].wear=p.wear.filter(k=>k in WEARS);if(typeof p.own=='string')S[w].own=p.own.slice(0,10)}}catch{}}
+  for(const w of['a','b']){const p=o[w]||(w=='a'?o:{});if(p.hair=='bun'){p.hair='up';p.wear=[...(Array.isArray(p.wear)?p.wear:[]),'bun']}p.hair={mess:'short',lcurl:'lwave',pony:'long'}[p.hair]||p.hair;if(Array.isArray(p.wear))p.wear=p.wear.map(k=>{const c={ribW:'#fffaf2',ribK:'#37313d',ribB:'#5b9fd8',ribY:'#ffd04a'}[k];if(c)p.ribC=c;return c?'rib':k});for(const k of PER)if(p[k]&&ok(k,p[k]))S[w][k]=p[k];if(p.hair&&!('front' in p))S[w].front=/mess|short/.test(p.hair)?'chop':'flat';if(typeof p.name=='string'&&p.name.trim())S[w].name=p.name.slice(0,14);if(Array.isArray(p.wear))S[w].wear=p.wear.filter(k=>k in WEARS);if(typeof p.own=='string')S[w].own=p.own.slice(0,14)}}catch{}}
 
 const FRINGE={"flat": [[-0.754, -0.281], [-0.538, -0.234], [-0.421, -0.039], [-0.262, 0.127], [-0.297, -0.088], [-0.278, -0.224], [-0.038, -0.299], [0.19, -0.35], [0.262, -0.183], [0.311, 0.037], [0.396, -0.176], [0.485, -0.326], [0.655, -0.358], [0.8, -0.366]], "spike": [[-0.706, -0.285], [-0.489, -0.006], [-0.498, -0.187], [-0.213, 0.19], [-0.241, -0.089], [-0.185, -0.337], [-0.141, -0.125], [-0.075, -0.439], [0.184, -0.137], [0.16, -0.367], [0.34, 0.092], [0.575, -0.354], [0.63, -0.107], [0.75, -0.372], [0.874, -0.354]], "side": [[-0.731, -0.306], [-0.649, 0.015], [-0.572, -0.232], [-0.526, 0.058], [-0.393, 0.115], [-0.296, 0.111], [-0.207, 0.085], [-0.148, 0.015], [-0.203, -0.297], [-0.016, -0.02], [0.034, -0.334], [0.209, -0.161], [0.231, -0.337], [0.502, -0.116], [0.519, -0.479], [0.675, -0.266], [0.723, -0.464], [0.828, -0.395]], "mid": [[-0.764, -0.192], [-0.592, 0.089], [-0.578, -0.185], [-0.376, 0.179], [-0.285, -0.184], [-0.214, 0.113], [-0.099, 0.149], [0.012, 0.123], [0.148, 0.068], [0.12, -0.262], [0.303, -0.002], [0.331, -0.29], [0.489, -0.114], [0.526, -0.376], [0.669, -0.144], [0.714, -0.385], [0.808, -0.34]], "chop": [[-0.79, 0.02], [-0.72, 0.1], [-0.64, -0.01], [-0.55, 0.17], [-0.44, -0.02], [-0.34, 0.19], [-0.24, 0.03], [-0.13, 0.22], [-0.02, 0.05], [0.1, 0.25], [0.17, 0.27], [0.27, 0.08], [0.36, 0.2], [0.45, -0.01], [0.56, 0.13], [0.64, -0.03], [0.72, 0.06], [0.79, -0.02]]};
 
@@ -788,10 +788,10 @@ function number(s){s.n=seq[s.k]??null;dress(s)}
 const label=()=>{const p=$('pause'),x=ended?'처음부터':running?'멈추기':'이어서 세기';p.setAttribute('aria-label',x);p.classList.toggle('wide',ended);
   p.innerHTML=ended?'다시 보기':`<svg viewBox="0 0 10 10" aria-hidden="true">${running?'<path d="M1 1h3v8H1zM6 1h3v8H6z"/>':'<path d="M2 0h2v1h2v2h2v4H6v2H4v1H2z"/>'}</svg>`};
 // 가장 긴 대사가 들어갈 자리를 미리 잡아 화면이 들썩이지 않게 한다
-function room_(){const box=$('say'),re=$('real'),was=[box.innerHTML,re.textContent];const bk=$('book');bk.style.height='auto';let a=0;
-  for(const q of[{talk:[],real:now.scene||''},...beat.values(),{talk:[],real:now.close||''}]){box.replaceChildren(...q.talk.map(([w,x])=>{const p=document.createElement('p'),n=document.createElement('b');n.textContent=S[w].name;p.append(n,x);return p}));re.textContent=named(q.real);a=max(a,box.offsetHeight+re.offsetHeight+8)}
-  bk.style.height=min(a,innerHeight*.3)+'px';box.innerHTML='';re.textContent=was[1];if(lines.length)talkers()}
-const talkers=()=>{$('say').replaceChildren(...lines.map(([w,x],i)=>{const p=document.createElement('p'),b=document.createElement('b');p.className=w;p.hidden=true;b.textContent=S[w].name;p.append(b,document.createTextNode(''));return p}));type()};
+function room_(){const box=$('say'),re=$('real'),was=[box.innerHTML,re.textContent];const bk=$('book');if(!bk.offsetParent)return;bk.style.height='auto';box.style.cssText='';let a=0,least=0;
+  for(const q of[{talk:[],real:now.scene||''},...beat.values(),{talk:[],real:now.close||''}]){box.replaceChildren(...q.talk.map(([w,x])=>{const p=document.createElement('p'),n=document.createElement('b');n.textContent=S[w].name;p.append(n,x);return p}));re.textContent=named(q.real);a=max(a,box.offsetHeight+re.offsetHeight+8);if(q.talk.length)least=max(least,re.offsetHeight+8+min(2,box.offsetHeight/27|0)*27)}
+  bk.style.height=Math.ceil(min(a,max(innerHeight*.3,min(least,innerHeight*.45))))+'px';box.innerHTML=lines.length?'':was[0];re.textContent=was[1];if(lines.length)talkers();snapSay()}
+const talkers=()=>{$('say').replaceChildren(...lines.map(([w,x],i)=>{const p=document.createElement('p'),b=document.createElement('b');p.className=w;p.hidden=true;b.textContent=S[w].name;const y=document.createElement('span');y.className='yet';y.textContent=x;p.append(b,document.createTextNode(''),y);return p}));type()};
 function finish(){ended=true;for(const p of DUO)if(now.sleep[p.key]==null){p.awake=true;dawnTo=1}
   const p=document.createElement('p');p.textContent=DUO.map(p=>S[p.key].name+(now.sleep[p.key]==null?' 끝내 못 잠':` ${now.sleep[p.key]}마리에 잠듦`)).join(', ');
   p.className='fin';lines=[];total=0;$('say').replaceChildren(p);$('real').textContent=named(now.close||'');label()}
@@ -843,9 +843,11 @@ function pose(s,x,px,o,dt){const mv=o.move||'jump',big=o.size||1,J=1.55*(big>1?1
   s.stars.forEach((m,i)=>{m.visible=!!o.gold;m.rotation.y=t*3+i;m.scale.setScalar(max(.01,sin(t*4+i*1.7)*1.3))})}
 const named=x=>x.replace(/\{([ab])\}/g,(_,k)=>S[k].name);
 function speak(talk,real){lines=talk;shown=-LEAD(real)*17;doneAt=t;total=talk.reduce((n,l)=>n+l[1].length+6,0);
-  if(talk.length)talkers();else $('say').replaceChildren();$('real').textContent=named(real||'');rest=1.3+(talk.length?0:(real||'').length*.05)}
+  if(talk.length)talkers();else $('say').replaceChildren();$('real').textContent=named(real||'');snapSay();rest=1.3+(talk.length?0:(real||'').length*.05)}
 let rest=1;
-function type(){let k=shown;[...$('say').children].forEach((p,i)=>{const x=lines[i][1];p.hidden=k<=0;p.lastChild.textContent=x.slice(0,max(0,k|0));k-=x.length+6});$('say').scrollTop=1e5}
+function type(){let k=shown;[...$('say').children].forEach((p,i)=>{const x=lines[i][1];p.hidden=k<=0;let n=min(x.length,max(0,k|0));if(n&&/[\ud800-\udbff]/.test(x[n-1]))n++;const v=p.childNodes[1];if(v.data.length!=n){v.data=x.slice(0,n);p.lastChild.textContent=x.slice(n)}k-=x.length+6});$('say').scrollTop=1e5}
+// 대사 칸 높이를 줄 높이의 배수로 맞춰 위쪽 줄이 반만 잘려 보이지 않게 한다
+function snapSay(){const S_=$('say'),re=$('real');S_.style.cssText='';const bk=$('book'),h=parseFloat(bk.style.height);if(!h||!bk.offsetParent)return;const e=S_.querySelector('p');if(!e)return;const L=parseFloat(getComputedStyle(e).lineHeight),room=h-(re.offsetHeight?re.offsetHeight+8:0);S_.style.flex='none';S_.style.height=max(1,Math.floor((room+.5)/L))*L+'px';S_.scrollTop=1e5}
 function tick(n){if(n==null){if(++tail>=2&&!busy()&&!ended)finish();return}
   count=n;const c=$('count');let w=n%2?'a':'b';if(DUO.find(p=>p.key==w).asleep)w=w=='a'?'b':'a';c.classList.toggle('b',w=='b');go('count',w);
   c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop');
@@ -940,7 +942,7 @@ const field=k=>{const [l,o]=OPT[k];return `<fieldset><legend>${l}</legend><div c
 const look=k=>{if(k=='eyeC'||k=='brow'||k=='eye'||k=='face'){const p=DUO.find(p=>p.key==tabNow);if(!(p.since('wake')<2.6))p.ev.wake=t}};
 const callName=w=>now.look?now.look[w].name||(w=='a'?'NPC':'PC'):w=='a'?'하나':'두리';
 function tab(w){tabNow=w;const act=w=='acts';$('look').hidden=act;$('acts').hidden=w!='acts';
-  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="10" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join('').replace('<fieldset><legend>리본 색','<fieldset><legend>액세서리 (여러 개 골라도 돼요)</legend><div class="row">'+Object.entries(WEARS).map(([k,n])=>`<button data-w="${k}">${n}</button>`).join('')+'</div></fieldset>$&'):ALL.map(field).join('')+`<fieldset><legend>침실 소품</legend><div class="row">${Object.entries(ITEMS).map(([k,n])=>`<button data-i="${k}">${n}</button>`).join('')}</div></fieldset>`;
+  if(!act)$('look').innerHTML=S[w]?.name?`<fieldset><legend><label for="name">이름</label></legend><input id="name" maxlength="14" autocomplete="off" placeholder="비우면 채팅 속 이름" value="${esc(S[w].own||'')}"></fieldset>`+PER.map(field).join('').replace('<fieldset><legend>리본 색','<fieldset><legend>액세서리 (여러 개 골라도 돼요)</legend><div class="row">'+Object.entries(WEARS).map(([k,n])=>`<button data-w="${k}">${n}</button>`).join('')+'</div></fieldset>$&'):ALL.map(field).join('')+`<fieldset><legend>침실 소품</legend><div class="row">${Object.entries(ITEMS).map(([k,n])=>`<button data-i="${k}">${n}</button>`).join('')}</div></fieldset>`;
   mark();marks()}
 $('look').onclick=e=>{const wr=e.target.dataset.w;if(wr){const P=S[tabNow],same=SAME.find(g=>g.includes(wr))||[];P.wear=P.wear.includes(wr)?P.wear.filter(k=>k!=wr):[...P.wear.filter(k=>!same.includes(k)),wr];if(wr=='lace'&&P.wear.includes(wr)&&P.acc!='none')P.acc='none';apply();return}const it=e.target.dataset.i;if(it){S.items=S.items.includes(it)?S.items.filter(k=>k!=it):[...S.items,it];apply();return}const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k;own(k)[k]=b.dataset.v;if(k=='acc'&&b.dataset.v!='none')S[tabNow].wear=S[tabNow].wear.filter(k=>k!='lace');look(k);apply()};
 $('look').oninput=e=>{const col=e.target.closest('.pick');if(col){own(col.dataset.c)[col.dataset.c]=e.target.value;look(col.dataset.c);apply();return}if(e.target.id!='name')return;const w=tabNow;S[w].own=e.target.value.trim();S[w].name=S[w].own||callName(w);apply();if(lines.length)talkers()};
@@ -950,7 +952,7 @@ $('acts').innerHTML=[['현실에서 일어나는 일','act',{wake:'눈 번쩍',p
 $('acts').onclick=e=>{const {act,sheep,dream}=e.target.dataset;if(act){if(act=='sleep'&&DUO.every(p=>p.asleep))DUO.forEach(p=>p.asleep=false);else go(act,/peek|steal|kiss|tear|hug/.test(act)?'a':'ab')}
   if(dream)dreamOf(dream);if(sheep){const s=flock.filter(s=>s.x>1.7).sort((a,b)=>a.x-b.x)[0];if(s){s.o=sheepOf(sheep);wearIt(s)}}if((act||sheep||dream)&&!running)play(true)};
 document.querySelector('#edit header').onclick=e=>{const w=e.target.dataset.tab;if(w)tab(w)};
-const show=id=>{for(const k of['talk','edit','write'])$(k).hidden=k!=id};
+const show=id=>{for(const k of['talk','edit','write'])$(k).hidden=k!=id;if(id=='talk'&&!home)room_()};
 $('open').onclick=()=>{show('edit');tab(tabNow)};$('close').onclick=()=>show('talk');
 let last=0;
 function play(v){running=v;label();if(v){last=performance.now();requestAnimationFrame(loop)}}
@@ -994,7 +996,8 @@ const hexOf=v=>{const h=/(?:^|[^0-9a-z])#?([0-9a-f]{6})(?![0-9a-z])/i.exec(v);re
 const colorOf=v=>{const h=hexOf(v);if(h)return h;for(const k in COLOR)if(v.includes(k))return'#'+COLOR[k];return null};
 const HINT={hair:[[/트윈|양갈래/,'twin'],[/포니|하나로묶/,'long'],[/땋/,'braid'],[/병지|울프|멀렛/,'wolf'],[/긴(곱슬|웨이브|펌)/,'lwave'],[/장발|긴|롱|생머리/,'long'],[/숏|짧|스포츠|커트|투블럭/,'short'],[/만두|똥머리|올림/,'up'],[/곱슬|웨이브|펌|파마/,'curl'],[/까치|부스스|헝클|뻗친/,'short'],[/단발|보브/,'bob']],front:[[/일자|뱅|풀/,'flat'],[/삐죽|층|가르|넘긴|흐트러|짧/,'chop']],brow:[[/처진|팔자|순한/,'sad'],[/올라|치켜|날카|짙/,'up'],[/일자|평평/,'flat']]};
 const optOf=(k,v)=>{const z=x=>x.replace(/\s/g,''),w=z(v);if(!w)return null;for(const [id,l] of Object.entries(OPT[k][1]).sort((a,b)=>b[1].length-a[1].length))if(w.includes(z(l)))return id;return HINT[k].find(([re])=>re.test(w))?.[1]||null};
-const tidy=v=>v.replace(/^[\s/|·"“”'‘’「」\-]+|[\s/|·"“”'‘’「」\-]+$/g,'').replace(/\s+/g,' ').slice(0,200);
+const pairUp=v=>{for(const [o,c] of['“”','「」','『』']){const d=v.split(o).length-v.split(c).length;if(d==-1)v=o+v;else if(d==1)v+=c}if(v.split('"').length%2==0)v=/"(?=[\s,.]|$)/.test(v)?'"'+v:v+'"';return v};
+const tidy=v=>pairUp(v.replace(/^[\s/|·"“”'‘’「」\-]+|[\s/|·"“”'‘’「」\-]+$/g,'').replace(/\s+/g,' ').slice(0,200));
 const quote=x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 // 누구의 연출인지: NPC(왼쪽) a, PC(오른쪽) b
 const ACT=[[/휴대폰|핸드폰|전화|알림/,'phone'],[/강아지|멍멍|댕댕|반려견|왈왈/,'dog'],[/고양이|냥이|야옹|반려묘/,'cat'],[/반려동물|애완동물/,'pet'],[/천둥|번개/,'thunder'],[/(^|\s)비(가|\s|$)|빗/,'rain'],[/첫눈|눈송이|눈(이)?\s*(내|온|와|오)|(^|\s|PC)눈\s*$/,'snow'],[/불\s*(을\s*)?끄|불\s*꺼|정전|어두워/,'dark'],[/불\s*(을\s*)?켜|불\s*켜/,'light'],[/하품/,'yawn'],[/손\s*(을\s*)?잡|깍지/,'hold'],[/이불\s*(을\s*)?(뺏|빼앗|독차지|끌어)/,'steal'],[/입(?:을|술을)?\s*맞|키스|뽀뽀/,'kiss'],[/눈물|훌쩍|(^|\s)(울|운)/,'tear'],[/떨|오들|추위/,'shiver'],[/등\s*돌/,'away'],[/포옹|껴안|끌어안|부둥켜|품|안기|안겨|안아/,'hug'],[/마주|돌아눕/,'toss'],[/웃/,'laugh'],[/부끄|수줍|얼굴이?\s*(붉|빨개)/,'shy'],[/발끈|찡그|화남|삐짐|삐침/,'cross'],[/몰래|훔쳐/,'peek'],[/눈\s*번쩍|깜짝/,'wake']];
@@ -1028,7 +1031,7 @@ function loosen(x){
   if(!/【결말/.test(x))x=x.replace(/^\s*(?:결말|엔딩|결과)\s*[:)\-]?\s*(?=\S)/m,'【결말】');
   x=x.replace(/^\s*[\-(~]*\s*(?:끝|END|The End)\s*[.)\-~!]*\s*$/gim,'【끝】');
   // 이름을 먼저 알아 둔다. 성을 뗀 이름으로 불러도 알아듣게
-  const nb=/【이름】([^【]*)/.exec(x)?.[1]||'',cl=v=>(v||'').replace(/[(（].*$/,'').replace(/["“”'‘’]/g,'').replace(/[\s,.;·]+$/,'').trim().slice(0,10),nm={};
+  const nb=/【이름】([^【]*)/.exec(x)?.[1]||'',cl=v=>(v||'').replace(/[(（].*$/,'').replace(/["“”'‘’]/g,'').replace(/[\s,.;·]+$/,'').trim().slice(0,14),nm={};
   for(const [k,v] of fields(nb,['NPC','PC','A','B']))if(v)nm[k=='NPC'||k=='A'?'a':'b']=cl(v);
   if(!nm.a&&!nm.b){const p=nb.split(/[\/|,\n]|\s&\s/).map(v=>v.replace(/^\s*(NPC|PC)\s*[\-]?\s*/,'')).map(cl).filter(Boolean);if(p.length>1){nm.a=p[0];nm.b=p[1]}}
   // 이름표도 없이 대본처럼 온 경우: 가장 많이 말한 두 사람을 고른다
@@ -1055,7 +1058,7 @@ function parse(raw){const out={sleep:{a:null,b:null},pose:{a:0,b:0},beats:[],loo
   for(const w of['a','b'])if(nm[w]){out.look[w].name=nm[w];out.head=true}
   for(const [h,body] of secs){const w=/^(NPC|A)\b/.test(h)?'a':/^(PC|B)\b/.test(h)?'b':null;
     if(w){out.head=true;for(const [k,v] of fields(body,['이름','머리색','머리카락색','앞머리','뒷머리','눈색','눈동자색','눈썹'])){const L=out.look[w];if(!v)continue;
-        if(k=='이름')L.name=v.replace(/\s*[(（].*$/,'').slice(0,10);else if(k.startsWith('머리')){const c=colorOf(v);if(c)L.hairC=c}else if(k=='눈색'||k=='눈동자색'){const c=colorOf(v);if(c)L.eyeC=c}
+        if(k=='이름')L.name=v.replace(/\s*[(（].*$/,'').slice(0,14);else if(k.startsWith('머리')){const c=colorOf(v);if(c)L.hairC=c}else if(k=='눈색'||k=='눈동자색'){const c=colorOf(v);if(c)L.eyeC=c}
         else{const id={앞머리:'front',뒷머리:'hair',눈썹:'brow'}[k],o=optOf(id,v);if(o)L[id]=o}}}
     else if(/^(밤|방)/.test(h)){const f=fields(body,['상황','꿈','이불색','NPC자세','PC자세']);if(f.lead&&!f.some(([k])=>k=='상황'))out.scene=f.lead;
       for(const [k,v] of f){if(!v||NONE.test(v))continue;
@@ -1186,13 +1189,14 @@ if(location.hash=='#effects')document.querySelector('[data-tab=acts]').hidden=fa
 /* ═════════ 사진과 영상: 버튼을 뺀 화면만 다른 캔버스에 다시 그린다 ═════════ */
 const lineCache=new WeakMap();
 // 글자를 화면에 보이는 줄 그대로 옮긴다. 글이 바뀔 때만 다시 잰다
-function linesOf(node,box){const x=node.data,w=box.width|0,c=lineCache.get(node);if(c&&c.x==x&&c.w==w)return c.l;
-  const l=[],g=document.createRange();let cur=null;for(let i=0;i<x.length;i++){g.setStart(node,i);g.setEnd(node,i+1);const q=g.getClientRects()[0];if(!q||!q.width)continue;
-    if(!cur||abs(q.top-cur.top-box.top)>4)l.push(cur={top:q.top-box.top,left:q.left-box.left,s:''});cur.s+=x[i]}
+function linesOf(node,box,H0){const x=node.data,w=box.width|0,c=lineCache.get(node);if(c&&c.x==x&&c.w==w)return c.l;
+  const l=[],g=document.createRange();let cur=null,end=0;for(let i=0;i<x.length;){const ch=String.fromCodePoint(x.codePointAt(i));g.setStart(node,i);g.setEnd(node,i+=ch.length);const q=g.getClientRects()[0];if(!q||!q.width)continue;
+    const mid=q.top+q.height/2-box.top;if(!cur||q.left<end-2&&mid>cur.mid+4||mid>cur.mid+H0*.7)l.push(cur={mid,left:q.left-box.left,s:'',ok:false});if(!cur.ok&&abs(q.height-H0)<1.5){cur.mid=mid;cur.ok=true}cur.s+=ch;end=q.right}
   lineCache.set(node,{x,w,l});return l}
-function inkText(c,el,k,out=0){if(el.closest('[hidden]'))return;const box=el.getBoundingClientRect(),w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);let n;
-  while(n=w.nextNode()){if(n.parentNode.closest('[hidden]')||!n.data.trim())continue;const st=getComputedStyle(n.parentNode);c.font=`${parseFloat(st.fontSize)*k}px ${st.fontFamily}`;c.textBaseline='alphabetic';const up=c.measureText('가').fontBoundingBoxAscent;
-    for(const l of linesOf(n,box)){const x=(box.left+l.left)*k,y=(box.top+l.top)*k+up;if(out){c.lineJoin='round';c.lineWidth=out*2*k*(n.parentNode.tagName=='SMALL'&&el.id=='title'?.6:1);c.strokeStyle='#fff';c.strokeText(l.s,x,y)}c.fillStyle=st.color;c.fillText(l.s,x,y)}}}
+function inkText(c,el,k,out=0){if(el.closest('[hidden]'))return;const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),where=new Map();let n;
+  while(n=w.nextNode()){if(!n.data.trim()||n.parentNode.closest('[hidden],.yet'))continue;const on=n.parentNode.closest('p')||el;let box=where.get(on);if(!box)where.set(on,box=on.getBoundingClientRect());
+    const st=getComputedStyle(n.parentNode);c.font=`${parseFloat(st.fontSize)*k}px ${st.fontFamily}`;c.textBaseline='alphabetic';const m=c.measureText('가'),up=m.fontBoundingBoxAscent,H=up+m.fontBoundingBoxDescent;
+    for(const l of linesOf(n,box,H/k)){const x=(box.left+l.left)*k,y=Math.floor((box.top+l.mid)*k-H/2+up);if(out){c.lineJoin='round';c.lineWidth=out*2*k*(n.parentNode.tagName=='SMALL'&&el.id=='title'?.6:1);c.strokeStyle='#fff';c.strokeText(l.s,x,y)}c.fillStyle=st.color;c.fillText(l.s,x,y)}}}
 const frameSize=()=>{const st=$('stage').getBoundingClientRect(),text=!home&&!$('talk').hidden;return{w:st.width,h:text?min(innerHeight,$('book').getBoundingClientRect().bottom+(document.body.classList.contains('rec')?40:14)):st.height,text}};
 function paintFrame(c,k,size){c.imageSmoothingEnabled=false;const st=$('stage').getBoundingClientRect();
   c.fillStyle='#fff4e0';c.fillRect(0,0,c.canvas.width,c.canvas.height);c.save();c.beginPath();c.rect(0,0,st.width*k,st.height*k);c.clip();c.drawImage(R3.domElement,0,0,W*PX*k,H*PX*k);
@@ -1268,6 +1272,7 @@ document.addEventListener('visibilitychange',()=>{if(!rec?.m)return;if(document.
 function loop(now){if(!running)return;
   const dt=min(.05,(now-last)/1000);last=now;step(dt);draw();filming();requestAnimationFrame(loop)}
 $('load').remove();apply();goHome();
+const again_=()=>{if(!home&&!rec)room_()};addEventListener('resize',again_);document.fonts?.addEventListener?.('loadingdone',again_);
 const ro=new ResizeObserver(()=>requestAnimationFrame(fit));ro.observe($('stage'));fit();step(.001);
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){step(1);draw();shown=total;type();play(false)}else play(true);
 }
